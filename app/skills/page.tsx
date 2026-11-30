@@ -8,10 +8,10 @@ import { SKILLS } from '@/lib/skills';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Day trader skill modules: 11 trader-* commands, with inputs and outputs — not trade ideas. Not financial advice.';
+  'The 11 Day Trader Skill modules for Claude Code: trader-* commands with inputs, outputs, and limits — not trade ideas. Not financial advice.';
 
 export const metadata: Metadata = withPageOg({
-  title: 'Day Trader Skill: 11 Modules Index',
+  title: { absolute: 'Day Trader Skill Modules: 11 trader-* Commands' },
   description: DESCRIPTION,
   alternates: { canonical: '/skills/' },
   openGraph: {
@@ -62,11 +62,11 @@ export default function SkillsIndexPage() {
       <JsonLd
         data={[
           articleJsonLd({
-            headline: 'Day Trader Skill: 11 Modules Index',
+            headline: 'Day Trader Skill Modules: 11 trader-* Commands',
             description: DESCRIPTION,
             path: '/skills/',
             datePublished: '2026-11-05',
-            dateModified: '2026-11-26',
+            dateModified: '2026-11-30',
           }),
           faqJsonLd(faqs),
         ]}

@@ -19,7 +19,7 @@ import { BRAND, SITE_ORIGIN, UPSTREAM_REPO } from '@/lib/site';
 export const metadata: Metadata = {
   title: { absolute: 'Day Trader Skill — Paper-First Day Trading Guide & Practice Hub' },
   description:
-    'Independent guide to the open-source Day Trader Skill pack for Claude: install paths, 11 trader-* modules, troubleshooting, and a paper-first practice hub. Not the official project. Not financial advice.',
+    'Independent guide to Day Trader Skill for Claude: install paths, 11 trader-* modules, and paper-first practice. Not the official project. Not financial advice.',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Day Trader Skill — Paper-First Day Trading Guide & Practice Hub',

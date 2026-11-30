@@ -7,10 +7,10 @@ import { UPSTREAM_REPO } from '@/lib/site';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Day trader skill install: add the open-source Claude Code skill via repo URL, plugin, trader-* folders, or SKILL.md. Paper-first. Not financial advice.';
+  'Add the open-source Day Trader Skill in Claude Code from GitHub: repo URL, plugin, trader-* folders, or a single SKILL.md. Paper-first. Not financial advice.';
 
 export const metadata: Metadata = withPageOg({
-  title: 'Day Trader Skill Install (Claude Code)',
+  title: { absolute: 'Day Trader Skill Install (Claude Code, GitHub)' },
   description: DESCRIPTION,
   alternates: { canonical: '/install/' },
   openGraph: {
@@ -33,11 +33,11 @@ export default function InstallPage() {
     <>
       <JsonLd
         data={articleJsonLd({
-          headline: 'Day Trader Skill Install (Claude Code)',
+          headline: 'Day Trader Skill Install (Claude Code, GitHub)',
           description: DESCRIPTION,
           path: '/install/',
           datePublished: '2026-11-05',
-          dateModified: '2026-11-26',
+          dateModified: '2026-11-30',
         })}
       />
       <ToolsNav current="/install/" />

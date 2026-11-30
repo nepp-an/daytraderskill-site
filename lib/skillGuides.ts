@@ -384,7 +384,7 @@ export const SKILL_GUIDES: Record<string, SkillGuide> = {
   },
   timemachine: {
     metaDescription:
-      'How the Day Trader Skill Time Machine works: 10,000 replays from 60 days of 5-minute bars, seed 19, past-session history, break-even verdict, refused runs, and the historical TSLA result.',
+      'Time Machine skill: replay a plan through 60 days of 5-minute bars and past sessions, then read the break-even odds. A reality check, not a price prediction.',
     overview:
       'The Time Machine sits between the plan and the money. It rebuilds the rest of the session 10,000 times from the stock’s own recent 5-minute bars, then re-runs the same rule on every full past session in the window. It prints target-first, stop-first and neither odds, the price distribution at the close, average R, the historical record and a verdict. It is a simulation built from past bars, not a prediction of today.',
     prerequisites: [
