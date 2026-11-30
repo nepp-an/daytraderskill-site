@@ -7,10 +7,10 @@ import { UPSTREAM_REPO } from '@/lib/site';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Day trader skill GitHub update watch: check the official repo commits, forks, and staleness yourself. Not a live feed or official site. Not financial advice.';
+  'Check the official Day Trader Skill GitHub repo: latest commits, forks, and whether updates have stalled. A watch checklist, not a live feed or official site.';
 
 export const metadata: Metadata = withPageOg({
-  title: 'Day Trader Skill GitHub Update Watch',
+  title: { absolute: 'Day Trader Skill GitHub Watch: Check Official Repo Updates' },
   description: DESCRIPTION,
   alternates: { canonical: '/changelog-watch/' },
   openGraph: {
@@ -61,16 +61,16 @@ export default function ChangelogWatchPage() {
       <JsonLd
         data={[
           articleJsonLd({
-            headline: 'Day Trader Skill GitHub Update Watch',
+            headline: 'Day Trader Skill GitHub Watch: Check Official Repo Updates',
             description: DESCRIPTION,
             path: '/changelog-watch/',
             datePublished: '2026-11-05',
-            dateModified: '2026-11-26',
+            dateModified: '2026-11-30',
           }),
           faqJsonLd(faqs),
         ]}
       />
-      <h1>Day Trader Skill GitHub update watch</h1>
+      <h1>Day Trader Skill GitHub watch: check official repo updates</h1>
       <div className="tldr">
         <strong>In short.</strong> Star counts can rise while <em>code pushes</em> stay frozen. As of
         a 26 November 2026 Asia/Shanghai check of the GitHub API for this site, upstream{' '}

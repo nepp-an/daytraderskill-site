@@ -8,14 +8,14 @@ import { ClockIcon, PaperIcon, ShieldIcon } from '@/components/icons';
 import { articleJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: { absolute: 'What Is Day Trading? Definition, Rules & Examples' },
+  title: { absolute: 'What Is Day Trading? Meaning, Definition & How It Works' },
   description:
-    'What is day trading? A clear definition, how intraday trades work, how it differs from swing trading and investing, and the risks to understand. Not financial advice.',
+    'What is day trading? It means buying and selling a financial instrument in the same session and closing before the close, unlike swing trading or investing.',
   alternates: { canonical: '/learn/what-is-day-trading/' },
   openGraph: {
-    title: 'What Is Day Trading? Definition, Rules & Examples',
+    title: 'What Is Day Trading? Meaning, Definition & How It Works',
     description:
-      'What day trading is, with an example and the key differences from swing trading and investing.',
+      'What is day trading? A same-session definition, and how it differs from swing trading and investing.',
     url: '/learn/what-is-day-trading/',
     images: [
       {
@@ -28,16 +28,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'What Is Day Trading? Definition, Rules & Examples',
-    description: 'Day vs swing vs invest, with the risks in plain language.',
+    title: 'What Is Day Trading? Meaning, Definition & How It Works',
+    description: 'What is day trading? Same-session definition vs swing trading and investing.',
     images: ['/og/what-is.svg'],
   },
 };
 
 const faqs = [
   {
-    q: 'What is day trading in simple terms?',
-    a: 'Day trading is buying and selling a financial instrument within the same trading day, usually to profit from short-term price changes. The position is normally closed before the session ends, so the trader is not exposed overnight.',
+    q: 'What is day trading? What does the term mean?',
+    a: 'Day trading means buying and selling a financial instrument within the same trading day, usually to try to capture short-term price changes. The position is normally closed before the session ends, so the trader is not exposed overnight. That same-day holding period is the meaning of the term.',
   },
   {
     q: 'Is day trading the same as swing trading?',
@@ -71,10 +71,11 @@ export default function WhatIsDayTradingPage() {
       <JsonLd
         data={[
           articleJsonLd({
-            headline: 'What Is Day Trading? Definition, Rules & Examples',
+            headline: 'What Is Day Trading? Meaning, Definition & How It Works',
             description:
-              'What day trading is, with an example and the key differences from swing trading and investing.',
+              'What is day trading? It means buying and selling a financial instrument in the same session and closing before the close, unlike swing trading or investing.',
             path: '/learn/what-is-day-trading/',
+            dateModified: '2026-11-30',
           }),
           faqJsonLd(faqs),
         ]}
@@ -88,13 +89,20 @@ export default function WhatIsDayTradingPage() {
         <p className="eyebrow">Definition</p>
         <h1>What is day trading?</h1>
         <p className="article-meta">
-          <span>Reviewed 5 November 2026</span>
+          <span>Reviewed 30 November 2026</span>
           <span>7 min read</span>
         </p>
       </header>
 
+      <p className="lead">
+        What is day trading? It is the buying and selling of a financial instrument within a single
+        trading session, with the position normally closed before the close. That same-day holding
+        period is the definition, and it is what separates day trading from swing trading and
+        long-term investing.
+      </p>
+
       <div className="tldr">
-        <strong>In short.</strong> Day trading is the practice of opening and closing a position within
+        <strong>In short.</strong> Day trading means opening and closing a position within
         the same trading day. The trader is trying to capture intraday price movement and normally
         avoids overnight exposure. It is different from swing trading and long-term investing, and it
         is risky: the SEC’s{' '}

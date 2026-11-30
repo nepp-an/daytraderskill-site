@@ -5,20 +5,21 @@ import { BRAND, UPSTREAM_REPO, UPSTREAM_LICENSE } from '@/lib/site';
 import { withPageOg } from '@/lib/seo';
 
 export const metadata: Metadata = withPageOg({
-  title: { absolute: 'About This Independent Day Trader Guide' },
+  title: { absolute: 'About Day Trader Skill — Independent Guide, Not Official' },
   description:
-    'DayTraderSkill.com is an independent English tutorial site about the open-source Claude Day Trader Skill pack. Not official. Not financial advice. MIT upstream on GitHub.',
+    'DayTraderSkill.com is an independent guide to Day Trader Skill for Claude — not the official GitHub project, not a broker, and not financial advice.',
   alternates: { canonical: '/about/' },
 });
 
 export default function AboutPage() {
   return (
     <>
-      <h1>About {BRAND}</h1>
+      <h1>About Day Trader Skill</h1>
       <div className="tldr">
-        <strong>In short.</strong> We publish install, safety, troubleshooting, and comparison pages for
-        the open-source Claude Day Trader Skill pack. We are <strong>not</strong> the official
-        project, not a broker, and not an advisory firm.
+        <strong>In short.</strong> {BRAND} is an independent English guide to the open-source
+        Day Trader Skill pack for Claude. We publish install, safety, troubleshooting, and
+        comparison pages. We are <strong>not</strong> the official GitHub project, not a broker,
+        and not an advisory firm.
       </div>
       <h2>Independence</h2>
       <p>

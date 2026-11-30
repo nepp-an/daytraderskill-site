@@ -680,7 +680,7 @@ export const SKILL_GUIDES: Record<string, SkillGuide> = {
   },
   broker: {
     metaDescription:
-      'How the Day Trader Skill Order Executor works: three gates, Alpaca MCP and IBKR setup, tool permissions, ticket approval, flattening, and the historical paper ticket. The only order-capable skill.',
+      'Day Trader Skill /trader-broker: shows a paper ticket, then sends only after risk PASS, your typed yes, and Allow once. The only order-capable skill.',
     overview:
       'The Order Executor is the only skill in the pack that can lead to a real order, so it is the strictest. It shows a plain-language ticket and the exact JSON for Alpaca’s place_stock_order, records your yes word for word, then Claude’s own Allow once / Deny card asks again. An order reaches the market only after three gates: risk PASS for that exact order today, your explicit yes for that one order, and Allow once on a connector set to Needs approval. Paper trading is the default.',
     prerequisites: [

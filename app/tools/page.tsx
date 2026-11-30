@@ -7,14 +7,14 @@ import { CalculatorIcon, ScaleIcon } from '@/components/icons';
 import { UPSTREAM_REPO } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Day Trading Tools, Calculators & Claude Skills Guides' },
+  title: { absolute: 'Day Trading Tools: Calculators, Journal & Skill Guides' },
   description:
-    'A paper-first tools hub: free position-size and risk-reward calculators, a paper session journal, Claude skills install guides, and software comparisons without signals or hype. Not financial advice.',
+    'Free day trading tools: a position size calculator, a risk/reward calculator, a paper journal, and Claude skill guides. Browser-only; no signals or orders.',
   alternates: { canonical: '/tools/' },
   openGraph: {
-    title: 'Day Trading Tools, Calculators & Claude Skills Guides',
+    title: 'Day Trading Tools: Calculators, Journal & Skill Guides',
     description:
-      'Free paper-first calculators, a session journal, and independent guides to trading software. No signals or profit promises.',
+      'Free day trading tools: a position size calculator, a risk/reward calculator, a paper journal, and Claude skill guides.',
     url: '/tools/',
     images: [
       {
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Day Trading Tools & Calculators',
-    description: 'Calculators, checklists, and independent software guides.',
+    title: 'Day Trading Tools: Calculators, Journal & Skill Guides',
+    description: 'Position size and risk/reward calculators, a paper journal, and skill guides.',
     images: ['/og/tools.svg'],
   },
 };
@@ -42,11 +42,12 @@ export default function ToolsHubPage() {
 
       <header className="hub-intro">
         <p className="eyebrow">Tools</p>
-        <h1>Tools should support a process — not replace judgment</h1>
+        <h1>Day trading tools: calculators, journal, and skill guides</h1>
         <p className="lead">
-          Guides to Claude skills, simulators, scanners, and the open-source Day Trader Skill pack.
-          Every tool here is presented as software with limits. None of it is a signal service, a
-          broker, or a promise of profit.
+          Use a free position size calculator and risk/reward calculator in the browser, keep a
+          paper session journal, and read independent guides to the open-source Day Trader Skill
+          pack. Every tool here has limits. None of it is a signal service, a broker, or a promise
+          of profit.
         </p>
         <p className="compliance-note">
           <strong>Needs approval:</strong> if a tool can reach an order path, keep a human

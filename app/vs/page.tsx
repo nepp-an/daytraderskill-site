@@ -7,10 +7,10 @@ import { UPSTREAM_REPO, UPSTREAM_V1 } from '@/lib/site';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Claude trading skills compared: Day Trader Skill v2 vs trader-skill v1 and their command lists. Not a performance ranking or financial advice.';
+  'Compare Day Trader Skill v2 vs trader-skill v1: the real Claude command lists, what they share, and what each pack is built for. Not a performance ranking.';
 
 export const metadata: Metadata = withPageOg({
-  title: 'Claude Trading Skills Comparison',
+  title: { absolute: 'Day Trader Skill vs trader-skill v1: Claude Commands' },
   description: DESCRIPTION,
   alternates: { canonical: '/vs/' },
   openGraph: {
@@ -61,15 +61,15 @@ export default function VsPage() {
     <>
       <JsonLd
         data={articleJsonLd({
-          headline: 'Claude Trading Skills Comparison',
+          headline: 'Day Trader Skill vs trader-skill v1: Claude Commands',
           description: DESCRIPTION,
           path: '/vs/',
           datePublished: '2026-11-05',
-          dateModified: '2026-11-26',
+          dateModified: '2026-11-30',
         })}
       />
       <ToolsNav current="/vs/" />
-      <h1>Claude trading skills compared: Day Trader Skill vs other packs</h1>
+      <h1>Day Trader Skill vs trader-skill v1: Claude command lists</h1>
       <div className="tldr">
         <strong>In short.</strong> Day Trader Skill is the day-trading sequel to trader-skill v1:
         eleven commands, public-data Python helpers, paper default, human yes before orders. The two

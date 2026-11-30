@@ -8,14 +8,14 @@ import { CalculatorIcon, PaperIcon, ScaleIcon } from '@/components/icons';
 import { articleJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: { absolute: 'How to Start Day Trading: A Paper-First Roadmap' },
+  title: { absolute: 'How to Start Day Trading: Step-by-Step Paper-First Guide' },
   description:
-    'How to start day trading without rushing into live risk: learn mechanics, choose a market, practise on paper, write rules, and journal each session. Includes a four-week paper-first study plan. Not financial advice.',
+    'How to start day trading, step by step: learn the mechanics, pick one market, write rules, practise on paper, and journal each session before taking live risk.',
   alternates: { canonical: '/learn/how-to-start-day-trading/' },
   openGraph: {
-    title: 'How to Start Day Trading: A Paper-First Roadmap',
+    title: 'How to Start Day Trading: Step-by-Step Paper-First Guide',
     description:
-      'A step-by-step, paper-first roadmap for beginning day traders, from mechanics and rules to journaling and review.',
+      'How to start day trading, step by step: mechanics, one market, written rules, paper practice, and a journal.',
     url: '/learn/how-to-start-day-trading/',
     images: [
       {
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'How to Start Day Trading: A Paper-First Roadmap',
-    description: 'From the definition to a reviewed paper session.',
+    title: 'How to Start Day Trading: Step-by-Step Paper-First Guide',
+    description: 'How to start day trading, step by step, with a paper-first plan.',
     images: ['/og/how-to-start.svg'],
   },
 };
@@ -67,11 +67,11 @@ export default function HowToStartDayTradingPage() {
       <JsonLd
         data={[
           articleJsonLd({
-            headline: 'How to Start Day Trading: A Paper-First Roadmap',
+            headline: 'How to Start Day Trading: Step-by-Step Paper-First Guide',
             description:
-              'A step-by-step, paper-first roadmap for beginning day traders, from mechanics and rules to journaling and review.',
+              'How to start day trading, step by step: learn the mechanics, pick one market, write rules, practise on paper, and journal each session before taking live risk.',
             path: '/learn/how-to-start-day-trading/',
-            dateModified: '2026-11-26',
+            dateModified: '2026-11-30',
           }),
           faqJsonLd(faqs),
         ]}
@@ -83,12 +83,19 @@ export default function HowToStartDayTradingPage() {
 
       <header className="article-head">
         <p className="eyebrow">Step-by-step roadmap</p>
-        <h1>How to start day trading without rushing into live risk</h1>
+        <h1>How to start day trading: a step-by-step paper-first guide</h1>
         <p className="article-meta">
-          <span>Reviewed 10 November 2026</span>
+          <span>Reviewed 30 November 2026</span>
           <span>9 min read</span>
         </p>
       </header>
+
+      <p className="lead">
+        How to start day trading, step by step: learn the mechanics, pick one market and one
+        session, write a one-page process, practise it on paper, and journal every session before
+        you even consider live risk. Live trading is a separate decision, not the finish line of
+        this guide.
+      </p>
 
       <div className="tldr">
         <strong>In short.</strong> Start with mechanics, then a written process, then paper practice,

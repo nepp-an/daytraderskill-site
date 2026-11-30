@@ -18,7 +18,12 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const guide = getSkillGuide(params.slug);
   if (!skill) return { title: 'Skill' };
   return withPageOg({
-    title: { absolute: `Day Trader Skill: ${skill.name} (${skill.command})` },
+    title: {
+      absolute:
+        skill.slug === 'broker'
+          ? 'Day Trader Skill: Broker Order Executor (/trader-broker)'
+          : `Day Trader Skill: ${skill.name} (${skill.command})`,
+    },
     description:
       guide?.metaDescription ??
       `${skill.summary} When to use, inputs/outputs, cautions. Not financial advice.`,
@@ -40,7 +45,8 @@ export default function SkillPage({ params }: { params: { slug: string } }) {
         <Link href="/skills/">Skills</Link> / {skill.name}
       </p>
       <h1>
-        {skill.name}: <code>{skill.command}</code>
+        {skill.slug === 'broker' ? 'Broker Order Executor' : skill.name}:{' '}
+        <code>{skill.command}</code>
       </h1>
       <div className="tldr">
         <strong>In short.</strong> {skill.summary}
