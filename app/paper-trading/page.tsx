@@ -10,14 +10,14 @@ import { ChecklistIcon, ClockIcon, ShieldIcon } from '@/components/icons';
 import { articleJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Paper-first day trading simulator: practice before real money' },
+  title: { absolute: 'What Is Paper Trading? Practice Simulator, No Real Money' },
   description:
-    'A day trading simulator guide for this site’s practice entry: how simulated orders work, what a simulator cannot teach, and how to run a first paper session. Includes a browser-only synthetic single-asset practice ledger (not live data), a checklist, and a printable journal. Not financial advice.',
+    'What is paper trading? Practise orders with simulated money — no live quotes or broker connection. Includes a browser simulator, checklist, and journal.',
   alternates: { canonical: '/paper-trading/' },
   openGraph: {
-    title: 'Paper-first day trading simulator: practice before real money',
+    title: 'What Is Paper Trading? Practice Simulator, No Real Money',
     description:
-      'The practice entry for this site: a synthetic single-asset ledger, the limits of a day trading simulator, and a first-session checklist. No live quotes or broker connection.',
+      'What is paper trading? Practise orders with simulated money — no live quotes or broker connection.',
     url: '/paper-trading/',
     images: [
       {
@@ -30,14 +30,18 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Paper-first day trading simulator: practice before real money',
+    title: 'What Is Paper Trading? Practice Simulator, No Real Money',
     description:
-      'Simulated orders, a synthetic single-asset ledger, a first-session checklist, and a journal template.',
+      'What is paper trading? A practice simulator with no live quotes or broker connection.',
     images: ['/og/paper-trading.svg'],
   },
 };
 
 const faqs = [
+  {
+    q: 'What is paper trading?',
+    a: 'Paper trading is practising day-trading orders with simulated money, not a live account. You can rehearse entries, exits, position size, and journaling without real financial risk. It does not prove that a live account would get the same fills or the same result.',
+  },
   {
     q: 'Is paper trading real trading?',
     a: 'No. Paper trading uses simulated orders and simulated capital. You may see real or delayed market prices, but the fills are not executed in the market and no real money changes hands.',
@@ -78,11 +82,11 @@ export default function PaperTradingPage() {
       <JsonLd
         data={[
           articleJsonLd({
-            headline: 'Paper-first day trading simulator: practice before real money',
+            headline: 'What Is Paper Trading? Practice Simulator, No Real Money',
             description:
-              'The practice entry for this site: a synthetic single-asset ledger, how simulated orders work, what a day trading simulator cannot teach, and how to run a first paper session.',
+              'What is paper trading? Practise orders with simulated money — no live quotes or broker connection. Includes a browser simulator, checklist, and journal.',
             path: '/paper-trading/',
-            dateModified: '2026-11-26',
+            dateModified: '2026-11-30',
           }),
           faqJsonLd(faqs),
         ]}
@@ -94,13 +98,14 @@ export default function PaperTradingPage() {
 
       <header className="article-head">
         <p className="eyebrow">Practice entry</p>
-        <h1>A day trading simulator for practice, not live trading</h1>
+        <h1>What is paper trading? Practice with a simulator, not live money</h1>
         <p className="article-meta">
-          <span>Reviewed 26 November 2026</span>
+          <span>Reviewed 30 November 2026</span>
           <span>8 min read</span>
         </p>
         <p className="lead">
-          This is the site’s practice entry for day trading: what a simulator is, where simulated
+          What is paper trading? It is practising day-trading orders with simulated money, not a
+          live account. This page is the site’s practice entry: the definition, where simulated
           orders stop being useful, and how to run a first paper session. The embedded synthetic
           ledger uses made-up prices and modelled fills — no live quotes, no broker connection, and
           no profit promise.

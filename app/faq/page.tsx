@@ -6,9 +6,9 @@ import { Related } from '@/components/Related';
 import { withPageOg } from '@/lib/seo';
 
 export const metadata: Metadata = withPageOg({
-  title: { absolute: 'Day Trader Skill FAQ: Advice & Auto-Trade' },
+  title: { absolute: 'Day Trader Skill FAQ: Official Site, Advice, Auto-Trade' },
   description:
-    'FAQ intents: is day trader skill financial advice? Does it auto trade? Free? Claude day trader skill worth it? Paper default — no signals or profit promises. Not financial advice.',
+    'Day Trader Skill FAQ: this site is not the official project, not financial advice, and the pack does not auto-trade. Paper trading is the default.',
   alternates: { canonical: '/faq/' },
 });
 
@@ -67,10 +67,11 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={faqJsonLd(faqs)} />
-      <h1>Day Trader Skill FAQ: advice, auto-trade &amp; paper defaults</h1>
+      <h1>Day Trader Skill FAQ: official site, advice, and auto-trade</h1>
       <div className="tldr">
-        <strong>In short.</strong> Short answers for the questions install guides skip: bot myths,
-        paper defaults, approvals, data limits, and “is this official?”
+        <strong>In short.</strong> Short answers for questions the install guides skip: is this
+        the official site, is it financial advice, does it auto-trade, and what the paper default
+        and approvals actually mean.
       </div>
       <FaqList items={faqs} />
       <Related

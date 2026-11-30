@@ -870,7 +870,7 @@ export const SKILL_GUIDES: Record<string, SkillGuide> = {
   },
   analyst: {
     metaDescription:
-      'How the Day Trader Skill Earnings Analyst works: SEC XBRL facts, latest 10-Q and 8-K, margins and EPS, derived quarters, data-lag notes, and a historical TSLA Q2 2026 summary.',
+      'Day Trader Skill Earnings Analyst (/trader-analyst): read SEC-filed revenue, margins, and EPS. It reports what was filed, not a rating or a price prediction.',
     overview:
       'The Earnings Analyst reads a company’s reported numbers from SEC EDGAR: XBRL company facts from its 10-Qs and 10-K, plus the latest earnings 8-K and its press release. It lines up revenue, gross/operating/net margins, net income and diluted EPS quarter by quarter, against the same quarter a year earlier, with trailing twelve months. It reports what was filed; it does not rate the stock or predict the next move.',
     prerequisites: [

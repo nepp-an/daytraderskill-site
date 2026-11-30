@@ -9,12 +9,12 @@ import { ToolsNav } from '@/components/ToolsNav';
 import { articleJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Position Size Calculator: Risk-Based Share Count' },
+  title: { absolute: 'Stock Position Size Calculator: Risk-Based Share Count' },
   description:
-    'Free position size calculator: enter account size, risk percentage, entry price, and stop distance to estimate shares and position value. No login, no broker connection. Not financial advice.',
+    'Free stock position size calculator: account size, risk %, entry, and stop distance to estimate shares and position value. Browser-only; no broker connection.',
   alternates: { canonical: '/tools/position-size-calculator/' },
   openGraph: {
-    title: 'Position Size Calculator: Risk-Based Share Count',
+    title: 'Stock Position Size Calculator: Risk-Based Share Count',
     description:
       'Turn account size, risk %, and stop distance into a suggested share count and position value. Browser-only and paper-first.',
     url: '/tools/position-size-calculator/',
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Position Size Calculator',
-    description: 'Account size × risk % ÷ stop distance → suggested shares.',
+    title: 'Stock Position Size Calculator: Risk-Based Share Count',
+    description: 'Stock position size from account size, risk, entry, and stop distance.',
     images: ['/og/position-size-calculator.svg'],
   },
 };
@@ -64,7 +64,7 @@ export default function PositionSizeCalculatorPage() {
       <JsonLd
         data={[
           articleJsonLd({
-            headline: 'Position Size Calculator: Risk-Based Share Count',
+            headline: 'Stock Position Size Calculator: Risk-Based Share Count',
             description:
               'A free browser-only calculator that turns account size, risk percentage, entry price, and stop distance into a suggested share count.',
             path: '/tools/position-size-calculator/',
@@ -92,7 +92,7 @@ export default function PositionSizeCalculatorPage() {
 
       <header className="article-head">
         <p className="eyebrow">Tools · Free calculator</p>
-        <h1>Position Size Calculator</h1>
+        <h1>Stock Position Size Calculator</h1>
         <p className="article-meta">
           <span>Reviewed 5 November 2026</span>
           <span>Browser-only</span>

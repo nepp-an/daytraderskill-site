@@ -11,7 +11,7 @@ import { articleJsonLd } from '@/lib/seo';
 export const metadata: Metadata = {
   title: { absolute: 'Risk-Reward Calculator: R:R and Payoff Ratio' },
   description:
-    'Free risk-reward calculator: enter entry, stop, and target to see the R:R ratio, potential profit and loss, and break-even hit rate. No login, no signals. Not financial advice.',
+    'Free risk/reward calculator: enter entry, stop, and target to see the R:R ratio, potential profit and loss, and break-even hit rate. Browser-only; no signals.',
   alternates: { canonical: '/tools/risk-reward-calculator/' },
   openGraph: {
     title: 'Risk-Reward Calculator: R:R and Payoff Ratio',
