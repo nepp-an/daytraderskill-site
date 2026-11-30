@@ -149,7 +149,7 @@ export default function LearnHubPage() {
             </p>
             <ul className="card-links">
               <li>
-                <Link href="/learn/what-is-day-trading/">Read the definition →</Link>
+                <Link href="/learn/what-is-day-trading/">Read the definition</Link>
               </li>
             </ul>
           </article>
@@ -166,7 +166,7 @@ export default function LearnHubPage() {
             </p>
             <ul className="card-links">
               <li>
-                <Link href="/learn/day-trading-for-beginners/">Read the beginner guide →</Link>
+                <Link href="/learn/day-trading-for-beginners/">Read the beginner guide</Link>
               </li>
             </ul>
           </article>
@@ -183,7 +183,7 @@ export default function LearnHubPage() {
             </p>
             <ul className="card-links">
               <li>
-                <Link href="/learn/how-to-start-day-trading/">Follow the roadmap →</Link>
+                <Link href="/learn/how-to-start-day-trading/">Follow the roadmap</Link>
               </li>
             </ul>
           </article>

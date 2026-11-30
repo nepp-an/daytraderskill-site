@@ -131,9 +131,8 @@ export default function PaperTradingPage() {
           >
             Day Trading: Your Dollars at Risk
           </a>{' '}
-          (April 19, 2005; last reviewed April 20, 2005) warns that day trading is risky and that
-          many traders suffer severe losses in their first months. Paper trading is a rehearsal, not
-          a guarantee.
+          (2005) warns that day trading is risky and that many traders suffer severe losses in
+          their first months. Paper trading is a rehearsal, not a guarantee.
         </p>
       </div>
 

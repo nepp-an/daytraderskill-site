@@ -72,15 +72,10 @@ export default function ChangelogWatchPage() {
       />
       <h1>Day Trader Skill GitHub watch: check official repo updates</h1>
       <div className="tldr">
-        <strong>In short.</strong> Star counts can rise while <em>code pushes</em> stay frozen. As of
-        a 26 November 2026 Asia/Shanghai check of the GitHub API for this site, upstream{' '}
-        <a href={UPSTREAM_REPO} rel="noopener noreferrer" target="_blank">
-          Jakeschincariol/day-trader-skill
-        </a>{' '}
-        still showed its latest code push on 20 October 2026 (commit 3d0f4ef). The repository
-        “Updated” timestamp can move without a new push. Treat maintenance as uncertain; verify
-        the Commits tab yourself before trusting new forks. This day trader skill GitHub watch is a
-        checklist, not a live feed and not the official site.
+        <strong>In short.</strong> This is a watcher&apos;s checklist for the official Day Trader
+        Skill GitHub repo, not a live commit feed and not the official site. Star counts can rise
+        while <em>code pushes</em> stay frozen. The repository “Updated” stamp can move without a
+        new push, so open the Commits tab yourself before trusting a fork or a fresh clone.
       </div>
       <div className="callout warn">
         <p>
@@ -120,6 +115,15 @@ export default function ChangelogWatchPage() {
         site means by “latest code push.” It is not the same thing as the “Updated” label on the
         repository header, which can change when people star the project, open or comment on
         issues, or when GitHub refreshes metadata.
+      </p>
+      <p>
+        As of a 26 November 2026 Asia/Shanghai check of the GitHub API for this site, upstream{' '}
+        <a href={UPSTREAM_REPO} rel="noopener noreferrer" target="_blank">
+          Jakeschincariol/day-trader-skill
+        </a>{' '}
+        still showed its latest code push on 20 October 2026 (commit 3d0f4ef). Treat that as a
+        snapshot, not a live status. Re-check the Commits tab yourself; this page does not refresh
+        when the repository does.
       </p>
       <p>
         Click through a recent commit when you need more than a date. Look at which paths changed:

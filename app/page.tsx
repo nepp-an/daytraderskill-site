@@ -143,9 +143,9 @@ export default function HomePage() {
               >
                 Day Trading: Your Dollars at Risk
               </a>{' '}
-              (April 19, 2005; last reviewed April 20, 2005) warns that traders often suffer severe
-              losses in their first months and that many never become profitable. This site explains
-              the workflow and the software; it does not tell you what to buy, sell, or hold.
+              (2005) warns that traders often suffer severe losses in their first months and that
+              many never become profitable. This site explains the workflow and the software; it
+              does not tell you what to buy, sell, or hold.
             </p>
           </div>
 

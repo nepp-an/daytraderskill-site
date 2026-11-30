@@ -77,8 +77,8 @@ export default function SkillsIndexPage() {
         <strong>In short.</strong> This is the module index for an open-source Claude command pack —
         eleven <code className="inline">trader-*</code> commands plus optional Python helpers. If
         you have not installed the pack yet, start with the <Link href="/install/">install guide</Link>.
-        Use the modules as a checklist, not as autopilot. Typical chain: scanner → news → entry →
-        exit → timemachine → budget → risk → broker; alerts in parallel.
+        Use the modules as a checklist, not as autopilot. A usual rehearsal order is scanner, news,
+        entry, exit, Time Machine, budget, risk, then broker, with alerts in parallel.
       </div>
       <p>
         This website is an independent guide, not the official project. Each module page covers

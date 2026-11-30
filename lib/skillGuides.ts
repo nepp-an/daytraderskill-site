@@ -395,7 +395,7 @@ export const SKILL_GUIDES: Record<string, SkillGuide> = {
     ],
     firstCommand: {
       command: 'python3 trader-timemachine/timemachine.py run --write',
-      note: 'reads trader/plan.json, runs 10,000 replays with seed 19 and writes trader/timemachine.json',
+      note: 'reads trader/plan.json, runs 10,000 replays and writes trader/timemachine.json',
     },
     steps: [
       {
