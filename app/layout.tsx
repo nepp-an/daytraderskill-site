@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   description: DISCLAIMER_SHORT,
   applicationName: BRAND,
   category: 'education',
-  robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
     siteName: BRAND,
@@ -55,12 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
-        <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
-        <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="shortcut icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+        {/* Icons come only from metadata.icons above, so the head is not doubled. */}
         {/* Google AdSense — Auto ads; same pub as OCA/E7 */}
         <script
           async

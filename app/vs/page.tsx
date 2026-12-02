@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { Related } from '@/components/Related';
+import { SlashCommand } from '@/components/SlashCommand';
 import { ToolsNav } from '@/components/ToolsNav';
 import { UPSTREAM_REPO, UPSTREAM_V1 } from '@/lib/site';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
@@ -29,31 +30,31 @@ export const metadata: Metadata = withPageOg({
 });
 
 const V1_COMMANDS = [
-  { command: '/trader-copycat', job: 'Reverse Engineer', detail: 'Reads an investor’s 13F-HR on SEC EDGAR and rebuilds the portfolio as weights, with what changed since last quarter.' },
-  { command: '/trader-news', job: 'News Monitor', detail: 'Watches headlines and 8-K filings for stocks held and flags what touches them.' },
-  { command: '/trader-budget', job: 'Budget Manager', detail: 'Sizes positions to a budget, keeps a cash buffer and caps any one stock.' },
-  { command: '/trader-pelosi', job: 'Pelosi Tracker', detail: 'Reads House PTRs as they post, turns each PDF into rows and alerts once per new filing.' },
-  { command: '/trader-analyst', job: 'Earnings Analyst', detail: 'Pulls reported numbers from SEC XBRL and the latest earnings release.' },
-  { command: '/trader-screener', job: 'Stock Screener', detail: 'Screens companies against the user’s rules and ranks what passes.' },
-  { command: '/trader-risk', job: 'Risk Manager', detail: 'Checks proposed orders against limits and blocks anything over them.' },
-  { command: '/trader-broker', job: 'Order Executor', detail: 'Turns an approved order into the exact ticket a brokerage connector receives, and records the yes.' },
-  { command: '/trader-tax', job: 'Tax Optimizer', detail: 'Tracks cost-basis lots, gains and losses, tax-loss harvesting candidates and wash sales.' },
-  { command: '/trader-alerts', job: 'Price Alerts', detail: 'Rings on a price target, a stop or the opening bell, with the NYSE calendar.' },
-  { command: '/trader-rebalance', job: 'Rebalancer', detail: 'Brings a portfolio back to target weights when it drifts past a band.' },
+  { command: 'trader-copycat', job: 'Reverse Engineer', detail: 'Reads an investor’s 13F-HR on SEC EDGAR and rebuilds the portfolio as weights, with what changed since last quarter.' },
+  { command: 'trader-news', job: 'News Monitor', detail: 'Watches headlines and 8-K filings for stocks held and flags what touches them.' },
+  { command: 'trader-budget', job: 'Budget Manager', detail: 'Sizes positions to a budget, keeps a cash buffer and caps any one stock.' },
+  { command: 'trader-pelosi', job: 'Pelosi Tracker', detail: 'Reads House PTRs as they post, turns each PDF into rows and alerts once per new filing.' },
+  { command: 'trader-analyst', job: 'Earnings Analyst', detail: 'Pulls reported numbers from SEC XBRL and the latest earnings release.' },
+  { command: 'trader-screener', job: 'Stock Screener', detail: 'Screens companies against the user’s rules and ranks what passes.' },
+  { command: 'trader-risk', job: 'Risk Manager', detail: 'Checks proposed orders against limits and blocks anything over them.' },
+  { command: 'trader-broker', job: 'Order Executor', detail: 'Turns an approved order into the exact ticket a brokerage connector receives, and records the yes.' },
+  { command: 'trader-tax', job: 'Tax Optimizer', detail: 'Tracks cost-basis lots, gains and losses, tax-loss harvesting candidates and wash sales.' },
+  { command: 'trader-alerts', job: 'Price Alerts', detail: 'Rings on a price target, a stop or the opening bell, with the NYSE calendar.' },
+  { command: 'trader-rebalance', job: 'Rebalancer', detail: 'Brings a portfolio back to target weights when it drifts past a band.' },
 ];
 
 const V2_COMMANDS = [
-  { command: '/trader-scanner', job: 'Chart Scanner', detail: 'Scans a US-equity universe for closing-high breakouts, flags, oversold names and opening-range breakouts.' },
-  { command: '/trader-news', job: 'News Monitor', detail: 'Headlines, 8-K filings and the move from yesterday’s close, de-duplicated between checks.' },
-  { command: '/trader-entry', job: 'Entry Timer', detail: 'Waits for the first completed bar to close above the opening-range high or a level; long side only.' },
-  { command: '/trader-exit', job: 'Exit Planner', detail: 'Sets the stop, target and flat-by time before entry, and writes plan.json.' },
-  { command: '/trader-timemachine', job: 'Time Machine', detail: 'Replays the rest of the session 10,000 times from the stock’s own 5-minute bars, plus the past-session history.' },
-  { command: '/trader-risk', job: 'Risk Manager', detail: 'PASS or BLOCK each drafted order against the configured limits, with a reason.' },
-  { command: '/trader-budget', job: 'Budget Manager', detail: 'Sizes a whole-share bracket proposal to a max loss, position cap, order cap and cash.' },
-  { command: '/trader-broker', job: 'Order Executor', detail: 'Shows the ticket, records the typed yes, then Claude’s Allow once / Deny card asks again. Paper default.' },
-  { command: '/trader-alerts', job: 'Price Alerts', detail: 'Turns the plan into stop, target and flat-by alerts; each rings once.' },
-  { command: '/trader-analyst', job: 'Earnings Analyst', detail: 'Reads SEC XBRL facts and the latest earnings 8-K, quarter by quarter and trailing twelve months.' },
-  { command: '/trader-pelosi', job: 'Pelosi Tracker', detail: 'Reads House Clerk PTRs, flags holdings and keeps Senate reports on a manual route.' },
+  { command: 'trader-scanner', job: 'Chart Scanner', detail: 'Scans a US-equity universe for closing-high breakouts, flags, oversold names and opening-range breakouts.' },
+  { command: 'trader-news', job: 'News Monitor', detail: 'Headlines, 8-K filings and the move from yesterday’s close, de-duplicated between checks.' },
+  { command: 'trader-entry', job: 'Entry Timer', detail: 'Waits for the first completed bar to close above the opening-range high or a level; long side only.' },
+  { command: 'trader-exit', job: 'Exit Planner', detail: 'Sets the stop, target and flat-by time before entry, and writes plan.json.' },
+  { command: 'trader-timemachine', job: 'Time Machine', detail: 'Replays the rest of the session 10,000 times from the stock’s own 5-minute bars, plus the past-session history.' },
+  { command: 'trader-risk', job: 'Risk Manager', detail: 'PASS or BLOCK each drafted order against the configured limits, with a reason.' },
+  { command: 'trader-budget', job: 'Budget Manager', detail: 'Sizes a whole-share bracket proposal to a max loss, position cap, order cap and cash.' },
+  { command: 'trader-broker', job: 'Order Executor', detail: 'Shows the ticket, records the typed yes, then Claude’s Allow once / Deny card asks again. Paper default.' },
+  { command: 'trader-alerts', job: 'Price Alerts', detail: 'Turns the plan into stop, target and flat-by alerts; each rings once.' },
+  { command: 'trader-analyst', job: 'Earnings Analyst', detail: 'Reads SEC XBRL facts and the latest earnings 8-K, quarter by quarter and trailing twelve months.' },
+  { command: 'trader-pelosi', job: 'Pelosi Tracker', detail: 'Reads House Clerk PTRs, flags holdings and keeps Senate reports on a manual route.' },
 ];
 
 export default function VsPage() {
@@ -65,7 +66,7 @@ export default function VsPage() {
           description: DESCRIPTION,
           path: '/vs/',
           datePublished: '2026-11-05',
-          dateModified: '2026-11-30',
+          dateModified: '2026-12-02',
         })}
       />
       <ToolsNav current="/vs/" />
@@ -106,6 +107,12 @@ export default function VsPage() {
         so they are the first thing to compare. Neither repo promises returns, and neither is the
         official site of this independent guide.
       </p>
+      <p>
+        In Claude Code these names are typed with a leading slash. They are slash commands, not
+        pages on this website. v2 and shared commands below link to this site’s module pages. v1-only
+        commands (copycat, screener, tax, and rebalance) live in the v1 repository and have no page
+        here.
+      </p>
 
       <h2>v1: eleven commands, verified from the v1 README</h2>
       <table className="data">
@@ -120,7 +127,7 @@ export default function VsPage() {
           {V1_COMMANDS.map((row) => (
             <tr key={row.command}>
               <td>
-                <code className="inline">{row.command}</code>
+                <SlashCommand command={row.command} />
               </td>
               <td>{row.job}</td>
               <td>{row.detail}</td>
@@ -142,7 +149,7 @@ export default function VsPage() {
           {V2_COMMANDS.map((row) => (
             <tr key={row.command}>
               <td>
-                <code className="inline">{row.command}</code>
+                <SlashCommand command={row.command} />
               </td>
               <td>{row.job}</td>
               <td>{row.detail}</td>
@@ -169,28 +176,28 @@ export default function VsPage() {
           <tr>
             <td>Commands unique to the pack</td>
             <td>
-              <code className="inline">/trader-copycat</code>,{' '}
-              <code className="inline">/trader-screener</code>,{' '}
-              <code className="inline">/trader-tax</code>,{' '}
-              <code className="inline">/trader-rebalance</code>
+              <SlashCommand command="trader-copycat" />,{' '}
+              <SlashCommand command="trader-screener" />,{' '}
+              <SlashCommand command="trader-tax" />,{' '}
+              <SlashCommand command="trader-rebalance" />
             </td>
             <td>
-              <code className="inline">/trader-scanner</code>,{' '}
-              <code className="inline">/trader-entry</code>,{' '}
-              <code className="inline">/trader-exit</code>,{' '}
-              <code className="inline">/trader-timemachine</code>
+              <SlashCommand command="trader-scanner" />,{' '}
+              <SlashCommand command="trader-entry" />,{' '}
+              <SlashCommand command="trader-exit" />,{' '}
+              <SlashCommand command="trader-timemachine" />
             </td>
           </tr>
           <tr>
             <td>Shared commands</td>
             <td colSpan={2}>
-              <code className="inline">/trader-news</code>,{' '}
-              <code className="inline">/trader-budget</code>,{' '}
-              <code className="inline">/trader-pelosi</code>,{' '}
-              <code className="inline">/trader-analyst</code>,{' '}
-              <code className="inline">/trader-risk</code>,{' '}
-              <code className="inline">/trader-broker</code>,{' '}
-              <code className="inline">/trader-alerts</code>
+              <SlashCommand command="trader-news" />,{' '}
+              <SlashCommand command="trader-budget" />,{' '}
+              <SlashCommand command="trader-pelosi" />,{' '}
+              <SlashCommand command="trader-analyst" />,{' '}
+              <SlashCommand command="trader-risk" />,{' '}
+              <SlashCommand command="trader-broker" />,{' '}
+              <SlashCommand command="trader-alerts" />
             </td>
           </tr>
           <tr>
@@ -233,7 +240,7 @@ export default function VsPage() {
         <tbody>
           <tr>
             <td>“What does this investor hold, and what changed?”</td>
-            <td>v1 <code className="inline">/trader-copycat</code></td>
+            <td>v1 <SlashCommand command="trader-copycat" /></td>
             <td>13F reconstruction is a v1 command; v2 does not carry it.</td>
           </tr>
           <tr>
@@ -243,12 +250,12 @@ export default function VsPage() {
           </tr>
           <tr>
             <td>“How do I keep a long-term portfolio balanced?”</td>
-            <td>v1 <code className="inline">/trader-rebalance</code></td>
+            <td>v1 <SlashCommand command="trader-rebalance" /></td>
             <td>Rebalancing is a v1 command; v2 is built around a single session trade.</td>
           </tr>
           <tr>
             <td>“I want tax-lot and wash-sale tracking.”</td>
-            <td>v1 <code className="inline">/trader-tax</code></td>
+            <td>v1 <SlashCommand command="trader-tax" /></td>
             <td>v2 does not carry the tax optimizer. Neither pack is tax advice.</td>
           </tr>
           <tr>

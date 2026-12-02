@@ -967,6 +967,11 @@ code.inline {
   padding: 0.05rem 0.35rem;
 }
 
+/* Leading slash is a CSS marker so "/trader-*" is not crawled as a site path. */
+code.slash-command::before {
+  content: "/";
+}
+
 /* FAQ */
 .faq-list {
   margin: 1rem 0 0;
