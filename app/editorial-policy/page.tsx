@@ -237,6 +237,7 @@ export default function EditorialPolicyPage() {
       <Related
         links={[
           { href: '/about/', label: 'About this site' },
+          { href: '/terms/', label: 'Terms of use' },
           { href: '/contact/', label: 'Contact and corrections' },
           { href: '/privacy/', label: 'Privacy policy' },
           { href: '/changelog-watch/', label: 'Upstream update watch' },

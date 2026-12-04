@@ -74,6 +74,7 @@ export const FOOTER_GROUPS: FooterGroup[] = [
       { href: '/contact/', label: 'Contact' },
       { href: '/changelog-watch/', label: 'Update watch' },
       { href: '/privacy/', label: 'Privacy' },
+      { href: '/terms/', label: 'Terms of use' },
     ],
   },
 ];

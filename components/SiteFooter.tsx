@@ -35,6 +35,13 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-legal">
+          <nav className="footer-legal-links" aria-label="Legal">
+            <Link href="/about/">About</Link>
+            <Link href="/contact/">Contact</Link>
+            <Link href="/privacy/">Privacy</Link>
+            <Link href="/terms/">Terms</Link>
+            <Link href="/editorial-policy/">Editorial policy</Link>
+          </nav>
           <p>
             © {year} {BRAND}. Independent information / tutorial site — <strong>not</strong> the
             official Day Trader Skill project and not affiliated with its authors. Upstream source

@@ -29,22 +29,44 @@ const FAQ: FaqItem[] = [
 
 export default function ContactPage() {
   return (
-    <>
+    <article className="article">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ)) }}
       />
-      <h1>Contact</h1>
+
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/">Home</Link> / Contact
+      </nav>
+
+      <header className="article-head">
+        <p className="eyebrow">Site</p>
+        <h1>Contact and corrections</h1>
+        <p className="article-meta">
+          <span>{BRAND}</span>
+          <span>
+            Last updated <time dateTime="2026-12-04">4 December 2026</time> (Asia/Shanghai)
+          </span>
+        </p>
+      </header>
+
       <div className="tldr">
-        <strong>In short.</strong> Reach {BRAND} by email for corrections, privacy questions, and site
-        feedback. We are an independent publisher — <strong>not</strong> a broker, not an advisory
-        firm, and not the official Day Trader Skill project.
+        <strong>In short.</strong> Reach {BRAND} by email at{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> for corrections, privacy questions,
+        and site feedback. We are an independent publisher — <strong>not</strong> a broker, not an
+        advisory firm, and not the official Day Trader Skill project. We do not publish a phone
+        number or a second contact address.
       </div>
-      <p>
-        <small>
-          Last updated: <time dateTime="2026-11-06">6 November 2026</time>
-        </small>
-      </p>
+
+      <div className="callout">
+        <p>
+          <strong>Email.</strong>{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <br />
+          Include the page URL for factual fixes. For partnerships, say what you need in one short
+          paragraph. Messages reach the site operator.
+        </p>
+      </div>
 
       <h2>What to write about</h2>
       <ul>
@@ -64,24 +86,17 @@ export default function ContactPage() {
         </li>
         <li>
           Official Day Trader Skill product bugs belong on the upstream GitHub Issues — not as a
-          request for us to ship patches or binaries.
+          request for us to ship patches or binaries. The official repository is{' '}
+          <a href={UPSTREAM_REPO} rel="noopener noreferrer" target="_blank">
+            github.com/Jakeschincariol/day-trader-skill
+          </a>
+          .
         </li>
         <li>We do not email installers, mirror packages, or any cracked builds.</li>
       </ul>
 
-      <h2>Email</h2>
-      <p>
-        <strong>Corrections, privacy &amp; site feedback:</strong>{' '}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-      </p>
-      <p>
-        Include the page URL for factual fixes. For partnerships, say what you need in one short
-        paragraph. Messages reach the site operator (same privacy@ pattern used across our other
-        independent guides).
-      </p>
-
       <h2>Corrections workflow</h2>
-      <ol>
+      <ol className="steps">
         <li>Email us the URL and the wrong/right fact.</li>
         <li>
           If the bug is in the upstream skill software itself, also open or cite an Issue on{' '}
@@ -93,31 +108,27 @@ export default function ContactPage() {
         <li>We update the guide when we can verify the change against official sources.</li>
       </ol>
 
+      <h2>Legal pages on this site</h2>
+      <p>
+        For how the site may be used, read the <Link href="/terms/">terms of use</Link>. For
+        accounts, analytics, and advertising, read the <Link href="/privacy/">privacy policy</Link>.
+        For independence and sourcing rules, read the{' '}
+        <Link href="/editorial-policy/">editorial policy</Link>. A short publisher note is on{' '}
+        <Link href="/about/">About</Link>.
+      </p>
+
       <h2>FAQ</h2>
       <FaqList items={FAQ} />
 
       <Related
         links={[
           { href: '/about/', label: 'About', description: 'Who publishes this independent guide.' },
-          {
-            href: '/privacy/',
-            label: 'Privacy',
-            description: 'Accounts, outbound links, and AdSense disclosure.',
-          },
-          {
-            href: '/safety/',
-            label: 'Safety checklist',
-            description: 'Paper-first defaults and Needs approval posture.',
-          },
+          { href: '/terms/', label: 'Terms of use', description: 'Acceptable use and site limits.' },
+          { href: '/privacy/', label: 'Privacy', description: 'Accounts, analytics, and advertising disclosure.' },
+          { href: '/editorial-policy/', label: 'Editorial policy', description: 'Independence and paper-first rules.' },
+          { href: '/safety/', label: 'Safety checklist', description: 'Paper-first defaults and Needs approval.' },
         ]}
       />
-      <p>
-        <Link href="/about/">About</Link>
-        {' · '}
-        <Link href="/privacy/">Privacy</Link>
-        {' · '}
-        <Link href="/">Home</Link>
-      </p>
-    </>
+    </article>
   );
 }

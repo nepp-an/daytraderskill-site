@@ -1,69 +1,153 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Related } from '@/components/Related';
-import { BRAND, UPSTREAM_REPO, UPSTREAM_LICENSE } from '@/lib/site';
+import { BRAND, CONTACT_EMAIL, SITE_ORIGIN, UPSTREAM_AUTHOR, UPSTREAM_LICENSE, UPSTREAM_REPO } from '@/lib/site';
 import { withPageOg } from '@/lib/seo';
 
 export const metadata: Metadata = withPageOg({
   title: { absolute: 'About Day Trader Skill — Independent Guide, Not Official' },
   description:
-    'DayTraderSkill.com is an independent guide to Day Trader Skill for Claude — not the official GitHub project, not a broker, and not financial advice.',
+    'DayTraderSkill.com is an independent paper-first guide to Day Trader Skill for Claude — not the official GitHub project, not a broker, and not financial advice.',
   alternates: { canonical: '/about/' },
 });
 
 export default function AboutPage() {
   return (
-    <>
-      <h1>About Day Trader Skill</h1>
+    <article className="article">
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/">Home</Link> / About
+      </nav>
+
+      <header className="article-head">
+        <p className="eyebrow">About this site</p>
+        <h1>About DayTraderSkill.com</h1>
+        <p className="article-meta">
+          <span>DayTraderSkill editorial team</span>
+          <span>AI-assisted, human-reviewed</span>
+          <span>
+            Updated <time dateTime="2026-12-04">4 December 2026</time> (Asia/Shanghai)
+          </span>
+        </p>
+      </header>
+
       <div className="tldr">
-        <strong>In short.</strong> {BRAND} is an independent English guide to the open-source
-        Day Trader Skill pack for Claude. We publish install, safety, troubleshooting, and
-        comparison pages. We are <strong>not</strong> the official GitHub project, not a broker,
-        and not an advisory firm.
+        <strong>In short.</strong> {BRAND} ({SITE_ORIGIN}) is an independent English guide to
+        paper-first day trading practice and to the open-source Day Trader Skill pack for Claude. We
+        publish install, safety, troubleshooting, tool, and comparison pages. We are{' '}
+        <strong>not</strong> the official GitHub project, not a broker, and not an advisory firm.
+        Nothing here is financial advice.
       </div>
-      <h2>Independence</h2>
+
+      <h2>What this site is</h2>
       <p>
-        Upstream project (MIT):{' '}
-        <a href={UPSTREAM_REPO} rel="noopener noreferrer" target="_blank">
-          {UPSTREAM_REPO}
-        </a>{' '}
-        — license {UPSTREAM_LICENSE}. This website rewrites concepts for learners; it is not a
-        mirror of the README and not endorsed by the upstream authors unless they say so themselves.
-      </p>
-      <h2>Editorial standards</h2>
-      <ul>
-        <li>Education and software guides, not investment advice.</li>
-        <li>Paper trading default; no profit promises; no trade-on-your-behalf offers.</li>
-        <li>Prefer differentiation via troubleshoot matrices, safety checklists, and honest VS tables.</li>
-        <li>Call out upstream freshness risk when pushes look stalled.</li>
-      </ul>
-      <p className="article-meta">
-        <span>DayTraderSkill editorial team</span>
-        <span>AI-assisted, human-reviewed</span>
-        <span>Reviewed 10 November 2026</span>
+        This website is a static education and tutorial hub. It explains retail day trading
+        concepts, a paper-practice workflow, risk limits, and how a third-party Claude skill pack
+        is installed and used on your own machine. Browser calculators on the{' '}
+        <Link href="/tools/">tools hub</Link> help you check a written plan — they do not place
+        orders. The <Link href="/learn/">learning hub</Link> and{' '}
+        <Link href="/faq/">FAQ</Link> collect the questions the install guides should not have to
+        repeat.
       </p>
       <p>
         Pages are drafted with AI assistance and reviewed by the site editorial team against primary
         sources before publication. We do not publish invented author names, personal biographies, or
-        financial credentials. Read the full{' '}
-        <Link href="/editorial-policy/">editorial policy</Link> for our independence, sourcing,
-        dating, advertising, and affiliate rules.
+        financial credentials. The <Link href="/editorial-policy/">editorial policy</Link> states
+        those rules in full, including advertising and affiliate limits.
       </p>
-      <h2>Contact / privacy</h2>
+
+      <h2>What this site is not</h2>
+      <ul>
+        <li>
+          <strong>Not the official Day Trader Skill project.</strong> We are not affiliated with,
+          endorsed by, or sponsored by the upstream authors.
+        </li>
+        <li>
+          <strong>Not a broker or an investment adviser.</strong> We do not open accounts, execute
+          orders, or give personalized recommendations.
+        </li>
+        <li>
+          <strong>Not a signal service.</strong> We do not sell alerts, copy trading, or promised
+          returns, and we do not trade on your behalf.
+        </li>
+        <li>
+          <strong>Not a user-account product.</strong> There is no login on this site. Do not send
+          passwords, API keys, or brokerage secrets to us.
+        </li>
+      </ul>
+
+      <h2>Paper-first is the default</h2>
       <p>
-        See <Link href="/contact/">Contact</Link> for corrections and site feedback, and{' '}
-        <Link href="/privacy/">Privacy</Link> for how this static site handles data. We do not offer
-        user accounts.
+        Day trading can produce severe losses. The workflow we document starts on paper: write a
+        plan, size a practice position, record the session, and keep a human confirmation on any
+        tool that can reach an order path. A practical order of pages is the{' '}
+        <Link href="/learn/">learning hub</Link>, the{' '}
+        <Link href="/paper-trading/">paper-trading guide</Link> (including the journal), the{' '}
+        <Link href="/safety/">safety checklist</Link>, and only then the{' '}
+        <Link href="/install/">install guide</Link> if you still want the Claude skills.
       </p>
+
+      <h2>This guide and the official repository</h2>
+      <p>
+        The software lives in the {UPSTREAM_LICENSE} repository maintained by {UPSTREAM_AUTHOR}:{' '}
+        <a href={UPSTREAM_REPO} rel="noopener noreferrer" target="_blank">
+          github.com/Jakeschincariol/day-trader-skill
+        </a>
+        . That repository is the source for skill folders, <code className="inline">SKILL.md</code>{' '}
+        files, and Python helpers. This website is a separate tutorial: install paths, module
+        explainers, safety notes, and practice tools. It does not publish the code, accept upstream
+        issues, or speak for the authors.
+      </p>
+      <p>
+        If a README, a release note, or a skill file disagrees with a page here, treat the
+        repository as the source for how the pack currently behaves, and use{' '}
+        <Link href="/contact/">Contact</Link> if this guide should be corrected. Command names such
+        as trader-scanner are Claude Code commands, not addresses on this website; the scanner
+        module is documented at <Link href="/skills/scanner/">the scanner guide</Link>.
+      </p>
+
+      <h2>Where to start on this site</h2>
+      <ul>
+        <li>
+          <Link href="/learn/">Learn</Link> — what day trading is, a beginner path, and how to
+          start on paper.
+        </li>
+        <li>
+          <Link href="/paper-trading/">Paper trading</Link> — practice workflow, simulator limits,
+          checklist, and journal.
+        </li>
+        <li>
+          <Link href="/tools/">Tools</Link> — position-size and risk/reward calculators, plus
+          skill-install guides.
+        </li>
+        <li>
+          <Link href="/skills/">Eleven skill modules</Link> — what each command reads and writes,
+          with the human approval gate in view.
+        </li>
+        <li>
+          <Link href="/faq/">FAQ</Link> — official-site, advice, and auto-trade questions in short
+          form.
+        </li>
+      </ul>
+
+      <h2>Contact and legal pages</h2>
+      <p>
+        Corrections, privacy questions, and site feedback:{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or the{' '}
+        <Link href="/contact/">contact page</Link>. That is the only address we publish. The{' '}
+        <Link href="/privacy/">privacy policy</Link> explains accounts, analytics, and advertising.{' '}
+        <Link href="/terms/">Terms of use</Link> cover acceptable use, warranties, and the same
+        “not a broker / not official” limits.
+      </p>
+
       <Related
         links={[
-          { href: '/', label: 'Home' },
-          { href: '/editorial-policy/', label: 'Editorial policy' },
-          { href: '/contact/', label: 'Contact' },
-          { href: '/privacy/', label: 'Privacy' },
-          { href: '/changelog-watch/', label: 'Changelog watch' },
+          { href: '/editorial-policy/', label: 'Editorial policy', description: 'Independence, sourcing, and advertising rules.' },
+          { href: '/terms/', label: 'Terms of use', description: 'How you may use this independent guide.' },
+          { href: '/contact/', label: 'Contact', description: 'Corrections and privacy questions.' },
+          { href: '/privacy/', label: 'Privacy', description: 'No accounts on this static site; ad disclosure.' },
+          { href: '/faq/', label: 'FAQ', description: 'Official site, advice, and auto-trade answers.' },
         ]}
       />
-    </>
+    </article>
   );
 }
