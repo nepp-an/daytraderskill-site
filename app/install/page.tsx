@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { Related } from '@/components/Related';
+import { SlashCommand } from '@/components/SlashCommand';
 import { ToolsNav } from '@/components/ToolsNav';
 import { UPSTREAM_REPO } from '@/lib/site';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
@@ -37,7 +38,7 @@ export default function InstallPage() {
           description: DESCRIPTION,
           path: '/install/',
           datePublished: '2026-11-05',
-          dateModified: '2026-11-30',
+          dateModified: '2026-12-04',
         })}
       />
       <ToolsNav current="/install/" />
@@ -53,7 +54,7 @@ export default function InstallPage() {
         <strong>In short.</strong> This is the <strong>day trader skill install</strong> guide —
         including the <strong>Claude Code trading skill</strong> plugin path. Path A (paste URL) is
         fastest for Claude chat. Path B is for Claude Code plugins. Path C copies folders for plain{' '}
-        <code className="inline">/trader-*</code> commands. Path D pastes a single{' '}
+        <SlashCommand command="trader-*" href="/skills/" /> commands. Path D pastes a single{' '}
         <code className="inline">SKILL.md</code> when you cannot install tools. Always set paper
         defaults and read the <Link href="/safety/">safety checklist</Link> before any broker
         connector. Source:{' '}
@@ -62,6 +63,13 @@ export default function InstallPage() {
         </a>{' '}
         — this page is not the official site.
       </div>
+      <p>
+        Names such as <SlashCommand command="trader-scanner" /> are Claude Code slash commands and
+        local skill-folder names, not addresses on this website. This site documents the scanner
+        module at <Link href="/skills/scanner/">the scanner guide</Link>, not as a site path that
+        matches the command name. The same pattern applies to the other modules on the{' '}
+        <Link href="/skills/">skills index</Link>.
+      </p>
 
       <div className="callout danger">
         <p>
@@ -136,7 +144,7 @@ export default function InstallPage() {
             <td>
               <a href="#path-c">C · Copy folders</a>
             </td>
-            <td>You want plain <code className="inline">/trader-scanner</code> style names</td>
+            <td>You want plain <SlashCommand command="trader-scanner" /> style names</td>
             <td>You maintain updates with git pull + re-copy</td>
           </tr>
           <tr>
@@ -216,9 +224,10 @@ export default function InstallPage() {
         </li>
         <li>
           Expect namespaced commands such as{' '}
-          <code className="inline">/day-trader-skill:trader-scanner</code>. If a tutorial shows bare{' '}
-          <code className="inline">/trader-scanner</code>, either adjust for the namespace or use Path
-          C.
+          <SlashCommand command="day-trader-skill:trader-scanner" />. If a tutorial shows the bare{' '}
+          <SlashCommand command="trader-scanner" /> command, either adjust for the namespace or use
+          Path C. Those names are Claude commands, not pages on this site; the scanner guide is{' '}
+          <Link href="/skills/scanner/">/skills/scanner/</Link>.
         </li>
         <li>
           If a command “does nothing,” jump to the{' '}
@@ -256,7 +265,7 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
         </li>
         <li>
           Restart / reload Claude Code if commands do not appear. You should get plain{' '}
-          <code className="inline">/trader-scanner</code> style names.
+          <SlashCommand command="trader-scanner" /> style command names, not new website paths.
         </li>
         <li>
           When upstream updates (if it does), <code className="inline">git pull</code> and re-copy —

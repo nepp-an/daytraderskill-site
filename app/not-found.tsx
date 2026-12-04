@@ -5,7 +5,6 @@ export const metadata: Metadata = {
   title: { absolute: 'Page not found — DayTraderSkill.com' },
   description:
     'This address is not a page on DayTraderSkill.com. Open the home page, the install guide, or the command comparison instead.',
-  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {
@@ -30,6 +29,13 @@ export default function NotFound() {
         </li>
         <li>
           <Link href="/install/">Install guide</Link>
+        </li>
+        <li>
+          <Link href="/skills/scanner/">Scanner module page</Link> (the trader-scanner command is
+          not a site path)
+        </li>
+        <li>
+          <Link href="/faq/">FAQ</Link>
         </li>
       </ul>
     </>

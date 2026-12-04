@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { FaqList, faqJsonLd } from '@/components/Faq';
 import { JsonLd } from '@/components/JsonLd';
 import { Related } from '@/components/Related';
+import { SlashCommand } from '@/components/SlashCommand';
 import { ToolsNav } from '@/components/ToolsNav';
 import { SKILLS } from '@/lib/skills';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
@@ -66,7 +67,7 @@ export default function SkillsIndexPage() {
             description: DESCRIPTION,
             path: '/skills/',
             datePublished: '2026-11-05',
-            dateModified: '2026-11-30',
+            dateModified: '2026-12-04',
           }),
           faqJsonLd(faqs),
         ]}
@@ -89,13 +90,12 @@ export default function SkillsIndexPage() {
         scanner page does not send you to the same four places as the disclosure tracker page.
       </p>
       <p>
-        Looking for a specific command? Time Machine is{' '}
-        <Link href="/skills/timemachine/">
-          <code className="inline">/trader-timemachine</code>
-        </Link>
-        . The table below lists all eleven. The sections after the table describe what each module
-        accepts, what it writes, and what it will not do, so you can decide whether you need that
-        command at all.
+        Command names such as <SlashCommand command="trader-timemachine" /> are Claude Code slash
+        commands and module identifiers, not website paths. Time Machine is documented at{' '}
+        <Link href="/skills/timemachine/">the Time Machine guide</Link>. The table below lists all
+        eleven, each linked to its existing module page. The sections after the table describe what
+        each module accepts, what it writes, and what it will not do, so you can decide whether you
+        need that command at all.
       </p>
 
       <figure className="page-visual">
@@ -126,9 +126,7 @@ export default function SkillsIndexPage() {
             <tr key={s.slug}>
               <td>{i + 1}</td>
               <td>
-                <Link href={`/skills/${s.slug}/`}>
-                  <code>{s.command}</code>
-                </Link>
+                <SlashCommand command={s.command} />
               </td>
               <td>
                 <Link href={`/skills/${s.slug}/`}>{s.name}</Link>
@@ -157,7 +155,7 @@ export default function SkillsIndexPage() {
         <section key={s.slug} aria-labelledby={`mod-${s.slug}`}>
           <h3 id={`mod-${s.slug}`}>
             <Link href={`/skills/${s.slug}/`}>{s.name}</Link>{' '}
-            (<code className="inline">{s.command}</code>)
+            (<SlashCommand command={s.command} />)
           </h3>
           <p>{s.summary}</p>
           <ul>

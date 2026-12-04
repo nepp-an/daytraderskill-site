@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { FaqList, faqJsonLd } from '@/components/Faq';
 import { JsonLd } from '@/components/JsonLd';
 import { Related } from '@/components/Related';
+import { SlashCommand } from '@/components/SlashCommand';
 import { SKILLS, getSkill } from '@/lib/skills';
 import { getSkillGuide } from '@/lib/skillGuides';
 import { UPSTREAM_REPO } from '@/lib/site';
@@ -46,7 +47,7 @@ export default function SkillPage({ params }: { params: { slug: string } }) {
       </p>
       <h1>
         {skill.slug === 'broker' ? 'Broker Order Executor' : skill.name}:{' '}
-        <code>{skill.command}</code>
+        <SlashCommand command={skill.command} href="" />
       </h1>
       <div className="tldr">
         <strong>In short.</strong> {skill.summary}
@@ -69,8 +70,9 @@ export default function SkillPage({ params }: { params: { slug: string } }) {
         From a local clone, the first command is usually{' '}
         <code className="inline">{guide.firstCommand.command}</code> — {guide.firstCommand.note}.
         Commands on this page assume the cloned folders. A plugin install is namespaced as{' '}
-        <code className="inline">/day-trader-skill:trader-…</code>; see{' '}
-        <Link href="/install/">install paths</Link>.
+        <SlashCommand command={`day-trader-skill:${skill.command.replace(/^\//, '')}`} />; see{' '}
+        <Link href="/install/">install paths</Link>. Those command names are not pages on this
+        site.
       </p>
 
       <h2>Step by step</h2>

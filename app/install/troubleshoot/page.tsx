@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Related } from '@/components/Related';
+import { SlashCommand } from '@/components/SlashCommand';
 import { ToolsNav } from '@/components/ToolsNav';
 import { FaqList, faqJsonLd } from '@/components/Faq';
 import { JsonLd } from '@/components/JsonLd';
@@ -15,8 +16,8 @@ export const metadata: Metadata = withPageOg({
 
 const faqs = [
   {
-    q: 'Claude Code installed the plugin but /trader-scanner does nothing',
-    a: 'Plugin installs are namespaced. Try /day-trader-skill:trader-scanner (and the same pattern for other skills). Or copy folders (install Path C) for bare /trader-* names.',
+    q: 'Claude Code installed the plugin but the trader-scanner command does nothing',
+    a: 'Plugin installs are namespaced. Try the command day-trader-skill:trader-scanner (and the same pattern for other skills). Or copy folders (install Path C) for bare names such as trader-scanner. Those are Claude commands, not website paths; the scanner guide is https://daytraderskill.com/skills/scanner/.',
   },
   {
     q: 'SEC tools fail or get blocked',
@@ -107,8 +108,8 @@ python3 trader-alerts/alerts.py clock`}</pre>
           Troubleshoot plugins
         </a>{' '}
         guide, not from the Day Trader Skill scripts. Match the exact line you saw, then come back
-        to the matrix below if the plugin is installed but a <code className="inline">/trader-*</code>{' '}
-        command still fails.
+        to the matrix below if the plugin is installed but a{' '}
+        <SlashCommand command="trader-*" href="/skills/" /> command still fails.
       </p>
       <table className="data plugin-errors">
         <thead>
@@ -185,7 +186,7 @@ python3 trader-alerts/alerts.py clock`}</pre>
               <code>Status: ✔ enabled</code>), read the Errors tab, then run{' '}
               <code>/reload-plugins</code> if the install summary said{' '}
               <code>Run /reload-plugins to apply.</code> Namespaced commands are still{' '}
-              <code>/day-trader-skill:trader-scanner</code>.
+              <SlashCommand command="day-trader-skill:trader-scanner" />.
             </td>
           </tr>
         </tbody>
@@ -203,12 +204,13 @@ python3 trader-alerts/alerts.py clock`}</pre>
         <tbody>
           <tr>
             <td>
-              <code>/trader-scanner</code> not found after plugin install
+              <SlashCommand command="trader-scanner" /> not found after plugin install
             </td>
-            <td>Claude Code namespaces plugin skills</td>
+            <td>Claude Code namespaces plugin skills; the command is not a website path</td>
             <td>
-              Call <code>/day-trader-skill:trader-scanner</code>, or switch to folder copy for bare
-              names (<Link href="/install/#path-c">Path C</Link>)
+              Call <SlashCommand command="day-trader-skill:trader-scanner" />, or switch to folder
+              copy for bare names (<Link href="/install/#path-c">Path C</Link>). The module page is{' '}
+              <Link href="/skills/scanner/">the scanner guide</Link>.
             </td>
           </tr>
           <tr>
@@ -342,13 +344,13 @@ python3 trader-alerts/alerts.py clock`}</pre>
           <tr>
             <td>Claude Code plugin</td>
             <td>
-              <code>/day-trader-skill:trader-news</code>
+              <SlashCommand command="day-trader-skill:trader-news" />
             </td>
           </tr>
           <tr>
             <td>Copied <code>trader-*</code> folders</td>
             <td>
-              <code>/trader-news</code>
+              <SlashCommand command="trader-news" />
             </td>
           </tr>
           <tr>

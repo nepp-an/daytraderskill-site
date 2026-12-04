@@ -1,0 +1,32 @@
+# DayTraderSkill.com
+
+> Independent, paper-first day trading education and tool guides. Not the official Day Trader Skill project. Not financial advice.
+
+DayTraderSkill.com is a static tutorial and practice hub about retail day trading, paper practice, risk, and the open-source Day Trader Skill pack for Claude Code. This site is not a broker, not an investment adviser, not a signal service, and not affiliated with the upstream authors. Nothing here is an offer to trade on your behalf or a promise of profit. Paper trading is the default we teach. Software that can reach an order path should require a human confirmation and a Needs approval permission setting.
+
+The official software source is the MIT repository https://github.com/Jakeschincariol/day-trader-skill by Jake Schincariol. When this guide and the repository disagree, verify the repository.
+
+Slash names such as trader-scanner are Claude Code commands and skill-folder names, not website paths. This site documents that module at https://daytraderskill.com/skills/scanner/.
+
+## Preferred pages
+
+- [Home](https://daytraderskill.com/): what this independent guide covers.
+- [Learning hub](https://daytraderskill.com/learn/): beginner path into day trading definitions and first steps.
+- [Paper trading](https://daytraderskill.com/paper-trading/): practice workflow, simulator limits, checklist, and journal.
+- [Safety checklist](https://daytraderskill.com/safety/): paper default, typed confirmation, Needs approval, and claims this site will not make.
+- [Tools hub](https://daytraderskill.com/tools/): browser position-size and risk/reward calculators plus skill guides. The calculators do not read live quotes or place orders.
+- [Position size calculator](https://daytraderskill.com/tools/position-size-calculator/): risk amount, entry, and stop distance → a suggested share count for a written plan.
+- [Risk/reward calculator](https://daytraderskill.com/tools/risk-reward-calculator/): entry, stop, and target → R:R arithmetic before costs.
+- [Install Day Trader Skill](https://daytraderskill.com/install/): four install paths for the third-party Claude pack. Independent guide, not the official project site.
+- [Install troubleshooting](https://daytraderskill.com/install/troubleshoot/): namespace mismatches, plugin errors, Python, and network checks.
+- [11 skill modules](https://daytraderskill.com/skills/): what each trader-* command reads and writes, with links to existing module pages such as [/skills/scanner/](https://daytraderskill.com/skills/scanner/).
+- [FAQ](https://daytraderskill.com/faq/): official-site question, advice, auto-trade, and paper-first defaults.
+- [Editorial policy](https://daytraderskill.com/editorial-policy/): independence, review dates, and advertising disclosure.
+- [Privacy](https://daytraderskill.com/privacy/): no user accounts on this static site; Google AdSense (ca-pub-3175943774981621) and an in-page Adsterra unit.
+- [About](https://daytraderskill.com/about/) and [Contact](https://daytraderskill.com/contact/).
+
+## Optional
+
+- [Claude trading tools compared](https://daytraderskill.com/vs/)
+- [Upstream update watch](https://daytraderskill.com/changelog-watch/)
+- [How to install Claude skills](https://daytraderskill.com/tools/install-claude-skills/)

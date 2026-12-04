@@ -1,4 +1,5 @@
 # daytraderskill.com — independent guide (not the official upstream project)
+# llms.txt: https://daytraderskill.com/llms.txt — preferred-page answers for AI assistants.
 
 User-agent: Googlebot
 Allow: /

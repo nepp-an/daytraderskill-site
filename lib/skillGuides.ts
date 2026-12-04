@@ -194,7 +194,7 @@ export const SKILL_GUIDES: Record<string, SkillGuide> = {
       },
       {
         q: 'Can it run every 15 minutes?',
-        a: 'Upstream documents /loop 15m /trader-news or a scheduled morning task. Each check reads only new items and de-duplicates for 30 days. It still needs network access and a polite SEC identity.',
+        a: 'Upstream documents a 15-minute loop of the trader-news command, or a scheduled morning task. Each check reads only new items and de-duplicates for 30 days. It still needs network access and a polite SEC identity.',
       },
     ],
     related: [
@@ -680,7 +680,7 @@ export const SKILL_GUIDES: Record<string, SkillGuide> = {
   },
   broker: {
     metaDescription:
-      'Day Trader Skill /trader-broker: shows a paper ticket, then sends only after risk PASS, your typed yes, and Allow once. The only order-capable skill.',
+      'Day Trader Skill broker module: shows a paper ticket, then sends only after risk PASS, your typed yes, and Allow once. The only order-capable skill.',
     overview:
       'The Order Executor is the only skill in the pack that can lead to a real order, so it is the strictest. It shows a plain-language ticket and the exact JSON for Alpaca’s place_stock_order, records your yes word for word, then Claude’s own Allow once / Deny card asks again. An order reaches the market only after three gates: risk PASS for that exact order today, your explicit yes for that one order, and Allow once on a connector set to Needs approval. Paper trading is the default.',
     prerequisites: [
@@ -870,7 +870,7 @@ export const SKILL_GUIDES: Record<string, SkillGuide> = {
   },
   analyst: {
     metaDescription:
-      'Day Trader Skill Earnings Analyst (/trader-analyst): read SEC-filed revenue, margins, and EPS. It reports what was filed, not a rating or a price prediction.',
+      'Day Trader Skill Earnings Analyst: read SEC-filed revenue, margins, and EPS. It reports what was filed, not a rating or a price prediction.',
     overview:
       'The Earnings Analyst reads a company’s reported numbers from SEC EDGAR: XBRL company facts from its 10-Qs and 10-K, plus the latest earnings 8-K and its press release. It lines up revenue, gross/operating/net margins, net income and diluted EPS quarter by quarter, against the same quarter a year earlier, with trailing twelve months. It reports what was filed; it does not rate the stock or predict the next move.',
     prerequisites: [

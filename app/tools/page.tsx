@@ -57,13 +57,57 @@ export default function ToolsHubPage() {
 
       <ToolsNav current="/tools/" />
 
+      <section aria-labelledby="hub-scope-heading">
+        <div className="section-head">
+          <p className="eyebrow">Independent guide · paper first</p>
+          <h2 id="hub-scope-heading">What this tools hub is, and what it is not</h2>
+        </div>
+        <p>
+          This hub collects the browser tools and install guides that already live on
+          DayTraderSkill.com. It is not a broker, not a signal desk, and not the official Day Trader
+          Skill website. The software pack itself is the MIT repository at{' '}
+          <a href={UPSTREAM_REPO} rel="noopener noreferrer" target="_blank">
+            github.com/Jakeschincariol/day-trader-skill
+          </a>
+          . When this guide and the repository disagree about how a command currently behaves, verify
+          the repository.
+        </p>
+        <p>
+          A paper-first order of use is enough for most visits: size a practice position, check the
+          planned payoff, write the session down, and only then consider installing Claude skills.
+          Read the <Link href="/safety/">safety checklist</Link> before any order-capable connector.
+          None of these pages promises a return, ranks a strategy, or trades on your behalf.
+        </p>
+        <ol className="steps">
+          <li>
+            Open the <Link href="/tools/position-size-calculator/">position size calculator</Link>{' '}
+            with a written risk amount, entry, and stop — not a live quote feed.
+          </li>
+          <li>
+            Check the planned payoff in the{' '}
+            <Link href="/tools/risk-reward-calculator/">risk/reward calculator</Link>. The break-even
+            hit rate it shows is arithmetic before costs.
+          </li>
+          <li>
+            Record the rehearsal in the <Link href="/paper-trading/#paper-journal">paper journal</Link>{' '}
+            on the paper-trading guide.
+          </li>
+          <li>
+            If you still want the Claude pack, use the{' '}
+            <Link href="/install/">Day Trader Skill install guide</Link> and keep Needs approval on
+            anything that can reach an order path.
+          </li>
+        </ol>
+      </section>
+
       <section aria-labelledby="calculators-heading">
         <div className="section-head">
           <p className="eyebrow">Free · no login · no market data</p>
           <h2 id="calculators-heading">Paper-first calculators</h2>
           <p>
             Two browser-only arithmetic tools for a written plan. Neither one connects to a broker,
-            reads a quote, or places an order.
+            reads a quote, places an order, or includes commissions, slippage, or halts. A suggested
+            share count is a draft for paper practice, not a ticket and not a recommendation.
           </p>
         </div>
 
@@ -172,8 +216,9 @@ export default function ToolsHubPage() {
               <Link href="/skills/">The 11 skill modules</Link>
             </h2>
             <p>
-              What each <code className="inline">trader-*</code> command does, what it reads, what it
-              writes, and where the human approval gate sits.
+              What each <code className="inline">trader-*</code> Claude command does, what it reads,
+              what it writes, and where the human approval gate sits. Those names are commands, not
+              website paths.
             </p>
             <ul className="card-links">
               <li>
@@ -238,6 +283,25 @@ export default function ToolsHubPage() {
             <li>Can you remove it cleanly and audit what it wrote?</li>
           </ul>
         </div>
+      </section>
+
+      <section aria-labelledby="calculator-limits-heading">
+        <div className="section-head">
+          <h2 id="calculator-limits-heading">Limits that stay in the browser</h2>
+        </div>
+        <p>
+          The calculators run in your browser and do not store a trading account on this site. They
+          cannot see a bid, an ask, a fill, or a margin rule. If your written plan uses a stop that
+          a fast market can gap through, the “max loss” on the screen is only the loss at the planned
+          stop price — the same caution as on the <Link href="/faq/">FAQ</Link> and{' '}
+          <Link href="/safety/">safety</Link> pages.
+        </p>
+        <p>
+          The Claude skill guides on this hub are tutorials, not a substitute for the official
+          repository. Command names such as trader-scanner are Claude Code commands; this site’s
+          scanner page is <Link href="/skills/scanner/">the scanner guide</Link>, listed with the
+          other modules on the <Link href="/skills/">skills index</Link>.
+        </p>
       </section>
 
       <div className="tool-note">

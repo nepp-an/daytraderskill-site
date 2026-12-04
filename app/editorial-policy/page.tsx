@@ -204,8 +204,10 @@ export default function EditorialPolicyPage() {
       <p>
         This site displays Google AdSense advertising under publisher{' '}
         <code className="inline">ca-pub-3175943774981621</code>; <code className="inline">ads.txt</code>{' '}
-        lists the same publisher. Ads are served by Google and do not constitute our endorsement of
-        an advertiser or product.
+        lists the same Google publisher. Google Auto ads may appear on pages. A single in-page
+        Adsterra native/banner unit may also appear after the main content and above the footer.
+        Ads do not constitute our endorsement of an advertiser or product. Details are in the{' '}
+        <Link href="/privacy/">privacy policy</Link>.
       </p>
       <p>
         In this publishing cycle we do not participate in affiliate programs and we do not place
