@@ -61,6 +61,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3175943774981621"
           crossOrigin="anonymous"
         />
+        {/* pvuv.ai site analytics; own site id, not Alovra/Outlap. */}
+        <script
+          defer
+          src="https://www.pvuv.ai/f.js"
+          data-site="csqsDKxG"
+          data-api="https://in.pvuv.ai"
+        />
         {/* Adsterra popunder paused (AdSense low-value-content review). */}
       </head>
       <body>

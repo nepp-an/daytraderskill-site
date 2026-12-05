@@ -7,7 +7,7 @@ import { withPageOg } from '@/lib/seo';
 export const metadata: Metadata = withPageOg({
   title: 'Privacy Policy',
   description:
-    'Privacy policy for DayTraderSkill.com: no accounts on this static guide; outbound links to GitHub and third parties; Google Analytics and Google AdSense advertising disclosure with Ads Settings and aboutads.info opt-outs. Not financial advice.',
+    'Privacy policy for DayTraderSkill.com: no accounts on this static guide; outbound links to GitHub and third parties; Google Analytics, pvuv.ai, and Google AdSense advertising disclosure with Ads Settings and aboutads.info opt-outs. Not financial advice.',
   alternates: { canonical: '/privacy/' },
 });
 
@@ -31,8 +31,8 @@ export default function PrivacyPage() {
 
       <div className="tldr">
         {BRAND} ({SITE_ORIGIN}) is a static information site. We do not operate user accounts or ask
-        you to paste brokerage secrets here. The site uses Google Analytics 4 and may show Google
-        AdSense Auto ads. Third-party ad networks other than Google AdSense are paused during the
+        you to paste brokerage secrets here. The site uses Google Analytics 4 and pvuv.ai, and may
+        show Google AdSense Auto ads. Third-party ad networks other than Google AdSense are paused during the
         current AdSense site-review window. Third-party destinations (GitHub, Claude, brokers you
         choose) have their own policies.
       </div>
@@ -66,6 +66,15 @@ export default function PrivacyPage() {
           Google’s privacy policy
         </a>
         .
+      </p>
+      <p>
+        We also use{' '}
+        <a href="https://www.pvuv.ai/" rel="noopener noreferrer">
+          pvuv.ai
+        </a>{' '}
+        to understand how the site is used (for example, which pages are visited). It may collect
+        technical data such as pages viewed. We do not sell your personal data, and we do not join
+        this measurement to a login because this site has no accounts.
       </p>
 
       <h2>Advertising</h2>
