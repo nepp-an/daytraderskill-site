@@ -100,7 +100,7 @@ export default function PositionSizeCalculatorPage() {
       </header>
 
       <div className="tldr">
-        <strong>In short.</strong> Enter a paper account size, the percentage you are willing to risk on
+        Enter a paper account size, the percentage you are willing to risk on
         one trade, the planned entry price, and the stop distance. The calculator estimates a share
         count that keeps the loss at the stop inside that risk budget. It is arithmetic, not a trade
         recommendation.

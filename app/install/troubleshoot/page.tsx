@@ -44,7 +44,7 @@ export default function TroubleshootPage() {
       <ToolsNav current="/install/troubleshoot/" />
       <h1>Day Trader Skill not working: namespace, sandbox &amp; permissions</h1>
       <div className="tldr">
-        <strong>In short.</strong> When <strong>day trader skill</strong> looks installed but{' '}
+        When <strong>day trader skill</strong> looks installed but{' '}
         <strong>not working</strong>, it is usually a namespace mismatch, sandbox without network,
         missing permissions/Python, blocked SEC calls, or approval-card confusion — not a broken
         clone. Use the matrix below, then re-check the <Link href="/install/">install paths</Link>.

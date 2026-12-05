@@ -90,7 +90,7 @@ export default function DayTradingForBeginnersPage() {
       </header>
 
       <div className="tldr">
-        <strong>In short.</strong> Day trading is the practice of opening and closing positions within
+        Day trading is the practice of opening and closing positions within
         the same trading session. Beginners should learn market mechanics, write a simple process,
         and rehearse it on paper before risking real capital. The SEC’s{' '}
         <a

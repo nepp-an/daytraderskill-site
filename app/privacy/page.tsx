@@ -30,7 +30,7 @@ export default function PrivacyPage() {
       </header>
 
       <div className="tldr">
-        <strong>In short.</strong> {BRAND} ({SITE_ORIGIN}) is a static information site. We do not
+        {BRAND} ({SITE_ORIGIN}) is a static information site. We do not
         operate user accounts or ask you to paste brokerage secrets here. The site uses Google
         Analytics 4 and may show Google AdSense Auto ads plus one in-page Adsterra unit. Third-party
         destinations (GitHub, Claude, brokers you choose) have their own policies.

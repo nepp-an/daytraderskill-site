@@ -51,7 +51,7 @@ export default function ContactPage() {
       </header>
 
       <div className="tldr">
-        <strong>In short.</strong> Reach {BRAND} by email at{' '}
+        Reach {BRAND} by email at{' '}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> for corrections, privacy questions,
         and site feedback. We are an independent publisher — <strong>not</strong> a broker, not an
         advisory firm, and not the official Day Trader Skill project. We do not publish a phone

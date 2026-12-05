@@ -44,7 +44,7 @@ export default function TermsPage() {
       </header>
 
       <div className="tldr">
-        <strong>In short.</strong> These terms cover your use of {BRAND} ({SITE_ORIGIN}), an
+        These terms cover your use of {BRAND} ({SITE_ORIGIN}), an
         independent, paper-first educational website. We are not a broker, not an investment
         adviser, and not the official Day Trader Skill GitHub project. Nothing here is financial
         advice or a promise that we will trade for you. The guides and browser tools are provided

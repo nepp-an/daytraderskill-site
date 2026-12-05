@@ -50,7 +50,7 @@ export default function SkillPage({ params }: { params: { slug: string } }) {
         <SlashCommand command={skill.command} href="" />
       </h1>
       <div className="tldr">
-        <strong>In short.</strong> {skill.summary}
+        {skill.summary}
       </div>
       <p>
         This skill does not predict prices or guarantee outcomes. Examples below are historical or

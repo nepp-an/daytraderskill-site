@@ -100,7 +100,7 @@ export default function RiskRewardCalculatorPage() {
       </header>
 
       <div className="tldr">
-        <strong>In short.</strong> Enter a planned entry, stop, and target to see the reward-to-risk
+        Enter a planned entry, stop, and target to see the reward-to-risk
         ratio and the potential profit or loss per share. Add an optional share count for the full
         position. A ratio is arithmetic, not a probability, and a high ratio does not promise a win.
       </div>

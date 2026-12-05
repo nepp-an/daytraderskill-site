@@ -72,7 +72,7 @@ export default function VsPage() {
       <ToolsNav current="/vs/" />
       <h1>Day Trader Skill vs trader-skill v1: Claude command lists</h1>
       <div className="tldr">
-        <strong>In short.</strong> Day Trader Skill is the day-trading sequel to trader-skill v1:
+        Day Trader Skill is the day-trading sequel to trader-skill v1:
         eleven commands, public-data Python helpers, paper default, human yes before orders. The two
         packs share seven commands but are built for different horizons. v2 adds scanner, entry,
         exit and Time Machine; v1 keeps copycat, screener, tax and rebalance. This page shows the

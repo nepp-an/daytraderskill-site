@@ -31,7 +31,7 @@ export default function AboutPage() {
       </header>
 
       <div className="tldr">
-        <strong>In short.</strong> {BRAND} ({SITE_ORIGIN}) is an independent English guide to
+        {BRAND} ({SITE_ORIGIN}) is an independent English guide to
         paper-first day trading practice and to the open-source Day Trader Skill pack for Claude. We
         publish install, safety, troubleshooting, tool, and comparison pages. We are{' '}
         <strong>not</strong> the official GitHub project, not a broker, and not an advisory firm.

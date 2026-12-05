@@ -113,7 +113,7 @@ export default function PaperTradingPage() {
       </header>
 
       <div className="tldr">
-        <strong>In short.</strong> A day trading simulator lets you place orders against simulated
+        A day trading simulator lets you place orders against simulated
         capital. It is the default way to learn a platform and rehearse a process without risking
         real money. It is useful for mechanics and discipline, but it cannot fully reproduce live
         fills, liquidity, or the pressure of losing actual capital. This page embeds a synthetic

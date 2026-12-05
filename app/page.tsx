@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Day Trader Skill — Paper-First Day Trading Guide & Practice Hub',
     description:
-      'Install the open-source Day Trader Skill Claude pack, review the 11 modules, and practice on paper. Independent guide — not the official project. Not financial advice.',
+      'Independent guide to Day Trader Skill for Claude: install paths, 11 trader-* modules, and paper-first practice. Not the official project. Not financial advice.',
     url: '/',
     images: [
       {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Day Trader Skill — Paper-First Day Trading Guide & Practice Hub',
-    description: 'Independent Day Trader Skill install and module guide, plus paper-first practice. Not financial advice.',
+    description: 'Independent guide to Day Trader Skill for Claude: install paths, 11 trader-* modules, and paper-first practice. Not the official project. Not financial advice.',
     images: ['/og/home.svg'],
   },
 };
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'What is Day Trader Skill?',
-    a: 'Day Trader Skill is an open-source pack of eleven Claude skills and Python helpers (the MIT-licensed GitHub project by Jake Schincariol). This website is an independent guide to installing that pack, using the modules on paper, and troubleshooting common setup problems. It is not the official project, not a broker, and not financial advice.',
+    a: 'Paper-first practice hub for the open-source Day Trader Skill pack on Claude: eleven trader-* modules plus Python helpers (MIT-licensed GitHub project by Jake Schincariol). This site is an independent unofficial guide to install paths, module use on paper, and troubleshooting — not the official project, not a broker, and not financial advice.',
   },
   {
     q: 'How do I install Day Trader Skill?',

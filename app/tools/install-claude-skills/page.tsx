@@ -79,7 +79,7 @@ export default function InstallClaudeSkillsPage() {
       </header>
 
       <div className="tldr">
-        <strong>In short.</strong> A Claude skill is a folder of instructions, usually with a{' '}
+        A Claude skill is a folder of instructions, usually with a{' '}
         <code className="inline">SKILL.md</code> file, that Claude can load for a repeatable task.
         You can install one through a supported repository or plugin flow, or by placing the folder
         in a skills directory. The exact UI changes, so verify current Anthropic documentation. Read

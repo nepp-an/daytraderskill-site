@@ -98,7 +98,7 @@ export default function HowToStartDayTradingPage() {
       </p>
 
       <div className="tldr">
-        <strong>In short.</strong> Start with mechanics, then a written process, then paper practice,
+        Start with mechanics, then a written process, then paper practice,
         then review. Choose one market and one session. Keep a journal. Do not treat a live account
         as the finish line — it is a separate decision with real financial consequences. The SEC’s{' '}
         <a

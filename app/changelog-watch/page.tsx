@@ -72,7 +72,7 @@ export default function ChangelogWatchPage() {
       />
       <h1>Day Trader Skill GitHub watch: check official repo updates</h1>
       <div className="tldr">
-        <strong>In short.</strong> This is a watcher&apos;s checklist for the official Day Trader
+        This is a watcher&apos;s checklist for the official Day Trader
         Skill GitHub repo, not a live commit feed and not the official site. Star counts can rise
         while <em>code pushes</em> stay frozen. The repository “Updated” stamp can move without a
         new push, so open the Commits tab yourself before trusting a fork or a fresh clone.

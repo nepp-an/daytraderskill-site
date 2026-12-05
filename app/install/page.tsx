@@ -51,7 +51,7 @@ export default function InstallPage() {
         <Link href="/safety/">safety checklist</Link> before enabling any order-capable tool.
       </p>
       <div className="tldr">
-        <strong>In short.</strong> This is the <strong>day trader skill install</strong> guide —
+        This is the <strong>day trader skill install</strong> guide —
         including the <strong>Claude Code trading skill</strong> plugin path. Path A (paste URL) is
         fastest for Claude chat. Path B is for Claude Code plugins. Path C copies folders for plain{' '}
         <SlashCommand command="trader-*" href="/skills/" /> commands. Path D pastes a single{' '}

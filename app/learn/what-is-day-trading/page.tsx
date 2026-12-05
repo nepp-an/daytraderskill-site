@@ -102,7 +102,7 @@ export default function WhatIsDayTradingPage() {
       </p>
 
       <div className="tldr">
-        <strong>In short.</strong> Day trading means opening and closing a position within
+        Day trading means opening and closing a position within
         the same trading day. The trader is trying to capture intraday price movement and normally
         avoids overnight exposure. It is different from swing trading and long-term investing, and it
         is risky: the SEC’s{' '}

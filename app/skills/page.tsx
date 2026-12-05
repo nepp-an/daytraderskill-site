@@ -75,7 +75,7 @@ export default function SkillsIndexPage() {
       <ToolsNav current="/skills/" />
       <h1>Day Trader Skill modules: 11 trader-* commands</h1>
       <div className="tldr">
-        <strong>In short.</strong> This is the module index for an open-source Claude command pack —
+        This is the module index for an open-source Claude command pack —
         eleven <code className="inline">trader-*</code> commands plus optional Python helpers. If
         you have not installed the pack yet, start with the <Link href="/install/">install guide</Link>.
         Use the modules as a checklist, not as autopilot. A usual rehearsal order is scanner, news,

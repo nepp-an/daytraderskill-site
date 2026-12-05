@@ -87,7 +87,7 @@ export default function FaqPage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <h1>Day Trader Skill FAQ: official site, advice, and auto-trade</h1>
       <div className="tldr">
-        <strong>In short.</strong> Short answers for questions the install guides skip: is this
+        Short answers for questions the install guides skip: is this
         the official site, is it financial advice, does it auto-trade, and what the paper default
         and approvals actually mean.
       </div>

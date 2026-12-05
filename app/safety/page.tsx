@@ -41,7 +41,7 @@ export default function SafetyPage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <h1>Claude skill safety checklist: paper-trading defaults and the Needs approval gate</h1>
       <div className="tldr">
-        <strong>In short.</strong> <strong>Claude day trader skill safety</strong> means treating the
+        <strong>Claude day trader skill safety</strong> means treating the
         pack as <strong>assisted workflow software</strong>, not a profit engine. Keep{' '}
         <strong>paper trading</strong> on, require a typed <strong>yes</strong> per ticket, set
         connectors to <strong>Needs approval</strong> (never Always allow), keep API keys out of
