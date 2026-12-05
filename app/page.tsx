@@ -109,11 +109,11 @@ export default function HomePage() {
               Install Day Trader Skill, then practice on paper.
             </h1>
             <p className="hero-lead">
-              This site shows how to install the open-source <strong>Day Trader Skill</strong> pack
-              for Claude, what the eleven <code className="inline">trader-*</code> modules do, and
-              what to check when a command does not appear. You can also practise the workflow here
-              on paper. It is not the official project, and it does not place trades or sell
-              signals.
+              Paper-first practice hub for the open-source <strong>Day Trader Skill</strong> pack
+              on Claude: install paths, what the eleven <code className="inline">trader-*</code>{' '}
+              modules do, and what to check when a command does not appear. This is an independent
+              unofficial guide — not the official project, and not financial advice. It does not
+              place trades or sell signals.
             </p>
 
             <div className="cta-row">
@@ -593,11 +593,12 @@ export default function HomePage() {
           <span className="featured-badge">Featured tool · Third party</span>
           <h2 id="featured-heading">The upstream pack, in more detail</h2>
           <p>
-            The Day Trader Skill pack is an open-source collection of Claude skills and Python
-            helpers for scanning, planning, simulating, sizing, and risk-checking a trade workflow.
-            The install and module doors at the top of this page are the practical entry. This
-            section only adds the independence and safety limits: we are not the official site, and
-            the pack is not a signal service.
+            Day Trader Skill is a paper-first practice pack: eleven <code className="inline">trader-*</code>{' '}
+            Claude modules plus Python helpers for scanning, planning, simulating, sizing, and
+            risk-checking a trade workflow. This site is an independent unofficial guide to install
+            and use that pack — not the official project, and not financial advice. The install and
+            module doors at the top of this page are the practical entry; this section only adds
+            independence and safety limits, and the pack is not a signal service.
           </p>
           <ul className="featured-points">
             <li>
