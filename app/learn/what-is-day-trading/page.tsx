@@ -207,7 +207,7 @@ export default function WhatIsDayTradingPage() {
         </tbody>
       </table>
 
-      <h2>How an intraday trade works — an illustrative example</h2>
+      <h2 id="how-day-trading-works">How does day trading work? An illustrative same-session example</h2>
       <p>
         Suppose a stock is quoted at $50.00 bid and $50.02 ask. A buyer using a market order might
         pay $50.02, while a seller might receive $50.00. The $0.02 gap is the spread, and it is a
@@ -391,8 +391,10 @@ export default function WhatIsDayTradingPage() {
         step-by-step version. Before any live decision, read{' '}
         <Link href="/safety/">the safety and risk checklist</Link> and practise in a{' '}
         <Link href="/paper-trading/">paper account</Link>. If you are testing a written plan, the{' '}
-        <Link href="/tools/position-size-calculator/">position size calculator</Link> makes the
-        distance from entry to invalidation visible in dollars.
+        <Link href="/tools/position-size-calculator/">stock position size calculator</Link> makes the
+        distance from entry to invalidation visible in dollars, and the{' '}
+        <Link href="/tools/risk-reward-calculator/">risk-reward calculator</Link> compares that risk
+        with a planned target.
       </p>
 
 
@@ -415,6 +417,16 @@ export default function WhatIsDayTradingPage() {
             href: '/paper-trading/',
             label: 'What is paper trading?',
             description: 'How simulated orders work and where they fall short.',
+          },
+          {
+            href: '/tools/position-size-calculator/',
+            label: 'Stock position size calculator',
+            description: 'Turn a risk budget and stop distance into a share count.',
+          },
+          {
+            href: '/tools/risk-reward-calculator/',
+            label: 'Risk-reward calculator',
+            description: 'Compare planned risk with a planned target before costs.',
           },
           {
             href: '/safety/',

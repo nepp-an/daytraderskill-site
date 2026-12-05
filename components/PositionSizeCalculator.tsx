@@ -28,6 +28,9 @@ type Fields = {
 
 const EMPTY: Fields = { account: '', risk: '1', entry: '', stop: '' };
 
+/** Worked Example A from the page — arithmetic demo only, not a trade idea. */
+const EXAMPLE_A: Fields = { account: '10000', risk: '1', entry: '50', stop: '2' };
+
 export function PositionSizeCalculator() {
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [showResult, setShowResult] = useState(false);
@@ -94,6 +97,11 @@ export function PositionSizeCalculator() {
   function reset() {
     setFields(EMPTY);
     setShowResult(false);
+  }
+
+  function loadExample() {
+    setFields(EXAMPLE_A);
+    setShowResult(true);
   }
 
   return (
@@ -167,6 +175,9 @@ export function PositionSizeCalculator() {
             <button className="btn primary small" type="button" onClick={() => setShowResult(true)}>
               Calculate position size
             </button>
+            <button className="btn small ghost" type="button" onClick={loadExample}>
+              Load $10k example
+            </button>
             <button className="btn small ghost" type="button" onClick={reset}>
               Reset
             </button>
@@ -234,11 +245,14 @@ export function PositionSizeCalculator() {
 
               <h3>Put the number to work</h3>
               <div className="calc-actions">
-                <Link className="btn small" href="/learn/day-trading-for-beginners/">
-                  Beginner pillar
+                <Link className="btn small" href="/paper-trading/">
+                  Paper trading guide
                 </Link>
                 <Link className="btn small ghost" href="/learn/how-to-start-day-trading/">
                   How to start
+                </Link>
+                <Link className="btn small ghost" href="/tools/risk-reward-calculator/">
+                  Risk-reward calculator
                 </Link>
                 <Link className="btn small ghost" href="/safety/#risk">
                   Risk rules

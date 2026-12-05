@@ -217,8 +217,8 @@ export default function HowToStartDayTradingPage() {
             Include the setup you are studying, the entry trigger, invalidation, position size,
             maximum loss, and a stop-trading rule. Add a rule for what you will do when the market
             is unclear: usually, no trade. Use the{' '}
-            <Link href="/tools/position-size-calculator/">position size calculator</Link> to turn the
-            risk budget into shares, and the{' '}
+            <Link href="/tools/position-size-calculator/">stock position size calculator</Link> to turn
+            the risk budget into shares, and the{' '}
             <Link href="/tools/risk-reward-calculator/">risk-reward calculator</Link> to record the
             payoff you intend to test. The plan should be short enough to follow under pressure.
           </p>
@@ -266,8 +266,11 @@ export default function HowToStartDayTradingPage() {
           <p>
             There is no certificate that makes live trading suitable. If you ever consider it, use
             only risk capital, keep position sizes small relative to the account, and understand
-            that paper results can flatter a strategy. This site does not recommend that you make
-            that switch.
+            that paper results can flatter a strategy. For U.S. margin accounts, also verify your
+            broker&apos;s current intraday margin rules under FINRA Regulatory Notice 26-10
+            (effective 4 June 2026; members may phase in until 20 October 2027) — the old
+            pattern-day-trader / $25,000 framing may no longer apply at your firm. This site does
+            not recommend that you make the live switch.
           </p>
         </li>
       </ol>

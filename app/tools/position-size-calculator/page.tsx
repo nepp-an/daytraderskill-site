@@ -94,7 +94,7 @@ export default function PositionSizeCalculatorPage() {
         <p className="eyebrow">Tools · Free calculator</p>
         <h1>Stock Position Size Calculator</h1>
         <p className="article-meta">
-          <span>Reviewed 5 November 2026</span>
+          <span>Reviewed 5 December 2026</span>
           <span>Browser-only</span>
         </p>
       </header>
@@ -131,6 +131,32 @@ export default function PositionSizeCalculatorPage() {
         </figcaption>
       </figure>
 
+
+      <h2>How to use this stock position size calculator</h2>
+      <ol className="steps">
+        <li>
+          <strong>Enter the paper account size.</strong> Use the balance you are studying with, not a
+          fantasy balance you hope to have later.
+        </li>
+        <li>
+          <strong>Choose a risk percent for one trade.</strong> Educational examples often use a small
+          single-digit percent of the account. That is a planning convention, not personal advice.
+        </li>
+        <li>
+          <strong>Enter the planned entry price.</strong> This sets position value once shares are
+          known; it does not change the dollar risk budget by itself.
+        </li>
+        <li>
+          <strong>Enter the stop distance in dollars per share.</strong> If you plan to buy at $50 and
+          invalidate at $48, the stop distance is $2.00 (entry minus stop). The tool asks for that
+          distance so the formula stays explicit.
+        </li>
+        <li>
+          <strong>Read the whole-share count and position value.</strong> The result is arithmetic for
+          a written paper plan. It is not a broker order and not a recommendation to trade.
+        </li>
+      </ol>
+
       <PositionSizeCalculator />
 
       <h2>How the position size calculator works</h2>
@@ -149,11 +175,21 @@ export default function PositionSizeCalculatorPage() {
         <br />
         position value = suggested shares × entry price
       </div>
+      <h2>Worked stock examples</h2>
       <p>
-        For example, a $25,000 paper account with a 1% risk budget gives $250 of risk. If the planned
-        entry is $50.00 and the stop is $47.50, the stop distance is $2.50 per share. Dividing $250 by
-        $2.50 gives 100 shares, with a notional value of $5,000. That example is arithmetic only; it
-        is not a recommendation to trade that stock or that size.
+        <strong>Example A — $10,000 paper account, 1% risk, $50 entry, $48 stop.</strong> Risk budget
+        = $10,000 × 1% = $100. Stop distance = $50 − $48 = $2 per share. Shares = floor($100 ÷ $2) =
+        50. Position value at entry = 50 × $50 = $2,500 (25% of the account). If the stop fills at
+        $48, the planned loss is about $100 before fees and slippage.
+      </p>
+      <p>
+        <strong>Example B — $25,000 paper account, 1% risk, $50 entry, $47.50 stop.</strong> Risk
+        budget = $250. Stop distance = $2.50. Shares = floor($250 ÷ $2.50) = 100. Position value =
+        $5,000. Same formula; wider stop → fewer shares for the same risk budget.
+      </p>
+      <p>
+        Both examples are arithmetic only. They are not recommendations to trade those stocks or
+        sizes. Use the “Load $10k example” control on the calculator to see Example A in the form.
       </p>
       <p>
         The calculator rounds down to whole shares. If the risk budget is too small to buy even one
@@ -190,8 +226,10 @@ export default function PositionSizeCalculatorPage() {
           at the quoted price.
         </li>
         <li>
-          <strong>Borrow and margin rules.</strong> Short selling, leverage, and pattern-day-trader
-          requirements vary by broker and jurisdiction.
+          <strong>Borrow and margin rules.</strong> Short selling and leverage vary by broker. For
+          U.S. margin accounts, FINRA Regulatory Notice 26-10 (effective 4 June 2026, phase-in until
+          20 October 2027) replaced the old pattern-day-trader designation and $25,000 minimum with
+          new intraday margin standards — confirm your firm&apos;s current house rules.
         </li>
         <li>
           <strong>Your personal situation.</strong> The tool has no idea whether risking that amount
@@ -218,6 +256,11 @@ export default function PositionSizeCalculatorPage() {
             href: '/tools/risk-reward-calculator/',
             label: 'Risk-reward calculator',
             description: 'Compare the distance to the stop with the distance to the target.',
+          },
+          {
+            href: '/learn/what-is-day-trading/',
+            label: 'What is day trading?',
+            description: 'Same-session definition and how an intraday trade works.',
           },
           {
             href: '/paper-trading/',

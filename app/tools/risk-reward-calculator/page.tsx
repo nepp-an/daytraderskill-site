@@ -94,7 +94,7 @@ export default function RiskRewardCalculatorPage() {
         <p className="eyebrow">Tools · Free calculator</p>
         <h1>Risk-Reward Calculator</h1>
         <p className="article-meta">
-          <span>Reviewed 5 November 2026</span>
+          <span>Reviewed 5 December 2026</span>
           <span>Browser-only</span>
         </p>
       </header>
@@ -210,8 +210,13 @@ export default function RiskRewardCalculatorPage() {
         links={[
           {
             href: '/tools/position-size-calculator/',
-            label: 'Position size calculator',
+            label: 'Stock position size calculator',
             description: 'Turn the stop distance and risk budget into a share count.',
+          },
+          {
+            href: '/learn/what-is-day-trading/',
+            label: 'What is day trading?',
+            description: 'Same-session definition before you size a paper plan.',
           },
           {
             href: '/paper-trading/',

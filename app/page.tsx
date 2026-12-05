@@ -126,6 +126,9 @@ export default function HomePage() {
               <Link className="btn ghost" href="/paper-trading/">
                 Paper trading simulator
               </Link>
+              <Link className="btn ghost" href="/learn/what-is-day-trading/">
+                What is day trading?
+              </Link>
             </div>
 
             <ul className="hero-points">
@@ -161,6 +164,84 @@ export default function HomePage() {
               decisions. No market connection.
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section className="hub-section" id="market-mechanics" aria-labelledby="market-mechanics-heading">
+        <div className="section-head">
+          <p className="eyebrow">Market mechanics · paper-first</p>
+          <h2 id="market-mechanics-heading">Day trading basics and free calculators</h2>
+          <p>
+            If you arrived for definitions, a starting roadmap, or stock position sizing — not only
+            the Claude skill pack — these pages answer those intents directly. Each link opens a
+            full guide or a browser-only tool. Nothing here is a trade signal or financial advice.
+          </p>
+        </div>
+        <div className="hub-grid">
+          <article className="hub-card learn">
+            <p className="card-kicker">Definition</p>
+            <h3>What is day trading?</h3>
+            <p>
+              Meaning, same-session holding period, how an intraday trade works, and how it differs
+              from swing trading or investing.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/learn/what-is-day-trading/">What is day trading? Meaning &amp; how it works</Link>
+              </li>
+              <li>
+                <Link href="/learn/">All day trading guides</Link>
+              </li>
+            </ul>
+          </article>
+          <article className="hub-card practice">
+            <p className="card-kicker">Start roadmap</p>
+            <h3>How to start day trading</h3>
+            <p>
+              A paper-first sequence: mechanics, one market, written rules, simulator practice, and
+              a journal before any live risk.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/learn/how-to-start-day-trading/">How to start day trading step by step</Link>
+              </li>
+              <li>
+                <Link href="/paper-trading/">What is paper trading?</Link>
+              </li>
+            </ul>
+          </article>
+          <article className="hub-card risk">
+            <p className="card-kicker">Sizing</p>
+            <h3>Stock position size calculator</h3>
+            <p>
+              Turn a paper account size, risk percent, entry, and stop distance into a whole-share
+              count. Browser-only arithmetic — no broker connection.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/position-size-calculator/">Stock position size calculator</Link>
+              </li>
+              <li>
+                <Link href="/tools/risk-reward-calculator/">Risk-reward calculator</Link>
+              </li>
+            </ul>
+          </article>
+          <article className="hub-card tools">
+            <p className="card-kicker">Practice</p>
+            <h3>Paper trading simulator</h3>
+            <p>
+              Rehearse orders with simulated money, then use the checklist and journal. Paper results
+              are not live results.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/paper-trading/">Open the paper trading guide</Link>
+              </li>
+              <li>
+                <Link href="/paper-trading/#paper-journal">First-session checklist</Link>
+              </li>
+            </ul>
+          </article>
         </div>
       </section>
 
@@ -268,11 +349,15 @@ export default function HomePage() {
             discipline. The tools on this site are built to support the sequence, not to replace it.
           </p>
           <p>
-            You will also find two free calculators: one for position size and one for risk-reward.
-            They are plain arithmetic, they run in your browser, and they do not connect to a broker.
-            Use them to test a paper plan, then write down what you learned. If a number looks
-            surprising, that is a reason to study the assumption behind it, not a reason to place a
-            trade.
+            You will also find two free calculators: the{' '}
+            <Link href="/tools/position-size-calculator/">stock position size calculator</Link> and
+            the <Link href="/tools/risk-reward-calculator/">risk-reward calculator</Link>. They are
+            plain arithmetic, they run in your browser, and they do not connect to a broker. Use them
+            to test a paper plan after you read{' '}
+            <Link href="/learn/what-is-day-trading/">what day trading is</Link> and{' '}
+            <Link href="/learn/how-to-start-day-trading/">how to start day trading</Link>, then write
+            down what you learned. If a number looks surprising, that is a reason to study the
+            assumption behind it, not a reason to place a trade.
           </p>
           <ul className="guide-toc" aria-label="Guide sections">
             <li>
@@ -340,7 +425,7 @@ export default function HomePage() {
             </p>
             <ul className="card-links">
               <li>
-                <Link href="/paper-trading/">Day trading simulator</Link>
+                <Link href="/paper-trading/">What is paper trading? Simulator guide</Link>
               </li>
               <li>
                 <Link href="/paper-trading/#paper-journal">First-session checklist and journal</Link>
@@ -366,7 +451,7 @@ export default function HomePage() {
                 <Link href="/safety/#risk">Risk basics and hard rules</Link>
               </li>
               <li>
-                <Link href="/tools/position-size-calculator/">Position size calculator</Link>
+                <Link href="/tools/position-size-calculator/">Stock position size calculator</Link>
               </li>
               <li>
                 <Link href="/paper-trading/#limits">What paper cannot teach</Link>

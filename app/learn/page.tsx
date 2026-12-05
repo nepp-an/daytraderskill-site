@@ -64,7 +64,7 @@ export default function LearnHubPage() {
             description: DESCRIPTION,
             path: '/learn/',
             datePublished: '2026-11-05',
-            dateModified: '2026-11-26',
+            dateModified: '2026-12-05',
           }),
           {
             '@context': 'https://schema.org',
@@ -87,6 +87,21 @@ export default function LearnHubPage() {
                 '@type': 'WebPage',
                 name: 'How to start day trading',
                 url: 'https://daytraderskill.com/learn/how-to-start-day-trading/',
+              },
+              {
+                '@type': 'WebPage',
+                name: 'What is paper trading?',
+                url: 'https://daytraderskill.com/paper-trading/',
+              },
+              {
+                '@type': 'WebPage',
+                name: 'Stock position size calculator',
+                url: 'https://daytraderskill.com/tools/position-size-calculator/',
+              },
+              {
+                '@type': 'WebPage',
+                name: 'Risk-reward calculator',
+                url: 'https://daytraderskill.com/tools/risk-reward-calculator/',
               },
             ],
           },
@@ -190,6 +205,64 @@ export default function LearnHubPage() {
         </div>
       </section>
 
+      <section aria-labelledby="practice-tools-heading">
+        <div className="section-head">
+          <h2 id="practice-tools-heading">Practice and free calculators after the guides</h2>
+          <p>
+            These are not extra lesson chapters. They are the next stops once the vocabulary and
+            roadmap make sense: a paper simulator and two browser-only sizing tools.
+          </p>
+        </div>
+        <div className="index-grid">
+          <article className="index-card">
+            <p className="card-kicker">Practice</p>
+            <h2>
+              <Link href="/paper-trading/">What is paper trading?</Link>
+            </h2>
+            <p>
+              Definition of simulated practice, where paper stops being useful, a first-session
+              checklist, and a journal template. No live quotes and no broker connection on this
+              site&apos;s embedded ledger.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/paper-trading/">Open the paper trading guide</Link>
+              </li>
+            </ul>
+          </article>
+          <article className="index-card">
+            <p className="card-kicker">Calculator</p>
+            <h2>
+              <Link href="/tools/position-size-calculator/">Stock position size calculator</Link>
+            </h2>
+            <p>
+              Convert a paper account size, risk percent, planned entry, and stop distance into a
+              whole-share count and position value. Arithmetic only — not a recommendation.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/position-size-calculator/">Open the stock position size calculator</Link>
+              </li>
+            </ul>
+          </article>
+          <article className="index-card">
+            <p className="card-kicker">Calculator</p>
+            <h2>
+              <Link href="/tools/risk-reward-calculator/">Risk-reward calculator</Link>
+            </h2>
+            <p>
+              Compare entry, stop, and target to see the planned R:R and break-even hit rate before
+              costs. Use it with a written paper plan, not as a signal.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/risk-reward-calculator/">Open the risk-reward calculator</Link>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
       <section aria-labelledby="hub-heading">
         <h2 id="hub-heading">What this directory is for</h2>
         <p>
@@ -236,9 +309,11 @@ export default function LearnHubPage() {
         </p>
         <p>
           After the three guides, the natural next stop is not a live account. It is{' '}
-          <Link href="/paper-trading/">what paper trading is</Link> and the{' '}
-          <Link href="/safety/">safety and risk checklist</Link>. Those pages are linked at the
-          bottom so this learning hub stays a map of lessons, not a trading desk.
+          <Link href="/paper-trading/">what paper trading is</Link>, the{' '}
+          <Link href="/tools/position-size-calculator/">stock position size calculator</Link>, the{' '}
+          <Link href="/tools/risk-reward-calculator/">risk-reward calculator</Link>, and the{' '}
+          <Link href="/safety/">safety and risk checklist</Link>. The practice and calculator cards
+          above keep those next steps visible on this hub, not only in the footer.
         </p>
       </section>
 
@@ -290,9 +365,11 @@ export default function LearnHubPage() {
         </p>
         <p>
           They also will not replace a regulator, a licensed adviser, or the current rules at your
-          broker. Account minimums, pattern-day-trader style policies, and margin terms change and
-          vary. When a lesson mentions a rule, treat it as context to verify, not as a personal
-          clearance to trade.
+          broker. For U.S. margin accounts, FINRA Regulatory Notice 26-10 (effective 4 June 2026,
+          with a member phase-in until 20 October 2027) replaced the old pattern-day-trader
+          designation and $25,000 minimum with new intraday margin standards — brokers may still be
+          transitioning, and cash-account or house rules can differ. When a lesson mentions a rule,
+          treat it as context to verify, not as a personal clearance to trade.
         </p>
         <p>
           If you want practice tools after the lessons, use the paper-trading page and the
@@ -335,14 +412,19 @@ export default function LearnHubPage() {
             description: 'Definition, limits, and a first practice session.',
           },
           {
+            href: '/tools/position-size-calculator/',
+            label: 'Stock position size calculator',
+            description: 'Risk % and stop distance → whole-share count for a paper plan.',
+          },
+          {
+            href: '/tools/risk-reward-calculator/',
+            label: 'Risk-reward calculator',
+            description: 'Entry, stop, and target → planned R:R before costs.',
+          },
+          {
             href: '/safety/',
             label: 'Safety and risk checklist',
             description: 'Hard rules for paper defaults and approval gates.',
-          },
-          {
-            href: '/tools/',
-            label: 'Tools hub',
-            description: 'Simulators, Claude skills, and comparison guides.',
           },
         ]}
       />
