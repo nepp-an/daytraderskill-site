@@ -366,7 +366,9 @@ export default function WhatIsDayTradingPage() {
         firms that need more time may phase in implementation until 20 October 2027, so the policy
         at your firm may still be in transition. The new standards concern margin calculations in a
         margin account; they do not make day trading safe and they do not automatically change
-        cash-account or firm-specific rules.
+        cash-account or firm-specific rules. For counting examples and a fuller Notice 26-10
+        walk-through, see the{' '}
+        <Link href="/learn/pattern-day-trader-rule/">pattern day trader rule 2026</Link> guide.
       </p>
       <p>
         Do not rely on an old blog post or a social media screenshot for the current rule. Check the
@@ -403,6 +405,11 @@ export default function WhatIsDayTradingPage() {
 
       <Related
         links={[
+          {
+            href: '/learn/pattern-day-trader-rule/',
+            label: 'Pattern day trader rule 2026',
+            description: 'What counts as a day trade, and what FINRA Notice 26-10 changed.',
+          },
           {
             href: '/learn/day-trading-for-beginners/',
             label: 'Day trading for beginners',

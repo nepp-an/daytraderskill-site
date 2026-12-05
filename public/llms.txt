@@ -12,6 +12,7 @@ Slash names such as trader-scanner are Claude Code commands and skill-folder nam
 
 - [Home](https://daytraderskill.com/): what this independent guide covers.
 - [Learning hub](https://daytraderskill.com/learn/): beginner path into day trading definitions and first steps.
+- [Pattern day trader rule 2026](https://daytraderskill.com/learn/pattern-day-trader-rule/): what counts as a day trade and what FINRA Notice 26-10 changed (educational).
 - [Paper trading](https://daytraderskill.com/paper-trading/): practice workflow, simulator limits, checklist, and journal.
 - [Safety checklist](https://daytraderskill.com/safety/): paper default, typed confirmation, Needs approval, and claims this site will not make.
 - [Tools hub](https://daytraderskill.com/tools/): browser position-size and risk/reward calculators plus skill guides. The calculators do not read live quotes or place orders.

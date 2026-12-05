@@ -90,6 +90,11 @@ export default function LearnHubPage() {
               },
               {
                 '@type': 'WebPage',
+                name: 'Pattern day trader rule 2026',
+                url: 'https://daytraderskill.com/learn/pattern-day-trader-rule/',
+              },
+              {
+                '@type': 'WebPage',
                 name: 'What is paper trading?',
                 url: 'https://daytraderskill.com/paper-trading/',
               },
@@ -147,7 +152,7 @@ export default function LearnHubPage() {
 
       <section aria-labelledby="lessons-heading">
         <div className="section-head">
-          <h2 id="lessons-heading">Start with these three day trading guides</h2>
+          <h2 id="lessons-heading">Start with these day trading guides</h2>
           <p>Read them in order, or jump to the question you need answered today.</p>
         </div>
 
@@ -199,6 +204,23 @@ export default function LearnHubPage() {
             <ul className="card-links">
               <li>
                 <Link href="/learn/how-to-start-day-trading/">Follow the roadmap</Link>
+              </li>
+            </ul>
+          </article>
+
+          <article className="index-card">
+            <p className="card-kicker">Guide 04</p>
+            <h2>
+              <Link href="/learn/pattern-day-trader-rule/">Pattern day trader rule 2026</Link>
+            </h2>
+            <p>
+              Rules context. Open it when you need what counts as a day trade, what the old
+              pattern day trader designation meant, and what FINRA Notice 26-10 replaced — without
+              treating a margin change as a trading signal.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/learn/pattern-day-trader-rule/">Read the PDT rule guide</Link>
               </li>
             </ul>
           </article>
@@ -267,7 +289,7 @@ export default function LearnHubPage() {
         <h2 id="hub-heading">What this directory is for</h2>
         <p>
           A learning hub should make the next click obvious. These day trading guides are split so
-          each child page owns one job: a definition, a beginner pillar, or a starting sequence.
+          each child page owns one job: a definition, a beginner pillar, a starting sequence, or rules context.
           This directory exists to point you to the right job and to keep the lessons from blending
           into one undifferentiated article. If you need the full argument, leave this page and
           open the guide that matches the question.
@@ -451,6 +473,11 @@ export default function LearnHubPage() {
 
       <Related
         links={[
+          {
+            href: '/learn/pattern-day-trader-rule/',
+            label: 'Pattern day trader rule 2026',
+            description: 'What counts as a day trade and what FINRA Notice 26-10 changed.',
+          },
           {
             href: '/paper-trading/',
             label: 'What is paper trading?',
