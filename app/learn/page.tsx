@@ -332,6 +332,7 @@ export default function LearnHubPage() {
         <p>
           After the three guides, the natural next stop is not a live account. It is{' '}
           <Link href="/paper-trading/">what paper trading is</Link>, the{' '}
+          <Link href="/tools/day-trading-simulator/">day trading simulator</Link>, the{' '}
           <Link href="/tools/position-size-calculator/">stock position size calculator</Link>, the{' '}
           <Link href="/tools/risk-reward-calculator/">risk-reward calculator</Link>, and the{' '}
           <Link href="/safety/">safety and risk checklist</Link>. The practice and calculator cards
@@ -484,6 +485,11 @@ export default function LearnHubPage() {
             description: 'Definition, limits, and a first practice session.',
           },
           {
+            href: '/tools/day-trading-simulator/',
+            label: 'Day trading simulator',
+            description: 'Interactive paper orders with slippage and CSV export.',
+          },
+          {
             href: '/tools/position-size-calculator/',
             label: 'Stock position size calculator',
             description: 'Risk % and stop distance → whole-share count for a paper plan.',
@@ -500,6 +506,12 @@ export default function LearnHubPage() {
           },
         ]}
       />
+          <p className="calc-hint">
+        New practice tools live under{' '}
+        <Link href="/tools/day-trading-simulator/">day trading simulator</Link>. The beginners pillar
+        now includes a <Link href="/learn/day-trading-for-beginners/#four-month-plan">four-month plan</Link>.
+      </p>
     </div>
   );
 }
+

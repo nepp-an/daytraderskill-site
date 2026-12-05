@@ -68,6 +68,8 @@ export default function RiskRewardCalculatorPage() {
             description:
               'A free browser-only calculator that compares entry, stop, and target to show the risk-reward ratio and potential payoff.',
             path: '/tools/risk-reward-calculator/',
+            datePublished: '2026-11-05',
+            dateModified: '2026-12-05',
           }),
           {
             '@context': 'https://schema.org',
@@ -202,6 +204,15 @@ export default function RiskRewardCalculatorPage() {
         and paper-default rules around trading software.
       </p>
 
+
+      <h2>How this pairs with other tools</h2>
+      <p>
+        Use this page for the <strong>risk reward calculator</strong> intent. Size shares on the{' '}
+        <Link href="/tools/position-size-calculator/">position size calculator</Link>, estimate
+        closed-trade P&amp;L on the{' '}
+        <Link href="/tools/profit-loss-calculator/">profit loss calculator</Link>, and rehearse in the{' '}
+        <Link href="/tools/day-trading-simulator/">day trading simulator</Link>.
+      </p>
 
       <h2>Frequently asked questions</h2>
       <FaqList items={faqs} />

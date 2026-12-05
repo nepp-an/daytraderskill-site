@@ -68,6 +68,8 @@ export default function PositionSizeCalculatorPage() {
             description:
               'A free browser-only calculator that turns account size, risk percentage, entry price, and stop distance into a suggested share count.',
             path: '/tools/position-size-calculator/',
+            datePublished: '2026-11-05',
+            dateModified: '2026-12-05',
           }),
           {
             '@context': 'https://schema.org',
@@ -247,6 +249,16 @@ export default function PositionSizeCalculatorPage() {
       </p>
 
 
+      <h2>How this pairs with other tools</h2>
+      <p>
+        Size first, then check payoff in the{' '}
+        <Link href="/tools/risk-reward-calculator/">risk/reward calculator</Link>, optionally confirm
+        the combined plan in the{' '}
+        <Link href="/tools/day-trading-calculator/">day trading calculator</Link>, and rehearse fills
+        in the <Link href="/tools/day-trading-simulator/">day trading simulator</Link>. This page
+        keeps the primary keyword focus on <strong>position size calculator</strong>.
+      </p>
+
       <h2>Frequently asked questions</h2>
       <FaqList items={faqs} />
 
@@ -263,9 +275,19 @@ export default function PositionSizeCalculatorPage() {
             description: 'Same-session definition and how an intraday trade works.',
           },
           {
+            href: '/tools/day-trading-simulator/',
+            label: 'Day trading simulator',
+            description: 'Rehearse the sized trade with slippage and export a CSV log.',
+          },
+          {
+            href: '/tools/day-trading-calculator/',
+            label: 'Day trading calculator',
+            description: 'Combine size with stop and target on one screen.',
+          },
+          {
             href: '/paper-trading/',
             label: 'What is paper trading?',
-            description: 'Use the checklist and journal to rehearse the number in a simulator.',
+            description: 'Concept, checklist, and journal template.',
           },
           {
             href: '/learn/how-to-start-day-trading/',

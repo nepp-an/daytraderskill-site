@@ -158,6 +158,59 @@ export default function PatternDayTraderRulePage() {
         The next sections are about the retired FINRA designation that counted those round trips.
       </p>
 
+      <h2 id="four-in-five">The old 4 day trades in 5 trading days count</h2>
+      <p>
+        Under the retired day-trading margin requirements, the designation test asked whether a
+        margin customer executed <strong>four or more day trades within five business days</strong>.
+        FINRA’s later summary in Regulatory Notice 26-10 describes that day-trade count as part of
+        what the new intraday margin standards replace. Educational counting tips that matched the
+        old framework:
+      </p>
+      <ul>
+        <li>
+          <strong>Four is the threshold that triggered the label</strong> (unless day trades were 6%
+          or less of total trades in that five-day window).
+        </li>
+        <li>
+          <strong>Five business days</strong> means trading days on which the markets are open for
+          the relevant equity session — not “any five calendar days,” and not a rolling marketing
+          slogan invented by a blog.
+        </li>
+        <li>
+          Opening and closing the <em>same</em> security on the same day counted toward the day-trade
+          total; holding overnight did not create a day trade for that round trip.
+        </li>
+      </ul>
+      <p>
+        Brokers sometimes published their own examples for partial fills and options. Those house
+        examples were never a substitute for the firm’s current disclosure — especially during the
+        26-10 phase-in.
+      </p>
+
+      <h2 id="twenty-five-thousand">The old $25,000 minimum equity threshold</h2>
+      <p>
+        Once designated a pattern day trader under the old framework, the customer faced a{' '}
+        <strong>$25,000 minimum equity</strong> requirement tied to day-trading buying power. That
+        floor is exactly what Notice 26-10 lists among the requirements the new intraday margin
+        standards replace “in their entirety.” Important boundaries for learners:
+      </p>
+      <ul>
+        <li>
+          The $25,000 figure was a regulatory minimum for the PDT designation era — not a
+          “recommended starting bankroll,” not a profitability threshold, and not advice from this
+          site.
+        </li>
+        <li>
+          Falling below the minimum could restrict day-trading buying power until equity was restored
+          under the old rules.
+        </li>
+        <li>
+          After 4 June 2026 (with firm phase-in allowed through 20 October 2027), you must read your
+          broker’s current margin disclosure instead of assuming the screenshot of the $25,000 rule
+          still governs.
+        </li>
+      </ul>
+
       <h2>What the pattern day trader rule was</h2>
       <p>
         Under the old day-trading margin requirements in FINRA Rule 4210, a customer who executed{' '}
@@ -269,7 +322,7 @@ export default function PatternDayTraderRulePage() {
       <ol>
         <li>
           Write the plan before the simulated order — entry idea, invalidation, and maximum loss —
-          in the <Link href="/paper-trading/">paper trading</Link> journal.
+          with the <Link href="/tools/day-trading-simulator/">day trading simulator</Link> and the <Link href="/paper-trading/">paper trading</Link> journal.
         </li>
         <li>
           Size the hypothetical position with the{' '}

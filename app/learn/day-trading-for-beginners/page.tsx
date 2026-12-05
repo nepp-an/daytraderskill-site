@@ -8,12 +8,12 @@ import { JournalIcon, ScaleIcon, ShieldIcon } from '@/components/icons';
 import { articleJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Day Trading for Beginners: Paper-First Starter Guide' },
+  title: { absolute: 'Day Trading for Beginners: 4-Month Paper Plan & Checklist' },
   description:
     'Learn day trading for beginners the paper-first way: concepts, a practice sequence, real costs, common mistakes, and what to study first. Not financial advice.',
   alternates: { canonical: '/learn/day-trading-for-beginners/' },
   openGraph: {
-    title: 'Day Trading for Beginners: Paper-First Starter Guide',
+    title: 'Day Trading for Beginners: 4-Month Paper Plan & Checklist',
     description:
       'A beginner roadmap for learning day trading mechanics, costs, and risk on paper before considering live capital.',
     url: '/learn/day-trading-for-beginners/',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Day Trading for Beginners: Paper-First Starter Guide',
+    title: 'Day Trading for Beginners: 4-Month Paper Plan & Checklist',
     description: 'Mechanics, costs, a paper-first sequence, and common mistakes.',
     images: ['/og/beginners.svg'],
   },
@@ -67,7 +67,7 @@ export default function DayTradingForBeginnersPage() {
       <JsonLd
         data={[
           articleJsonLd({
-            headline: 'Day Trading for Beginners: Paper-First Starter Guide',
+            headline: 'Day Trading for Beginners: 4-Month Paper Plan & Checklist',
             description:
               'A beginner roadmap for learning day trading mechanics, costs, and risk on paper before considering live capital.',
             path: '/learn/day-trading-for-beginners/',
@@ -82,10 +82,10 @@ export default function DayTradingForBeginnersPage() {
 
       <header className="article-head">
         <p className="eyebrow">Beginner pillar</p>
-        <h1>Day trading for beginners: build skill before risking money</h1>
+        <h1>Day trading for beginners: four-month paper plan before live risk</h1>
         <p className="article-meta">
-          <span>Reviewed 5 November 2026</span>
-          <span>9 min read</span>
+          <span>Reviewed 5 December 2026</span>
+          <span>12 min read</span>
         </p>
       </header>
 
@@ -247,41 +247,83 @@ export default function DayTradingForBeginnersPage() {
         loop without risking money.
       </p>
 
-      <h2>A paper-first path for beginners in the first month</h2>
+      <h2 id="four-month-plan">A four-month paper-first plan for beginners</h2>
       <p>
-        This is an educational sequence, not a performance plan. Move at the speed that lets you
-        explain what you are doing. The goal is not to “graduate” to live trading on a schedule.
+        This is an educational sequence, not a performance plan and not a promise you will be ready
+        for live trading on a calendar. Move only as fast as you can explain what you are doing. The
+        goal is fluency on paper — not “graduating” to real money.
       </p>
       <ol className="steps">
         <li>
-          <strong>Week 1 — Learn the vocabulary.</strong> Read the{' '}
-          <Link href="/learn/what-is-day-trading/">definition of day trading</Link>, learn order
-          types, and open a simulator. Place a few test orders and watch how they fill.
+          <strong>Month 1 — Mechanics and vocabulary.</strong> Read{' '}
+          <Link href="/learn/what-is-day-trading/">what is day trading</Link> and{' '}
+          <Link href="/paper-trading/">what is paper trading</Link>. Learn order types, spreads, and
+          why fills differ from the last print. Place test orders in the{' '}
+          <Link href="/tools/day-trading-simulator/">day trading simulator</Link> and write what
+          surprised you.
         </li>
         <li>
-          <strong>Week 2 — Pick one market and one session.</strong> Study a single instrument and a
-          single time window. Write down the hours, the data source, and the conditions you will
-          ignore. Narrow beats broad when you are learning.
+          <strong>Month 2 — One market, one session, one written plan.</strong> Narrow to a single
+          instrument and time window. Draft entry conditions, invalidation, position sizing with the{' '}
+          <Link href="/tools/position-size-calculator/">position size calculator</Link>, a maximum
+          daily loss, and a stop-trading rule. Check planned payoff in the{' '}
+          <Link href="/tools/risk-reward-calculator/">risk/reward calculator</Link>.
         </li>
         <li>
-          <strong>Week 3 — Write a one-page plan.</strong> Define entry conditions, invalidation,
-          position sizing, maximum daily loss, and a stop-trading rule. Then follow it on paper for
-          several sessions.
+          <strong>Month 3 — Repetition and journaling.</strong> Run the same plan on paper for many
+          sessions. Export simulator logs when useful, and record whether you followed the plan — not
+          only whether the synthetic P&amp;L looked good. Review with the{' '}
+          <Link href="/tools/win-rate-calculator/">win rate calculator</Link> only after you have a
+          real sample of closed paper trades.
         </li>
         <li>
-          <strong>Week 4 — Journal and review.</strong> Record the reason for each simulated order,
-          the result, and whether you followed the plan. Look for repeated mistakes rather than a
-          single lucky outcome.
+          <strong>Month 4 — Stress the process, still on paper.</strong> Add friction on purpose:
+          wider slippage in the simulator, a hard daily stop, and a rule for news days. Read the{' '}
+          <Link href="/learn/pattern-day-trader-rule/">pattern day trader rule 2026</Link> page so
+          you understand historical counts versus current firm policies. Live capital remains optional
+          and separate — this site does not tell you to go live.
+        </li>
+      </ol>
+
+      <h3>Month 1 week-by-week detail</h3>
+      <ol className="steps">
+        <li>
+          <strong>Week 1 — Vocabulary.</strong> Definitions, order types, and a few simulator fills.
         </li>
         <li>
-          <strong>Repeat before adding complexity.</strong> If the process is not clear on paper,
-          adding more indicators or a live account will not fix it.
+          <strong>Week 2 — One market and one session.</strong> Write the hours and what you will ignore.
+        </li>
+        <li>
+          <strong>Week 3 — One-page plan.</strong> Entry, invalidation, size, daily loss limit.
+        </li>
+        <li>
+          <strong>Week 4 — Journal review.</strong> Look for repeated process breaks, not lucky P&amp;L.
         </li>
       </ol>
       <p>
         The <Link href="/learn/how-to-start-day-trading/">how to start day trading roadmap</Link>{' '}
-        expands each step and includes a pre-flight checklist.
+        expands the early steps. Calculators that support the plan:{' '}
+        <Link href="/tools/day-trading-calculator/">day trading calculator</Link>,{' '}
+        <Link href="/tools/profit-loss-calculator/">profit loss calculator</Link>,{' '}
+        <Link href="/tools/risk-of-ruin-calculator/">risk of ruin calculator</Link>.
       </p>
+
+      <h2 id="pre-account-checklist">Pre-account-opening checklist (still paper-first)</h2>
+      <p>
+        Opening a brokerage account is a separate decision from learning. Before you even consider
+        live credentials, you should be able to tick these educational boxes. This is not legal,
+        tax, or suitability advice.
+      </p>
+      <ul className="checklist">
+        <li>I can explain a day trade, a bid-ask spread, and the difference between market and limit orders in plain language.</li>
+        <li>I have a one-page written plan with invalidation, size method, and a daily stop.</li>
+        <li>I have rehearsed that plan in a simulator (for example the day trading simulator) and kept a journal for multiple sessions.</li>
+        <li>I have read the SEC day-trading risk bulletin and understand that many traders lose money early.</li>
+        <li>I know that paper results are not live results (slippage, emotion, and liquidity differ).</li>
+        <li>I have read how the old PDT $25,000 / 4-in-5 count worked and that FINRA Notice 26-10 changed the framework — and I will verify my own firm’s current house rules if I ever open an account.</li>
+        <li>I am not planning to fund an account with money I cannot afford to lose entirely.</li>
+        <li>I have no intention of turning on Always allow for any order-capable AI tool.</li>
+      </ul>
 
       <h2 id="costs">The costs that do not appear in the headline</h2>
       <p>

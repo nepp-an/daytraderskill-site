@@ -49,7 +49,7 @@ export const FOOTER_GROUPS: FooterGroup[] = [
   {
     title: 'Practice & risk',
     links: [
-      { href: '/paper-trading/', label: 'Day trading simulator' },
+      { href: '/paper-trading/', label: 'What is paper trading?' },
       { href: '/safety/', label: 'Safety checklist' },
       { href: '/safety/#risk', label: 'Risk basics' },
       { href: '/faq/', label: 'FAQ' },
@@ -59,12 +59,20 @@ export const FOOTER_GROUPS: FooterGroup[] = [
     title: 'Tools',
     links: [
       { href: '/tools/', label: 'Tools hub' },
+      { href: '/tools/day-trading-simulator/', label: 'Day trading simulator' },
       { href: '/tools/position-size-calculator/', label: 'Position size calculator' },
       { href: '/tools/risk-reward-calculator/', label: 'Risk/reward calculator' },
+      { href: '/tools/profit-loss-calculator/', label: 'Profit loss calculator' },
+      { href: '/tools/win-rate-calculator/', label: 'Win rate calculator' },
+      { href: '/tools/risk-of-ruin-calculator/', label: 'Risk of ruin calculator' },
+      { href: '/tools/day-trading-calculator/', label: 'Day trading calculator' },
+      { href: '/tools/trading-simulator/', label: 'Trading simulator' },
+      { href: '/tools/stock-simulator/', label: 'Stock simulator' },
       { href: '/tools/install-claude-skills/', label: 'Install Claude skills' },
       { href: '/install/', label: 'Day Trader Skill install' },
       { href: '/skills/', label: '11 skill modules' },
       { href: '/vs/', label: 'Tool comparisons' },
+      { href: '/glossary/paper-trading/', label: 'Glossary: paper trading' },
     ],
   },
   {

@@ -93,7 +93,7 @@ export default function PaperTradingPage() {
       />
 
       <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link> / Day trading simulator
+        <Link href="/">Home</Link> / What is paper trading?
       </nav>
 
       <header className="article-head">
@@ -133,6 +133,16 @@ export default function PaperTradingPage() {
           </a>{' '}
           (2005) warns that day trading is risky and that many traders suffer severe losses in
           their first months. Paper trading is a rehearsal, not a guarantee.
+        </p>
+      </div>
+
+      <div className="callout">
+        <p>
+          <strong>Looking for the interactive day trading simulator?</strong> Ticket mechanics with
+          starting capital, slippage, fees, and CSV export now live at{' '}
+          <Link href="/tools/day-trading-simulator/">/tools/day-trading-simulator/</Link>. This page
+          stays on the <em>what is paper trading</em> concept, checklist, and journal so the two
+          URLs do not compete for the same query.
         </p>
       </div>
 

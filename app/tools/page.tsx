@@ -9,7 +9,7 @@ import { UPSTREAM_REPO } from '@/lib/site';
 export const metadata: Metadata = {
   title: { absolute: 'Day Trading Tools: Calculators, Journal & Skill Guides' },
   description:
-    'Free day trading tools: a position size calculator, a risk/reward calculator, a paper journal, and Claude skill guides. Browser-only; no signals or orders.',
+    'Free day trading tools: day trading simulator, position size and risk/reward calculators, P&L, win rate, risk of ruin, and skill guides. Browser-only; no signals or orders.',
   alternates: { canonical: '/tools/' },
   openGraph: {
     title: 'Day Trading Tools: Calculators, Journal & Skill Guides',
@@ -105,15 +105,64 @@ export default function ToolsHubPage() {
       <section aria-labelledby="calculators-heading">
         <div className="section-head">
           <p className="eyebrow">Free · no login · no market data</p>
-          <h2 id="calculators-heading">Paper-first calculators</h2>
+          <h2 id="calculators-heading">Simulators and paper-first calculators</h2>
           <p>
-            Two browser-only arithmetic tools for a written plan. Neither one connects to a broker,
-            reads a quote, places an order, or includes commissions, slippage, or halts. A suggested
-            share count is a draft for paper practice, not a ticket and not a recommendation.
+            Browser-only tools for a written plan. None connect to a broker, read a live quote, or
+            place an order. Simulators rehearse mechanics; calculators do arithmetic for a paper
+            plan.
           </p>
         </div>
 
         <div className="index-grid">
+          <article className="index-card">
+            <p className="card-kicker">Primary simulator</p>
+            <h2>
+              <Link href="/tools/day-trading-simulator/">Day trading simulator</Link>
+            </h2>
+            <p>
+              Starting capital, buy/sell fills with slippage and fees, and CSV trade-log export.
+              Tool page for the <em>day trading simulator</em> keyword — not the paper-trading
+              concept guide.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/day-trading-simulator/">Open the day trading simulator →</Link>
+              </li>
+            </ul>
+          </article>
+
+          <article className="index-card">
+            <p className="card-kicker">Sequence model</p>
+            <h2>
+              <Link href="/tools/trading-simulator/">Trading simulator</Link>
+            </h2>
+            <p>
+              Multi-trade equity paths from win rate and average win/loss. Distinct from the order
+              ticket.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/trading-simulator/">Open the trading simulator →</Link>
+              </li>
+            </ul>
+          </article>
+
+          <article className="index-card">
+            <p className="card-kicker">Portfolio lots</p>
+            <h2>
+              <Link href="/tools/stock-simulator/">Stock simulator</Link>
+            </h2>
+            <p>
+              Synthetic multi-name share lots with manual marks. Stock-simulator intent, not a
+              cloned day-trade ticket.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/stock-simulator/">Open the stock simulator →</Link>
+              </li>
+            </ul>
+          </article>
+
           <article className="index-card">
             <span className="tool-teaser-icon" aria-hidden="true">
               <CalculatorIcon size={22} />
@@ -148,6 +197,58 @@ export default function ToolsHubPage() {
             <ul className="card-links">
               <li>
                 <Link href="/tools/risk-reward-calculator/">Open the risk-reward calculator →</Link>
+              </li>
+            </ul>
+          </article>
+
+          <article className="index-card">
+            <p className="card-kicker">P&amp;L</p>
+            <h2>
+              <Link href="/tools/profit-loss-calculator/">Profit loss calculator</Link>
+            </h2>
+            <p>Entry, exit, shares, side, and fees → gross and net P&amp;L.</p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/profit-loss-calculator/">Open the profit loss calculator →</Link>
+              </li>
+            </ul>
+          </article>
+
+          <article className="index-card">
+            <p className="card-kicker">Sample stats</p>
+            <h2>
+              <Link href="/tools/win-rate-calculator/">Win rate calculator</Link>
+            </h2>
+            <p>Wins, losses, and average sizes → win rate and expectancy.</p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/win-rate-calculator/">Open the win rate calculator →</Link>
+              </li>
+            </ul>
+          </article>
+
+          <article className="index-card">
+            <p className="card-kicker">Sizing warning</p>
+            <h2>
+              <Link href="/tools/risk-of-ruin-calculator/">Risk of ruin calculator</Link>
+            </h2>
+            <p>Educational ruin estimate from edge and risk units.</p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/risk-of-ruin-calculator/">Open the risk of ruin calculator →</Link>
+              </li>
+            </ul>
+          </article>
+
+          <article className="index-card">
+            <p className="card-kicker">Combined plan</p>
+            <h2>
+              <Link href="/tools/day-trading-calculator/">Day trading calculator</Link>
+            </h2>
+            <p>Size + stop + target on one planning screen.</p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/day-trading-calculator/">Open the day trading calculator →</Link>
               </li>
             </ul>
           </article>

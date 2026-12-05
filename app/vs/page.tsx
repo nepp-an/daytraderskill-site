@@ -70,6 +70,12 @@ export default function VsPage() {
         })}
       />
       <ToolsNav current="/vs/" />
+      <p className="calc-hint">
+        Other comparisons:{' '}
+        <Link href="/vs/day-trader-skill-vs-skills-hub/">Day Trader Skill vs Skills Hub-style directories</Link>
+        {' · '}
+        <Link href="/compare/day-trading-simulator-vs-paper-trading/">Simulator vs paper-trading page</Link>
+      </p>
       <h1>Day Trader Skill vs trader-skill v1: Claude command lists</h1>
       <div className="tldr">
         Day Trader Skill is the day-trading sequel to trader-skill v1:
