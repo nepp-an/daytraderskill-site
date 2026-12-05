@@ -7,7 +7,7 @@ import { UPSTREAM_REPO } from '@/lib/site';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Check the official Day Trader Skill GitHub repo: latest commits, forks, and whether updates have stalled. A watch checklist, not a live feed or official site.';
+  'Day Trader Skill GitHub watch: open the official repo Commits tab to see whether code updates stalled, then judge forks carefully. Independent checklist — not a live feed.';
 
 export const metadata: Metadata = withPageOg({
   title: { absolute: 'Day Trader Skill GitHub Watch: Check Official Repo Updates' },
@@ -65,17 +65,17 @@ export default function ChangelogWatchPage() {
             description: DESCRIPTION,
             path: '/changelog-watch/',
             datePublished: '2026-11-05',
-            dateModified: '2026-11-30',
+            dateModified: '2026-12-05',
           }),
           faqJsonLd(faqs),
         ]}
       />
       <h1>Day Trader Skill GitHub watch: check official repo updates</h1>
       <div className="tldr">
-        This is a watcher&apos;s checklist for the official Day Trader
-        Skill GitHub repo, not a live commit feed and not the official site. Star counts can rise
-        while <em>code pushes</em> stay frozen. The repository “Updated” stamp can move without a
-        new push, so open the Commits tab yourself before trusting a fork or a fresh clone.
+        Use this Day Trader Skill GitHub watch checklist to verify whether the official
+        repository still receives code pushes. Open the Commits tab yourself — star counts and the
+        repository “Updated” stamp can move without a new push. This is not a live feed and not the
+        official site; judge forks against the repo you intended to clone before any install.
       </div>
       <div className="callout warn">
         <p>

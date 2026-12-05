@@ -44,10 +44,12 @@ export default function ToolsHubPage() {
         <p className="eyebrow">Tools</p>
         <h1>Day trading tools: calculators, journal, and skill guides</h1>
         <p className="lead">
-          Use a free position size calculator and risk/reward calculator in the browser, keep a
-          paper session journal, and read independent guides to the open-source Day Trader Skill
-          pack. Every tool here has limits. None of it is a signal service, a broker, or a promise
-          of profit.
+          Free stock position size and risk/reward calculators in the browser, a paper session
+          journal, and independent guides to the open-source Day Trader Skill pack. Start with the{' '}
+          <Link href="/tools/position-size-calculator/">position size calculator</Link> for a written
+          risk amount, then the{' '}
+          <Link href="/tools/risk-reward-calculator/">risk/reward calculator</Link>. Every tool here
+          has limits. None of it is a signal service, a broker, or a promise of profit.
         </p>
         <p className="compliance-note">
           <strong>Needs approval:</strong> if a tool can reach an order path, keep a human

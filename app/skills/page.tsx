@@ -9,7 +9,7 @@ import { SKILLS } from '@/lib/skills';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'The 11 Day Trader Skill modules for Claude Code: trader-* commands with inputs, outputs, and limits — not trade ideas. Not financial advice.';
+  'Day Trader Skill modules: 11 paper-first trader-* trading skills for Claude Code — inputs, outputs, and limits, not trade ideas. Not financial advice.';
 
 export const metadata: Metadata = withPageOg({
   title: { absolute: 'Day Trader Skill Modules: 11 trader-* Commands' },
@@ -67,7 +67,7 @@ export default function SkillsIndexPage() {
             description: DESCRIPTION,
             path: '/skills/',
             datePublished: '2026-11-05',
-            dateModified: '2026-12-04',
+            dateModified: '2026-12-05',
           }),
           faqJsonLd(faqs),
         ]}
@@ -75,11 +75,13 @@ export default function SkillsIndexPage() {
       <ToolsNav current="/skills/" />
       <h1>Day Trader Skill modules: 11 trader-* commands</h1>
       <div className="tldr">
-        This is the module index for an open-source Claude command pack —
-        eleven <code className="inline">trader-*</code> commands plus optional Python helpers. If
-        you have not installed the pack yet, start with the <Link href="/install/">install guide</Link>.
-        Use the modules as a checklist, not as autopilot. A usual rehearsal order is scanner, news,
-        entry, exit, Time Machine, budget, risk, then broker, with alerts in parallel.
+        Day Trader Skill modules are paper-first trading skills for Claude Code: eleven{' '}
+        <code className="inline">trader-*</code> commands with inputs, outputs, and failure limits —
+        not trade ideas and not autopilot. If you have not installed the pack yet, start with the{' '}
+        <Link href="/install/">install guide</Link>, then rehearse on{' '}
+        <Link href="/paper-trading/">paper trading</Link> before any live path. A usual rehearsal
+        order is scanner, news, entry, exit, Time Machine, budget, risk, then broker, with alerts in
+        parallel.
       </div>
       <p>
         This website is an independent guide, not the official project. Each module page covers
@@ -208,9 +210,15 @@ export default function SkillsIndexPage() {
 
       <Related
         links={[
-          { href: '/install/', label: 'Day trader skill install' },
+          { href: '/install/', label: 'Day Trader Skill install' },
+          { href: '/paper-trading/', label: 'Paper trading practice hub' },
+          {
+            href: '/tools/position-size-calculator/',
+            label: 'Stock position size calculator',
+          },
+          { href: '/learn/what-is-day-trading/', label: 'What is day trading?' },
           { href: '/safety/', label: 'Safety & Needs approval' },
-          { href: '/paper-trading/', label: 'Day trader skill paper trading' },
+          { href: '/changelog-watch/', label: 'GitHub repo watch checklist' },
         ]}
       />
     </>

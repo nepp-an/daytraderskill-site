@@ -100,7 +100,7 @@ export default function PaperTradingPage() {
         <p className="eyebrow">Practice entry</p>
         <h1>What is paper trading? Practice with a simulator, not live money</h1>
         <p className="article-meta">
-          <span>Reviewed 30 November 2026</span>
+          <span>Reviewed 5 December 2026</span>
           <span>8 min read</span>
         </p>
         <p className="lead">
@@ -436,6 +436,25 @@ export default function PaperTradingPage() {
 
       <PaperJournal />
 
+      <h2 id="size-practice-order">Size the practice order before you click buy</h2>
+      <p>
+        A paper session still needs a written risk amount. Before you place the simulated
+        order, turn account size, risk percent, entry, and stop distance into a share count
+        with the{' '}
+        <Link href="/tools/position-size-calculator/">stock position size calculator</Link>.
+        Example arithmetic only: on a $10,000 practice account risking 1% ($100) with a $2
+        stop, the draft size is 50 shares. Then check the planned payoff in the{' '}
+        <Link href="/tools/risk-reward-calculator/">risk/reward calculator</Link>. Neither
+        tool connects to a broker or places an order.
+      </p>
+      <p>
+        If you are still defining the market itself, read{' '}
+        <Link href="/learn/what-is-day-trading/">what is day trading</Link> and the{' '}
+        <Link href="/learn/how-to-start-day-trading/">how to start day trading</Link> roadmap
+        before treating a simulator as a live plan. This page is practice infrastructure, not
+        a signal desk.
+      </p>
+
       <h2>Paper trading versus live trading</h2>
       <table className="data">
         <thead>
@@ -622,9 +641,9 @@ export default function PaperTradingPage() {
       <Related
         links={[
           {
-            href: '/learn/day-trading-for-beginners/',
-            label: 'Day trading for beginners',
-            description: 'The concepts and costs to learn before your first session.',
+            href: '/learn/what-is-day-trading/',
+            label: 'What is day trading?',
+            description: 'Same-session definition versus swing trading and investing.',
           },
           {
             href: '/learn/how-to-start-day-trading/',
@@ -632,14 +651,19 @@ export default function PaperTradingPage() {
             description: 'A paper-first roadmap from mechanics to review.',
           },
           {
+            href: '/tools/position-size-calculator/',
+            label: 'Stock position size calculator',
+            description: 'Turn a risk budget and stop distance into a share count.',
+          },
+          {
+            href: '/tools/risk-reward-calculator/',
+            label: 'Risk/reward calculator',
+            description: 'Compare entry, stop, and target before costs.',
+          },
+          {
             href: '/safety/',
             label: 'Safety and approval gates',
             description: 'Paper defaults, Needs approval, and secret handling.',
-          },
-          {
-            href: '/tools/',
-            label: 'Tools hub',
-            description: 'Claude skills, simulators, and comparison guides.',
           },
         ]}
       />
