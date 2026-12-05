@@ -7,7 +7,7 @@ import { withPageOg } from '@/lib/seo';
 export const metadata: Metadata = withPageOg({
   title: 'Privacy Policy',
   description:
-    'Privacy policy for DayTraderSkill.com: no accounts on this static guide; outbound links to GitHub and third parties; Google Analytics, Google AdSense, and in-page Adsterra advertising disclosure. Not financial advice.',
+    'Privacy policy for DayTraderSkill.com: no accounts on this static guide; outbound links to GitHub and third parties; Google Analytics and Google AdSense advertising disclosure with Ads Settings and aboutads.info opt-outs. Not financial advice.',
   alternates: { canonical: '/privacy/' },
 });
 
@@ -24,16 +24,17 @@ export default function PrivacyPage() {
         <p className="article-meta">
           <span>{BRAND}</span>
           <span>
-            Last updated <time dateTime="2026-12-04">4 December 2026</time> (Asia/Shanghai)
+            Last updated <time dateTime="2026-12-05">5 December 2026</time> (Asia/Shanghai)
           </span>
         </p>
       </header>
 
       <div className="tldr">
-        {BRAND} ({SITE_ORIGIN}) is a static information site. We do not
-        operate user accounts or ask you to paste brokerage secrets here. The site uses Google
-        Analytics 4 and may show Google AdSense Auto ads plus one in-page Adsterra unit. Third-party
-        destinations (GitHub, Claude, brokers you choose) have their own policies.
+        {BRAND} ({SITE_ORIGIN}) is a static information site. We do not operate user accounts or ask
+        you to paste brokerage secrets here. The site uses Google Analytics 4 and may show Google
+        AdSense Auto ads. Third-party ad networks other than Google AdSense are paused during the
+        current AdSense site-review window. Third-party destinations (GitHub, Claude, brokers you
+        choose) have their own policies.
       </div>
 
       <h2>What this site is</h2>
@@ -70,17 +71,39 @@ export default function PrivacyPage() {
       <h2>Advertising</h2>
       <p>
         We have enabled Google AdSense (publisher <code className="inline">ca-pub-3175943774981621</code>)
-        on this site. Google Auto ads may place ads on pages. This site also displays one in-page
-        Adsterra native/banner unit after the main article and above the footer. We do not currently
-        use Adsterra pop-under or social-bar ads. Google, Adsterra, and their partners may use
-        cookies or similar technologies to serve ads based on prior visits to this and other sites.
-        See{' '}
+        on this site. Google Auto ads may place ads on pages. Third-party advertising networks other
+        than Google AdSense (including Adsterra native, pop-under, and Social Bar units) are paused
+        for the AdSense site-review window and are not loaded. Google and its partners may use
+        cookies or similar technologies — including third-party cookies — to serve ads based on
+        prior visits to this site and other sites. See{' '}
         <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer">
           Google advertising policies
+        </a>{' '}
+        and{' '}
+        <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">
+          how Google uses information from partner sites
         </a>
         . Our <code className="inline">ads.txt</code> lists the Google seller line{' '}
         <code className="inline">google.com, pub-3175943774981621, DIRECT, f08c47fec0942fa0</code>.
         We do not ask you to disable security tools for “exclusive signals.”
+      </p>
+
+      <h2>Advertising choices / opt-out</h2>
+      <p>
+        You can manage or opt out of personalized advertising in{' '}
+        <a href="https://www.google.com/settings/ads" rel="noopener noreferrer">
+          Google Ads Settings
+        </a>{' '}
+        (also at{' '}
+        <a href="https://adssettings.google.com/" rel="noopener noreferrer">
+          adssettings.google.com
+        </a>
+        ) and through the{' '}
+        <a href="https://www.aboutads.info/" rel="noopener noreferrer">
+          Digital Advertising Alliance / aboutads.info
+        </a>{' '}
+        choices tools, or by using your browser’s cookie controls. Opting out of personalized ads
+        does not mean you will see no ads; you may still see generic ads.
       </p>
 
       <h2>Outbound links and hosting</h2>

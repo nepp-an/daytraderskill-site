@@ -205,7 +205,7 @@ export default function EditorialPolicyPage() {
         This site displays Google AdSense advertising under publisher{' '}
         <code className="inline">ca-pub-3175943774981621</code>; <code className="inline">ads.txt</code>{' '}
         lists the same Google publisher. Google Auto ads may appear on pages. A single in-page
-        Adsterra native/banner unit may also appear after the main content and above the footer.
+        Third-party networks such as Adsterra are paused during the AdSense site-review window and are not loaded; Google AdSense Auto ads may still appear.
         Ads do not constitute our endorsement of an advertiser or product. Details are in the{' '}
         <Link href="/privacy/">privacy policy</Link>.
       </p>

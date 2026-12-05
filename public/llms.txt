@@ -22,7 +22,7 @@ Slash names such as trader-scanner are Claude Code commands and skill-folder nam
 - [11 skill modules](https://daytraderskill.com/skills/): what each trader-* command reads and writes, with links to existing module pages such as [/skills/scanner/](https://daytraderskill.com/skills/scanner/).
 - [FAQ](https://daytraderskill.com/faq/): official-site question, advice, auto-trade, and paper-first defaults.
 - [Editorial policy](https://daytraderskill.com/editorial-policy/): independence, review dates, and advertising disclosure.
-- [Privacy](https://daytraderskill.com/privacy/): no user accounts on this static site; Google Analytics 4, Google AdSense (ca-pub-3175943774981621), and an in-page Adsterra unit.
+- [Privacy](https://daytraderskill.com/privacy/): no user accounts on this static site; Google Analytics 4 and Google AdSense (ca-pub-3175943774981621); other ad networks paused during AdSense review.
 - [Terms of use](https://daytraderskill.com/terms/): acceptable use, no financial advice, no trading on anyone's behalf, no warranty; this site is not a broker and not the official project.
 - [About](https://daytraderskill.com/about/): what this independent guide is, what it is not, paper-first default, and how it differs from the official repository.
 - [Contact](https://daytraderskill.com/contact/): corrections and privacy questions at privacy@daytraderskill.com.

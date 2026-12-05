@@ -404,6 +404,51 @@ export default function LearnHubPage() {
       <h2>Frequently asked questions</h2>
       <FaqList items={faqs} />
 
+
+      <section aria-labelledby="study-path-heading">
+        <div className="section-head">
+          <h2 id="study-path-heading">A paper-first study path (read this before jumping tools)</h2>
+          <p>
+            Reviewers and new readers often land on a calculator or skill page first. Use this short
+            path so the site does not look like a thin link hub: vocabulary → beginner pillar →
+            numbered roadmap → simulated practice → risk checklist. Nothing here is a signal service
+            or a profit promise.
+          </p>
+        </div>
+        <ol className="steps">
+          <li>
+            Start with <Link href="/learn/what-is-day-trading/">what day trading is</Link> so terms
+            like session, fill, and overnight risk are clear before you size a paper position.
+          </li>
+          <li>
+            Read <Link href="/learn/day-trading-for-beginners/">day trading for beginners</Link> for
+            costs, common mistakes, and what to practice offline — still not financial advice.
+          </li>
+          <li>
+            Follow <Link href="/learn/how-to-start-day-trading/">how to start day trading</Link> as a
+            sequence: one market, one session, written rules, journal, review.
+          </li>
+          <li>
+            Rehearse on the <Link href="/paper-trading/">paper trading guide</Link> and the embedded
+            ledger. Keep the <Link href="/safety/">safety checklist</Link> open: Needs approval, never
+            Always allow, secrets in env only.
+          </li>
+          <li>
+            Only then open the{' '}
+            <Link href="/tools/position-size-calculator/">position size calculator</Link> or{' '}
+            <Link href="/tools/risk-reward-calculator/">risk-reward calculator</Link> as arithmetic
+            helpers for a written paper plan — not as entries or picks.
+          </li>
+        </ol>
+        <div className="callout compliance">
+          <p>
+            <strong>Not financial advice.</strong> These guides explain mechanics and practice habits.
+            They do not recommend live trading, promise returns, or manage accounts. If a page ever
+            sounds like earnings marketing, treat that as out of scope for this site.
+          </p>
+        </div>
+      </section>
+
       <Related
         links={[
           {

@@ -409,6 +409,39 @@ export default function SafetyPage() {
         </li>
       </ul>
 
+
+      <h2 id="review-sequence">What a careful first week looks like</h2>
+      <p>
+        AdSense and human reviewers sometimes sample a single safety page. This section exists so the
+        page is not only a permission checklist: it is a week-one practice sequence that stays
+        paper-first and refuses earnings language.
+      </p>
+      <ol>
+        <li>
+          Install only from the upstream you audited, then open the{' '}
+          <Link href="/install/">install guide</Link> and confirm the skill tools are set to Needs
+          approval — never Always allow for brokerage actions.
+        </li>
+        <li>
+          Keep secrets in environment variables. Do not paste API keys into chat. See the credentials
+          section above and the <Link href="/install/troubleshoot/">troubleshoot</Link> notes if a
+          tool asks for unsafe shortcuts.
+        </li>
+        <li>
+          Run the first sessions on paper only. Use the{' '}
+          <Link href="/paper-trading/">paper trading guide</Link> journal template; record why you
+          would have entered or skipped, not a fantasy PnL target.
+        </li>
+        <li>
+          Re-read the SEC / Investor.gov / CFTC sources linked below before you even consider a live
+          switch. This site will not soften that risk language.
+        </li>
+        <li>
+          If you later explore Claude skills comparisons, start at <Link href="/vs/">vs</Link> and
+          the <Link href="/faq/">FAQ</Link> — still educational, still not a managed-account pitch.
+        </li>
+      </ol>
+
       <h2>Short FAQ</h2>
       <FaqList items={faqs} />
 

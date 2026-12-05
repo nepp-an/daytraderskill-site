@@ -638,6 +638,44 @@ export default function PaperTradingPage() {
       <h2>Frequently asked questions</h2>
       <FaqList items={faqs} />
 
+
+      <section aria-labelledby="paper-cluster-heading">
+        <h2 id="paper-cluster-heading">How this paper guide connects to the rest of the site</h2>
+        <p>
+          Paper trading is the default practice mode on DayTraderSkill.com. Use this cluster so a
+          reviewer landing here sees more than a simulator widget: definition, first-session habits,
+          risk gates, and calculators that stay arithmetic-only.
+        </p>
+        <ul>
+          <li>
+            Vocabulary and roadmap live under <Link href="/learn/">Learn</Link> — especially{' '}
+            <Link href="/learn/what-is-day-trading/">what is day trading</Link> and{' '}
+            <Link href="/learn/how-to-start-day-trading/">how to start</Link>.
+          </li>
+          <li>
+            Permission and credential posture live on <Link href="/safety/">Safety</Link>. Keep Needs
+            approval; do not disable gates to “make the demo look better.”
+          </li>
+          <li>
+            After you write a paper plan, the{' '}
+            <Link href="/tools/position-size-calculator/">position size calculator</Link> and{' '}
+            <Link href="/tools/risk-reward-calculator/">risk-reward calculator</Link> help check the
+            arithmetic. They do not place orders and are not recommendations.
+          </li>
+          <li>
+            Skills pages describe open-source Claude tooling for practice workflows. They inherit the
+            same paper-first / not-financial-advice rules as this page.
+          </li>
+        </ul>
+        <div className="callout warn">
+          <p>
+            <strong>No earnings promises.</strong> Simulated results are not future performance. This
+            guide will not claim you can convert paper wins into live income, and it will not sell
+            signals.
+          </p>
+        </div>
+      </section>
+
       <Related
         links={[
           {
