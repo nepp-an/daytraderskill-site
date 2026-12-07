@@ -85,7 +85,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <DisclaimerBar />
         <SiteHeader />
         <main>{children}</main>
-        {/* Adsterra native/banner, popunder, and Social Bar paused for AdSense site review. */}
+        {/* Adsterra native/banner — DTS unit only; once, above the footer.
+            Raw HTML string so Next does not hoist the async script into <head>.
+            Popunder and Social Bar remain paused. */}
+        <div
+          className="adsterra-native"
+          dangerouslySetInnerHTML={{
+            __html:
+              '<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/c71ffef6cae1bbba7021402cdd6d53fa"></script><div id="container-c71ffef6cae1bbba7021402cdd6d53fa"></div>',
+          }}
+        />
         <SiteFooter />
       </body>
     </html>

@@ -24,7 +24,7 @@ export default function TermsPage() {
           description: DESCRIPTION,
           path: '/terms/',
           datePublished: '2026-12-04',
-          dateModified: '2026-12-04',
+          dateModified: '2026-12-07',
         })}
       />
 
@@ -38,7 +38,7 @@ export default function TermsPage() {
         <p className="article-meta">
           <span>{BRAND}</span>
           <span>
-            Last updated <time dateTime="2026-12-04">4 December 2026</time> (Asia/Shanghai)
+            Last updated <time dateTime="2026-12-07">7 December 2026</time> (Asia/Shanghai)
           </span>
         </p>
       </header>
@@ -145,10 +145,9 @@ export default function TermsPage() {
       <p>
         Advertising on this site follows the <Link href="/privacy/">privacy policy</Link>. Google
         AdSense Auto ads may appear on pages (publisher{' '}
-        <code className="inline">ca-pub-3175943774981621</code>). Third-party advertising
-        networks other than Google AdSense (including Adsterra native, pop-under, and Social Bar
-        units) are paused for the AdSense site-review window and are not loaded. Ads are not an
-        endorsement of an advertiser, a strategy, or a product.
+        <code className="inline">ca-pub-3175943774981621</code>). Adsterra in-page native/banner
+        ads are active again; Adsterra pop-under and Social Bar units remain paused and are not
+        loaded. Ads are not an endorsement of an advertiser, a strategy, or a product.
       </p>
 
       <h2>Changes</h2>
