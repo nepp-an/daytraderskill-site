@@ -148,6 +148,8 @@ export default function HomePage() {
               alt="Diagram of install → modules → paper practice for Day Trader Skill"
               width={640}
               height={420}
+              loading="lazy"
+              decoding="async"
             />
             <figcaption>
               Skill-pack loop: install the files, open a module, rehearse on paper. No market

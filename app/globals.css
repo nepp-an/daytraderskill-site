@@ -1406,7 +1406,7 @@ code.slash-command::before {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 575px) {
   .hub-grid,
   .journey-grid,
   .index-grid {
@@ -1416,6 +1416,8 @@ code.slash-command::before {
   .disclaimer-bar {
     font-size: 0.7rem;
     text-align: left;
+    /* Reserve wrap space so a 2-line compliance strip does not shove the hero. */
+    min-height: 2.85rem;
   }
 
   .primary-nav a {
@@ -1423,12 +1425,19 @@ code.slash-command::before {
     padding: 0.3rem 0.38rem;
   }
 
+  /* Narrow phones: stack CTAs full-width so Install is an easy tap target. */
   .btn {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .hero .cta-row .btn.primary {
     width: 100%;
   }
 
   .cta-row {
     width: 100%;
+    flex-direction: column;
   }
 
   .footer-nav {
@@ -1473,6 +1482,7 @@ code.slash-command::before {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 640 / 420;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: #0a1219;
@@ -2518,4 +2528,27 @@ code.slash-command::before {
   background: var(--surface, #0f1419);
   color: inherit;
   font: inherit;
+}
+
+
+.after-install-links {
+  margin: 0.85rem 0 1.4rem;
+  padding: 0.85rem 1rem;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.after-install-links li {
+  margin: 0.45rem 0;
+}
+
+.after-install-links a {
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.after-install-links a:hover {
+  text-decoration: underline;
 }

@@ -286,6 +286,26 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
         <li>Still do not treat chat output as financial advice or as an approved order.</li>
       </ol>
 
+      <h2 id="after-install">After install</h2>
+      <p>
+        Once a path finishes, pick the next step that matches what you need — browse modules,
+        stay on paper, lock safety defaults, or fix a missing command.
+      </p>
+      <ul className="card-links after-install-links">
+        <li>
+          <Link href="/skills/">Open the 11 modules →</Link>
+        </li>
+        <li>
+          <Link href="/paper-trading/">Keep paper trading as the default →</Link>
+        </li>
+        <li>
+          <Link href="/safety/">Safety checklist (Needs approval) →</Link>
+        </li>
+        <li>
+          <Link href="/install/troubleshoot/">Troubleshoot a stuck command →</Link>
+        </li>
+      </ul>
+
       <h2>Python &amp; SEC identity</h2>
       <p>
         Helper scripts expect <strong>Python 3.8 or newer</strong>. Upstream emphasizes
@@ -405,6 +425,7 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
           { href: '/install/troubleshoot/', label: 'Day trader skill not working — fixes' },
           { href: '/safety/', label: 'Safety, paper trading & Needs approval' },
           { href: '/skills/', label: '11 day trader skill modules' },
+          { href: '/paper-trading/', label: 'What is paper trading?' },
           { href: '/vs/', label: 'Claude trading skills vs this pack' },
         ]}
       />
