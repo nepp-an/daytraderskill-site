@@ -74,9 +74,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* GA4: Day Trader Skill property only (G-CFQ8JV652G). Not OCA/E7. */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="ga4-dts" strategy="afterInteractive">{`
+        <Script id="ga4-dts" strategy="lazyOnload">{`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
