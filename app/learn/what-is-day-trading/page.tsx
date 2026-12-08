@@ -63,6 +63,14 @@ const faqs = [
     q: 'Does day trading require special software?',
     a: 'You need a broker or simulator, market data, and a way to record your decisions. A complex tool stack is optional. For learning, a paper account and a journal are more useful than a large collection of indicators.',
   },
+  {
+    q: 'How should a beginner practise day trading without live risk?',
+    a: 'Start with paper trading: simulated orders against market data, plus a written journal. On this site that paper-first path comes before any live broker size. Day Trader Skill modules can structure a rehearsal checklist, but they do not place trades by themselves and they are not a shortcut past costs or psychology.',
+  },
+  {
+    q: 'What is Day Trader Skill on this site?',
+    a: 'Day Trader Skill is an open-source Claude skill pack with eleven trader-* modules. This website is an independent guide to installing and understanding those modules with paper trading as the default. It is not the official project, not a broker, and not financial advice.',
+  },
 ];
 
 export default function WhatIsDayTradingPage() {
@@ -75,7 +83,7 @@ export default function WhatIsDayTradingPage() {
             description:
               'What is day trading? Same-session buys and sells, closed before the close — a paper-first definition for learners using Day Trader Skill, vs swing trading and investing. Not financial advice.',
             path: '/learn/what-is-day-trading/',
-            dateModified: '2026-11-30',
+            dateModified: '2026-12-08',
           }),
           faqJsonLd(faqs),
         ]}
@@ -89,8 +97,8 @@ export default function WhatIsDayTradingPage() {
         <p className="eyebrow">Definition</p>
         <h1>What is day trading?</h1>
         <p className="article-meta">
-          <span>Reviewed 30 November 2026</span>
-          <span>7 min read</span>
+          <span>Reviewed 8 December 2026</span>
+          <span>9 min read</span>
         </p>
       </header>
 
@@ -98,8 +106,10 @@ export default function WhatIsDayTradingPage() {
         What is day trading? It is the buying and selling of a financial instrument within a single
         trading session, with the position normally closed before the close. That same-day holding
         period is the definition — and on this independent Day Trader Skill guide we treat it as a
-        paper-first skill to practise before live risk, not a broker pitch. It is what separates day
-        trading from swing trading and long-term investing.
+        paper-first skill to practise before live risk, not a broker or encyclopedia pitch. Use this
+        page to understand the term, then rehearse with paper trading and the Day Trader Skill pack
+        rather than skipping straight to live size. It is what separates day trading from swing
+        trading and long-term investing.
       </p>
 
       <div className="tldr">
@@ -156,6 +166,63 @@ export default function WhatIsDayTradingPage() {
           </span>
         </li>
       </ul>
+
+      <h2>Who this definition page is for</h2>
+      <p>
+        This is a definition page for learners who want a clear same-session meaning of day trading,
+        then a paper-first path — not a Schwab-style broker media explainer and not a promise that
+        day trading is easy. If you are comparing day trading with swing trading or investing, use
+        the tables below. If you came from a search for Day Trader Skill or day-trader-skill, stay
+        for the definition, then continue to the skill pack and paper tools on this site.
+      </p>
+      <ul>
+        <li>
+          <strong>New to the term.</strong> Start with the short answer and the “what counts” table.
+        </li>
+        <li>
+          <strong>Practising before live risk.</strong> Treat paper trading as the default rehearsal,
+          then decide whether the Day Trader Skill modules help your checklist.
+        </li>
+        <li>
+          <strong>Already using Day Trader Skill.</strong> Use this page as the shared vocabulary for
+          same-session trades; module pages stay about inputs, outputs, and limits — not trade ideas.
+        </li>
+      </ul>
+
+      <h2>Paper-first path with Day Trader Skill</h2>
+      <div className="tldr">
+        Definition → paper mechanics → optional Day Trader Skill rehearsal. Installing a skill pack
+        does not place orders. Keep paper trading as the default until you understand costs, risk
+        limits, and why simulated fills differ from live fills.
+      </div>
+      <ol className="steps">
+        <li>
+          <strong>Lock the definition.</strong> Same-session open and close. If the position stays
+          overnight, it is not a day trade on this page’s meaning.
+        </li>
+        <li>
+          <strong>Rehearse on paper.</strong> Use a{' '}
+          <Link href="/paper-trading/">paper trading</Link> workflow and a journal before any live
+          size. Measure process, not one lucky day.
+        </li>
+        <li>
+          <strong>Optional: install Day Trader Skill.</strong> The open-source pack’s eleven{' '}
+          <code className="inline">trader-*</code> modules are checklist tools for Claude Code. Start
+          with the <Link href="/install/">install guide</Link>, then the{' '}
+          <Link href="/skills/">day trader skills hub</Link>.
+        </li>
+        <li>
+          <strong>Size and risk on paper first.</strong> The{' '}
+          <Link href="/tools/position-size-calculator/">position size calculator</Link> and{' '}
+          <Link href="/tools/risk-reward-calculator/">risk-reward calculator</Link> make planned risk
+          visible before you confuse a backtest with a live result.
+        </li>
+      </ol>
+      <p>
+        Official risk warnings still apply: the SEC’s day-trading bulletin warns that many traders
+        suffer severe losses early, and simulated results have inherent limits. This site is an
+        independent guide to Day Trader Skill and paper-first learning — not financial advice.
+      </p>
 
       <h2>The definition</h2>
       <p>
@@ -393,7 +460,10 @@ export default function WhatIsDayTradingPage() {
         <Link href="/learn/how-to-start-day-trading/">how to start day trading</Link> for the
         step-by-step version. Before any live decision, read{' '}
         <Link href="/safety/">the safety and risk checklist</Link> and practise in a{' '}
-        <Link href="/paper-trading/">paper account</Link>. If you are testing a written plan, the{' '}
+        <Link href="/paper-trading/">paper account</Link>. To use this site’s Day Trader Skill angle,
+        open the <Link href="/install/">install guide</Link> and the{' '}
+        <Link href="/skills/">day trader skills hub</Link> after the definition sticks. If you are
+        testing a written plan, the{' '}
         <Link href="/tools/position-size-calculator/">stock position size calculator</Link> makes the
         distance from entry to invalidation visible in dollars, and the{' '}
         <Link href="/tools/risk-reward-calculator/">risk-reward calculator</Link> compares that risk
@@ -425,6 +495,16 @@ export default function WhatIsDayTradingPage() {
             href: '/paper-trading/',
             label: 'What is paper trading?',
             description: 'How simulated orders work and where they fall short.',
+          },
+          {
+            href: '/skills/',
+            label: 'Day trader skills hub',
+            description: 'Eleven trader-* modules with inputs, outputs, and limits.',
+          },
+          {
+            href: '/install/',
+            label: 'Install Day Trader Skill',
+            description: 'Four install paths; paper trading stays the default.',
           },
           {
             href: '/tools/position-size-calculator/',

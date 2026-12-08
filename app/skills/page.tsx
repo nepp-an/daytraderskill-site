@@ -55,6 +55,10 @@ const faqs = [
     q: 'Do the modules give trade ideas or expected returns?',
     a: 'No. They explain inputs, outputs, and cautions. A scanner match, a trigger, or a risk PASS is not a recommendation and not a promise of profit.',
   },
+  {
+    q: 'Are “day trader skills” the same as Day Trader Skill?',
+    a: 'Day trader skills (plural) is the general idea of checklist abilities for same-session trading. Day Trader Skill (the pack) is one open-source implementation of eleven trader-* modules for Claude Code. This hub maps that pack; it is not a generic broker curriculum.',
+  },
 ];
 
 export default function SkillsIndexPage() {
@@ -67,7 +71,7 @@ export default function SkillsIndexPage() {
             description: DESCRIPTION,
             path: '/skills/',
             datePublished: '2026-11-05',
-            dateModified: '2026-12-05',
+            dateModified: '2026-12-08',
           }),
           faqJsonLd(faqs),
         ]}
@@ -90,6 +94,35 @@ export default function SkillsIndexPage() {
         <Link href="/install/troubleshoot/">the troubleshoot page</Link> rather than re-copying a
         screenshot. The related links at the bottom of each module are skill-specific, so the
         scanner page does not send you to the same four places as the disclosure tracker page.
+      </p>
+
+      <h2>Day trader skills vs the Day Trader Skill pack</h2>
+      <p>
+        Searchers looking for <strong>day trader skills</strong> (plural) often want the habits and
+        checklist pieces behind same-session trading: scanning, news context, entry/exit planning,
+        sizing, risk checks, and a deliberate broker step. On this site those pieces are implemented
+        as eleven paper-first <code className="inline">trader-*</code> modules inside the open-source
+        Day Trader Skill pack — not as a broker course and not as trade tips.
+      </p>
+      <ul>
+        <li>
+          <strong>Skills as modules.</strong> Each command has inputs, outputs, and failure limits on
+          its own page. A scanner match or a risk PASS is not a recommendation.
+        </li>
+        <li>
+          <strong>Skills as a rehearsal order.</strong> A usual paper path is scanner → news → entry →
+          exit → Time Machine → budget → risk → broker, with alerts in parallel.
+        </li>
+        <li>
+          <strong>Skills before live size.</strong> Keep{' '}
+          <Link href="/paper-trading/">paper trading</Link> as the default. If you still need the
+          vocabulary of same-session trading, read{' '}
+          <Link href="/learn/what-is-day-trading/">what is day trading</Link> first.
+        </li>
+      </ul>
+      <p>
+        Install is separate from understanding: use the <Link href="/install/">install guide</Link>{' '}
+        when you are ready to load the pack into Claude Code, then return here for the module map.
       </p>
       <p>
         Command names such as <SlashCommand command="trader-timemachine" /> are Claude Code slash

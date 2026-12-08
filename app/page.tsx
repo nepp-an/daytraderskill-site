@@ -9,7 +9,7 @@ import { SKILLS } from '@/lib/skills';
 
 const TITLE = 'Day Trader Skill — Install the Claude Pack & 11 Modules';
 const DESCRIPTION =
-  'Independent day-trader-skill guide: install the open-source Day Trader Skill Claude pack, browse all 11 trader-* modules, and keep paper trading as the default. Not the official project. Not financial advice.';
+  'Independent day-trader-skill guide: install the open-source Day Trader Skill Claude pack, browse all 11 trader-* modules, and keep paper trading as the default. Searches for day-trader-skill (hyphen) and Day Trader Skill point here for install and module maps. Not the official project. Not financial advice.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
