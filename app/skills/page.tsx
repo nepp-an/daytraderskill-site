@@ -9,7 +9,7 @@ import { SKILLS } from '@/lib/skills';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Day Trader Skill modules: 11 paper-first trader-* trading skills for Claude Code — inputs, outputs, and limits, not trade ideas. Not financial advice.';
+  'Day trader skills hub: 11 paper-first Day Trader Skill trader-* modules for Claude Code — inputs, outputs, and limits, not trade ideas. Not financial advice.';
 
 export const metadata: Metadata = withPageOg({
   title: { absolute: 'Day Trader Skill Modules: 11 trader-* Commands' },

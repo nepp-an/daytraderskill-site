@@ -8,7 +8,7 @@ import { UPSTREAM_REPO, UPSTREAM_V1 } from '@/lib/site';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Compare Day Trader Skill v2 vs trader-skill v1: the real Claude command lists, what they share, and what each pack is built for. Not a performance ranking.';
+  'Day Trader Skill vs trader-skill v1: side-by-side Claude command lists, shared pieces, and what each pack is built for. Independent comparison — not a performance ranking.';
 
 export const metadata: Metadata = withPageOg({
   title: { absolute: 'Day Trader Skill vs trader-skill v1: Claude Commands' },

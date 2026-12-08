@@ -7,7 +7,7 @@ import { UPSTREAM_REPO } from '@/lib/site';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Day Trader Skill GitHub watch: open the official repo Commits tab to see whether code updates stalled, then judge forks carefully. Independent checklist — not a live feed.';
+  'Day Trader Skill GitHub update watch: open the official repo Commits tab to see if code updates stalled, then judge forks carefully. Independent checklist — not a live feed.';
 
 export const metadata: Metadata = withPageOg({
   title: { absolute: 'Day Trader Skill GitHub Watch: Check Official Repo Updates' },

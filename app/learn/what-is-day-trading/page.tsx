@@ -10,12 +10,12 @@ import { articleJsonLd } from '@/lib/seo';
 export const metadata: Metadata = {
   title: { absolute: 'What Is Day Trading? Meaning, Definition & How It Works' },
   description:
-    'What is day trading? It means buying and selling a financial instrument in the same session and closing before the close, unlike swing trading or investing.',
+    'What is day trading? Same-session buys and sells, closed before the close — a paper-first definition for learners using Day Trader Skill, vs swing trading and investing. Not financial advice.',
   alternates: { canonical: '/learn/what-is-day-trading/' },
   openGraph: {
     title: 'What Is Day Trading? Meaning, Definition & How It Works',
     description:
-      'What is day trading? A same-session definition, and how it differs from swing trading and investing.',
+      'What is day trading? Paper-first same-session definition for Day Trader Skill learners, vs swing trading and investing.',
     url: '/learn/what-is-day-trading/',
     images: [
       {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'What Is Day Trading? Meaning, Definition & How It Works',
-    description: 'What is day trading? Same-session definition vs swing trading and investing.',
+    description: 'What is day trading? Paper-first same-session definition vs swing trading and investing.',
     images: ['/og/what-is.svg'],
   },
 };
@@ -73,7 +73,7 @@ export default function WhatIsDayTradingPage() {
           articleJsonLd({
             headline: 'What Is Day Trading? Meaning, Definition & How It Works',
             description:
-              'What is day trading? It means buying and selling a financial instrument in the same session and closing before the close, unlike swing trading or investing.',
+              'What is day trading? Same-session buys and sells, closed before the close — a paper-first definition for learners using Day Trader Skill, vs swing trading and investing. Not financial advice.',
             path: '/learn/what-is-day-trading/',
             dateModified: '2026-11-30',
           }),
@@ -97,8 +97,9 @@ export default function WhatIsDayTradingPage() {
       <p className="lead">
         What is day trading? It is the buying and selling of a financial instrument within a single
         trading session, with the position normally closed before the close. That same-day holding
-        period is the definition, and it is what separates day trading from swing trading and
-        long-term investing.
+        period is the definition — and on this independent Day Trader Skill guide we treat it as a
+        paper-first skill to practise before live risk, not a broker pitch. It is what separates day
+        trading from swing trading and long-term investing.
       </p>
 
       <div className="tldr">

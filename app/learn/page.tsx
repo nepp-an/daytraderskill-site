@@ -6,7 +6,7 @@ import { Related } from '@/components/Related';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Day trading guides that start on paper: what day trading is, how to start, and a beginner roadmap. No signals or profit promises. Not financial advice.';
+  'Day trading guides that start on paper: what day trading is, how to start, and a beginner roadmap tied to Day Trader Skill practice. No signals or profit promises. Not financial advice.';
 
 export const metadata: Metadata = withPageOg({
   title: { absolute: 'Day Trading Guides for Beginners' },

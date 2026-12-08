@@ -10,12 +10,12 @@ import { articleJsonLd } from '@/lib/seo';
 export const metadata: Metadata = {
   title: { absolute: 'How to Start Day Trading: Step-by-Step Paper-First Guide' },
   description:
-    'How to start day trading, step by step: learn the mechanics, pick one market, write rules, practise on paper, and journal each session before taking live risk.',
+    'How to start day trading paper-first: learn the mechanics, pick one market, write rules, practise on paper (including Day Trader Skill modules), and journal before live risk.',
   alternates: { canonical: '/learn/how-to-start-day-trading/' },
   openGraph: {
     title: 'How to Start Day Trading: Step-by-Step Paper-First Guide',
     description:
-      'How to start day trading, step by step: mechanics, one market, written rules, paper practice, and a journal.',
+      'How to start day trading paper-first: mechanics, one market, written rules, paper practice, and a journal.',
     url: '/learn/how-to-start-day-trading/',
     images: [
       {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'How to Start Day Trading: Step-by-Step Paper-First Guide',
-    description: 'How to start day trading, step by step, with a paper-first plan.',
+    description: 'How to start day trading with a paper-first plan and Day Trader Skill practice.',
     images: ['/og/how-to-start.svg'],
   },
 };
@@ -69,7 +69,7 @@ export default function HowToStartDayTradingPage() {
           articleJsonLd({
             headline: 'How to Start Day Trading: Step-by-Step Paper-First Guide',
             description:
-              'How to start day trading, step by step: learn the mechanics, pick one market, write rules, practise on paper, and journal each session before taking live risk.',
+              'How to start day trading paper-first: learn the mechanics, pick one market, write rules, practise on paper (including Day Trader Skill modules), and journal before live risk.',
             path: '/learn/how-to-start-day-trading/',
             dateModified: '2026-11-30',
           }),

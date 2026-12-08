@@ -9,12 +9,12 @@ import { UPSTREAM_REPO } from '@/lib/site';
 export const metadata: Metadata = {
   title: { absolute: 'Day Trading Tools: Calculators, Journal & Skill Guides' },
   description:
-    'Free day trading tools: day trading simulator, position size and risk/reward calculators, P&L, win rate, risk of ruin, and skill guides. Browser-only; no signals or orders.',
+    'Free day trading tools for paper practice: day trading simulator, position size and risk/reward calculators, P&L, win rate, risk of ruin, and Day Trader Skill guides. Browser-only; no signals or orders.',
   alternates: { canonical: '/tools/' },
   openGraph: {
     title: 'Day Trading Tools: Calculators, Journal & Skill Guides',
     description:
-      'Free day trading tools: a position size calculator, a risk/reward calculator, a paper journal, and Claude skill guides.',
+      'Free paper-first day trading tools: position size and risk/reward calculators, a paper journal, and Day Trader Skill guides.',
     url: '/tools/',
     images: [
       {
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Day Trading Tools: Calculators, Journal & Skill Guides',
-    description: 'Position size and risk/reward calculators, a paper journal, and skill guides.',
+    description: 'Position size and risk/reward calculators, a paper journal, and Day Trader Skill guides.',
     images: ['/og/tools.svg'],
   },
 };

@@ -7,7 +7,7 @@ import { withPageOg } from '@/lib/seo';
 export const metadata: Metadata = withPageOg({
   title: { absolute: 'About Day Trader Skill — Independent Guide, Not Official' },
   description:
-    'DayTraderSkill.com is an independent paper-first guide to Day Trader Skill for Claude — not the official GitHub project, not a broker, and not financial advice.',
+    'About DayTraderSkill.com: independent paper-first guide to the Day Trader Skill Claude pack — install, modules, and practice tools. Not the official GitHub project, not a broker, not financial advice.',
   alternates: { canonical: '/about/' },
 });
 
