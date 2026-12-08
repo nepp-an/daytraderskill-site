@@ -237,6 +237,33 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="hub-section" id="mobile-path" aria-labelledby="mobile-path-heading">
+        <h2 id="mobile-path-heading">Phone-friendly path after you land</h2>
+        <p>
+          Most clean visits here start on the homepage or the install guide. On a phone, keep the
+          loop short: install the pack, open the module map, then rehearse on paper. This site is
+          still a Day Trader Skill guide — not a broker media homepage.
+        </p>
+        <ol className="steps">
+          <li>
+            <Link href="/install/">Install Day Trader Skill</Link> — four paths; install does not
+            connect a broker.
+          </li>
+          <li>
+            <Link href="/skills/">Day trader skills hub</Link> — eleven <code className="inline">trader-*</code>{' '}
+            modules with limits.
+          </li>
+          <li>
+            <Link href="/paper-trading/">Paper trading</Link> and the{' '}
+            <Link href="/safety/">safety checklist</Link> before any live path.
+          </li>
+          <li>
+            Still need the vocabulary?{' '}
+            <Link href="/learn/what-is-day-trading/">What is day trading?</Link>
+          </li>
+        </ol>
+      </section>
+
       <section className="hub-section" id="modules" aria-labelledby="modules-heading">
         <div className="section-head">
           <p className="eyebrow">Pack contents</p>

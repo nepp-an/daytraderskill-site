@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
+import { NextPath } from '@/components/NextPath';
 import { Related } from '@/components/Related';
 import { SlashCommand } from '@/components/SlashCommand';
 import { ToolsNav } from '@/components/ToolsNav';
@@ -289,8 +290,28 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
       <h2 id="after-install">After install</h2>
       <p>
         Once a path finishes, pick the next step that matches what you need — browse modules,
-        stay on paper, lock safety defaults, or fix a missing command.
+        stay on paper, lock safety defaults, or fix a missing command. On a phone, stay in this
+        order so you do not skip straight to a live broker path.
       </p>
+      <ol className="steps after-install-steps">
+        <li>
+          <strong>Open the modules map.</strong>{' '}
+          <Link href="/skills/">Day trader skills hub</Link> — eleven <code className="inline">trader-*</code>{' '}
+          commands with inputs, outputs, and limits.
+        </li>
+        <li>
+          <strong>Keep paper as the default.</strong>{' '}
+          <Link href="/paper-trading/">Paper trading</Link> before any live size.
+        </li>
+        <li>
+          <strong>Lock safety defaults.</strong>{' '}
+          <Link href="/safety/">Needs approval / safety checklist</Link> — never Always-allow broker tools.
+        </li>
+        <li>
+          <strong>If a command is missing.</strong>{' '}
+          <Link href="/install/troubleshoot/">Troubleshoot</Link> instead of reinstalling from a screenshot.
+        </li>
+      </ol>
       <ul className="card-links after-install-links">
         <li>
           <Link href="/skills/">Open the 11 modules →</Link>
@@ -303,6 +324,9 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
         </li>
         <li>
           <Link href="/install/troubleshoot/">Troubleshoot a stuck command →</Link>
+        </li>
+        <li>
+          <Link href="/learn/what-is-day-trading/">Need the same-session definition first? →</Link>
         </li>
       </ul>
 
@@ -420,12 +444,33 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
         <Link href="/install/troubleshoot/">Install troubleshooting</Link>.
       </p>
 
+      <NextPath
+        links={[
+          {
+            href: '/skills/',
+            label: 'Day trader skills hub',
+            description: 'Next on phone or desktop: open the eleven trader-* modules.',
+          },
+          {
+            href: '/paper-trading/',
+            label: 'Paper trading practice',
+            description: 'Rehearse same-session mechanics before live size.',
+          },
+          {
+            href: '/safety/',
+            label: 'Safety checklist',
+            description: 'Keep Needs approval on; paper stays the default.',
+          },
+        ]}
+      />
+
       <Related
         links={[
           { href: '/install/troubleshoot/', label: 'Day trader skill not working — fixes' },
           { href: '/safety/', label: 'Safety, paper trading & Needs approval' },
           { href: '/skills/', label: '11 day trader skill modules' },
           { href: '/paper-trading/', label: 'What is paper trading?' },
+          { href: '/learn/what-is-day-trading/', label: 'What is day trading?' },
           { href: '/vs/', label: 'Claude trading skills vs this pack' },
         ]}
       />

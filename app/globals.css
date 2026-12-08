@@ -2552,3 +2552,13 @@ code.slash-command::before {
 .after-install-links a:hover {
   text-decoration: underline;
 }
+
+.after-install-steps {
+  margin: 0.75rem 0 1rem;
+  padding-left: 1.25rem;
+  max-width: 42rem;
+  line-height: 1.5;
+}
+.after-install-steps li {
+  margin: 0.45rem 0;
+}
