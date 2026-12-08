@@ -85,8 +85,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <DisclaimerBar />
         <SiteHeader />
         <main>{children}</main>
-        {/* Adsterra native/banner — DTS unit only; once, above the footer.
-            Raw HTML string so Next does not hoist the async script into <head>.
+        {/* Adsterra native/banner — DTS key c71ffef6… only; never E7/OCA keys.
+            Once above the footer. Raw HTML so Next does not hoist into <head>.
             Popunder and Social Bar remain paused. */}
         <div
           className="adsterra-native"
