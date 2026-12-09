@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-/** Sandbox for Adsterra frames: scripts + click-out popups only. No top nav, no same-origin. */
+/** Sandbox for Adsterra frames: scripts + click-out popups only. No top navigation. allow-same-origin required for Adsterra fill; still no allow-top-navigation. */
 export const AD_SANDBOX =
-  'allow-scripts allow-popups allow-popups-to-escape-sandbox' as const;
+  'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox' as const;
 
 export function AdFrame({
   src,
