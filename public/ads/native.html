@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement</title>
+<style>
+html,body{margin:0;padding:0;background:transparent;}
+#wrap{width:100%;max-width:100%;}
+</style>
+</head>
+<body>
+<div id="wrap">
+<script async data-cfasync="false" src="https://bauval.org/21/c71ffef6cae1bbba7021402cdd6d53fa"></script>
+<div id="container-c71ffef6cae1bbba7021402cdd6d53fa"></div>
+</div>
+<script>
+(function () {
+  function report() {
+    var wrap = document.getElementById("wrap") || document.body;
+    var height = Math.max(
+      wrap.scrollHeight || 0,
+      wrap.offsetHeight || 0,
+      document.body.scrollHeight || 0,
+      document.documentElement.scrollHeight || 0
+    );
+    if (height < 40) height = 280;
+    try {
+      parent.postMessage({ source: "adsterra-frame", height: height }, "*");
+    } catch (e) {}
+  }
+  report();
+  setInterval(report, 1000);
+  window.addEventListener("load", report);
+  document.addEventListener("DOMContentLoaded", report);
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(report).observe(document.body); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { DisclaimerBar } from '@/components/DisclaimerBar';
+import { AdBelowContent } from '@/components/AdSlots';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { BRAND, DISCLAIMER_SHORT, GA4_MEASUREMENT_ID, SITE_ORIGIN } from '@/lib/site';
@@ -85,16 +86,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <DisclaimerBar />
         <SiteHeader />
         <main>{children}</main>
-        {/* Adsterra native/banner — DTS key c71ffef6… only; never E7/OCA keys.
-            Once above the footer. Raw HTML so Next does not hoist into <head>.
-            Popunder and Social Bar remain paused. */}
-        <div
-          className="adsterra-native"
-          dangerouslySetInnerHTML={{
-            __html:
-              '<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/c71ffef6cae1bbba7021402cdd6d53fa"></script><div id="container-c71ffef6cae1bbba7021402cdd6d53fa"></div>',
-          }}
-        />
+        {/* Adsterra native — DTS key c71ffef6… only, sandboxed iframe /ads/native.html.
+            Below </main>, before footer. No 468 key in this repo. Popunder/Social Bar stay off. */}
+        <AdBelowContent />
         <SiteFooter />
       </body>
     </html>
