@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { NextPath } from '@/components/NextPath';
 import { Related } from '@/components/Related';
 import { BRAND, SITE_ORIGIN, UPSTREAM_REPO, UPSTREAM_AUTHOR, UPSTREAM_LICENSE } from '@/lib/site';
+import { SlashCommand } from '@/components/SlashCommand';
 import { SKILLS } from '@/lib/skills';
 
 const TITLE = 'Day Trader Skill — Install the Claude Pack & 11 Modules';
@@ -277,7 +278,7 @@ export default function HomePage() {
           {SKILLS.map((skill, index) => (
             <article className="hub-card" key={skill.slug}>
               <p className="card-kicker">
-                {String(index + 1).padStart(2, '0')} · <code className="inline">{skill.command}</code>
+                {String(index + 1).padStart(2, '0')} · <SlashCommand command={skill.command} href="" />
               </p>
               <h3>
                 <Link href={`/skills/${skill.slug}/`}>{skill.name}</Link>

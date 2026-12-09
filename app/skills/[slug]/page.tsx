@@ -22,8 +22,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: {
       absolute:
         skill.slug === 'broker'
-          ? 'Day Trader Skill: Broker Order Executor (/trader-broker)'
-          : `Day Trader Skill: ${skill.name} (${skill.command})`,
+          ? 'Day Trader Skill: Broker Order Executor (trader-broker)'
+          : `Day Trader Skill: ${skill.name} (${skill.command.replace(/^\//, '')})`,
     },
     description:
       guide?.metaDescription ??

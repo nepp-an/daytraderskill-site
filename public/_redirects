@@ -4,3 +4,15 @@
 /terms-of-service/ /terms/ 301
 /legal /terms/ 301
 /legal/ /terms/ 301
+
+# Claude slash-command names were discovered as site paths and returned 404.
+/trader-scanner /skills/scanner/ 301
+/trader-scanner/ /skills/scanner/ 301
+/trader-screener /skills/ 301
+/trader-screener/ /skills/ 301
+/trader-tax /skills/ 301
+/trader-tax/ /skills/ 301
+/trader-rebalance /skills/ 301
+/trader-rebalance/ /skills/ 301
+/trader-copycat /skills/ 301
+/trader-copycat/ /skills/ 301
