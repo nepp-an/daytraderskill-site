@@ -32,7 +32,7 @@ export default function PrivacyPage() {
       <div className="tldr">
         {BRAND} ({SITE_ORIGIN}) is a static information site. We do not operate user accounts or ask
         you to paste brokerage secrets here. The site uses Google Analytics 4 and pvuv.ai, and may
-        show Google AdSense Auto ads. Adsterra Native Banner ads load below the main content (before the footer) in a sandboxed iframe; Adsterra pop-under and Social Bar remain paused and are not loaded. Third-party destinations (GitHub, Claude, brokers you
+        show Google AdSense Auto ads. Adsterra Native Banner ads load above the main content in a sandboxed iframe on non-legal pages; Adsterra pop-under and Social Bar remain paused and are not loaded. Third-party destinations (GitHub, Claude, brokers you
         choose) have their own policies.
       </div>
 
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
       <h2>Advertising</h2>
       <p>
         We have enabled Google AdSense (publisher <code className="inline">ca-pub-3175943774981621</code>)
-        on this site. Google Auto ads may place ads on pages. Adsterra Native Banner ads load below the main content (before the footer) in a sandboxed iframe. Adsterra pop-under and Social Bar units remain paused and are not loaded. Google and its partners may use
+        on this site. Google Auto ads may place ads on pages. Adsterra Native Banner ads load above the main content in a sandboxed iframe on non-legal pages. Adsterra pop-under and Social Bar units remain paused and are not loaded. Google and its partners may use
         cookies or similar technologies — including third-party cookies — to serve ads based on
         prior visits to this site and other sites. See{' '}
         <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer">

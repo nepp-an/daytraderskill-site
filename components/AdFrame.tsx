@@ -11,11 +11,14 @@ export function AdFrame({
   title = 'Advertisement',
   className,
   initialHeight = 280,
+  loading = 'lazy',
 }: {
   src: string;
   title?: string;
   className?: string;
   initialHeight?: number;
+  /** Use eager for above-fold Native. */
+  loading?: 'lazy' | 'eager';
 }) {
   const ref = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(initialHeight);
@@ -39,7 +42,7 @@ export function AdFrame({
       title={title}
       className={className}
       sandbox={AD_SANDBOX}
-      loading="lazy"
+      loading={loading}
       referrerPolicy="no-referrer-when-downgrade"
       style={{
         width: '100%',

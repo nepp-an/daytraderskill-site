@@ -1191,16 +1191,19 @@ code.slash-command::before {
   font-size: 0.9rem;
 }
 
-/* Adsterra native: below </main>, before footer. Full height (no mobile squash). */
+/* Adsterra native: first screen above </main>. Full height (no mobile squash). */
 .adsterra-native {
   max-width: var(--max-hub);
   width: 100%;
-  margin: 1.25rem auto 0.5rem;
+  margin: 1rem auto 0.75rem;
   padding: 0 1rem 0.5rem;
   overflow-x: clip;
   display: flex;
   flex-direction: column;
   align-items: stretch;
+}
+.adsterra-native--above {
+  margin-top: 0.75rem;
 }
 .adsterra-native .ad-slot-label {
   display: block;
