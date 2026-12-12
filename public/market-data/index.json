@@ -1,0 +1,56 @@
+{
+  "updatedAt": "2026-12-12T08:25:06.550Z",
+  "note": "Delayed daily OHLC snapshots for the day trading simulator. Not live quotes.",
+  "symbols": [
+    {
+      "symbol": "AAPL",
+      "file": "/market-data/AAPL.json",
+      "bars": 251
+    },
+    {
+      "symbol": "MSFT",
+      "file": "/market-data/MSFT.json",
+      "bars": 251
+    },
+    {
+      "symbol": "SPY",
+      "file": "/market-data/SPY.json",
+      "bars": 251
+    },
+    {
+      "symbol": "QQQ",
+      "file": "/market-data/QQQ.json",
+      "bars": 251
+    },
+    {
+      "symbol": "TSLA",
+      "file": "/market-data/TSLA.json",
+      "bars": 251
+    },
+    {
+      "symbol": "NVDA",
+      "file": "/market-data/NVDA.json",
+      "bars": 251
+    },
+    {
+      "symbol": "AMZN",
+      "file": "/market-data/AMZN.json",
+      "bars": 251
+    },
+    {
+      "symbol": "META",
+      "file": "/market-data/META.json",
+      "bars": 251
+    },
+    {
+      "symbol": "GOOGL",
+      "file": "/market-data/GOOGL.json",
+      "bars": 251
+    },
+    {
+      "symbol": "AMD",
+      "file": "/market-data/AMD.json",
+      "bars": 251
+    }
+  ]
+}

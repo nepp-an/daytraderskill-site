@@ -9,20 +9,21 @@ import { DayTradingSimulator } from '@/components/DayTradingSimulator';
 import { articleJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Day Trading Simulator: Paper Orders, Slippage & CSV Log' },
+  title: { absolute: 'Day Trading Simulator — Historical Bars, Limit & Stop Orders' },
   description:
-    'Free day trading simulator in your browser: set starting capital, place buy/sell orders with slippage and fees, and export the trade log as CSV. Paper only — not a broker.',
+    'Free browser day trading simulator with delayed daily OHLC history for AAPL, SPY, QQQ and more. Place market, limit, and stop orders with adjustable slippage and fees, then export fills as CSV.',
   alternates: { canonical: '/tools/day-trading-simulator/' },
   openGraph: {
-    title: 'Day Trading Simulator: Paper Orders, Slippage & CSV Log',
+    title: 'Day Trading Simulator — Historical Bars, Limit & Stop Orders',
     description:
-      'Interactive day trading simulator with starting capital, simulated fills, slippage, and CSV export. Educational synthetic scenario.',
+      'Replay delayed daily bars, trade multiple symbols, use limit and stop orders, tune slippage and fees, export the fill log.',
     url: '/tools/day-trading-simulator/',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Day Trading Simulator: Paper Orders, Slippage & CSV Log',
-    description: 'Starting capital, buy/sell, slippage, fees, and CSV trade log — browser only.',
+    title: 'Day Trading Simulator — Historical Bars, Limit & Stop Orders',
+    description:
+      'Multi-symbol delayed daily OHLC, market/limit/stop, slippage, fees, CSV export — browser only.',
   },
 };
 
@@ -32,16 +33,16 @@ const faqs = [
     a: 'This page is the interactive day trading simulator (tool). The conceptual “what is paper trading?” guide lives at /paper-trading/. Use both: learn the idea there, rehearse fills here.',
   },
   {
-    q: 'Can I set my own starting capital and slippage?',
-    a: 'Yes. Enter starting capital, mark price, buy slippage, sell slippage, and fee per order, then Apply scenario. That resets the ledger and clears the trade log.',
+    q: 'Where do the prices come from?',
+    a: 'The simulator loads delayed daily OHLC history bundled for listed symbols (Yahoo Finance chart snapshots refreshed offline). Bars are not a live streaming quote. You advance one trading day at a time and pending limit/stop orders fill against that day’s range.',
   },
   {
-    q: 'Does the CSV export leave my computer?',
-    a: 'No. Export builds a CSV blob in the browser and downloads it locally. Nothing is uploaded from this tool.',
+    q: 'Which order types are supported?',
+    a: 'Market orders fill immediately at the current mark plus your buy/sell slippage. Limit and stop orders stay working until a later daily bar trades through the trigger; then they fill with your fee and slippage settings.',
   },
   {
-    q: 'Is this real market data?',
-    a: 'No. The mark moves only when you press the advance buttons. Fills apply your slippage and fee inputs. It is arithmetic for rehearsal, not a live venue.',
+    q: 'Can I change slippage and fees, and export the log?',
+    a: 'Yes. Set buy slippage, sell slippage, and fee per fill, then Apply settings. Export builds a CSV in the browser and downloads it locally — nothing is uploaded from this tool.',
   },
 ];
 
@@ -51,12 +52,12 @@ export default function DayTradingSimulatorPage() {
       <JsonLd
         data={[
           articleJsonLd({
-            headline: 'Day Trading Simulator: Paper Orders, Slippage & CSV Log',
+            headline: 'Day Trading Simulator — Historical Bars, Limit & Stop Orders',
             description:
-              'Browser day trading simulator with starting capital, buy/sell orders, slippage, fees, and CSV export.',
+              'Browser day trading simulator with delayed daily OHLC, multiple symbols, market/limit/stop orders, slippage, fees, and CSV export.',
             path: '/tools/day-trading-simulator/',
             datePublished: '2026-12-05',
-            dateModified: '2026-12-05',
+            dateModified: '2026-12-12',
           }),
           {
             '@context': 'https://schema.org',
@@ -66,7 +67,7 @@ export default function DayTradingSimulatorPage() {
             operatingSystem: 'Any',
             url: 'https://daytraderskill.com/tools/day-trading-simulator/',
             description:
-              'Paper day trading simulator with capital, slippage, fees, and CSV trade-log export.',
+              'Day trading simulator with delayed daily historical bars, limit and stop orders, adjustable slippage and fees, and CSV fill export.',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
           },
           faqJsonLd(faqs),
@@ -80,43 +81,37 @@ export default function DayTradingSimulatorPage() {
         <p className="eyebrow">Tools · Simulator</p>
         <h1>Day Trading Simulator</h1>
         <p className="article-meta">
-          <span>Reviewed 5 December 2026</span>
-          <span>Interactive · CSV export</span>
+          <span>Updated 12 December 2026</span>
+          <span>Delayed daily OHLC · CSV export</span>
         </p>
       </header>
       <div className="tldr">
-        Use this <strong>day trading simulator</strong> to rehearse same-session order mechanics:
-        choose starting capital, apply buy/sell slippage and fees, place simulated orders, move the
-        synthetic mark, and export the trade log. For the definition of paper trading, open{' '}
+        This <strong>day trading simulator</strong> replays delayed daily bars for major stocks and
+        ETFs so you can practice order mechanics: choose a symbol, set capital / slippage / fees,
+        submit market, limit, or stop orders, step forward day by day, and export the fill log. For
+        the definition of paper trading, open{' '}
         <Link href="/paper-trading/">what is paper trading</Link> — that page stays conceptual so the
         two URLs do not compete for the same keyword.
       </div>
-      <div className="callout danger">
-        <p>
-          Synthetic scenario only. Not a broker, not a quote feed, and not financial advice. The
-          SEC’s day-trading bulletin warns that many traders suffer severe losses early on; a
-          simulated profit is not live money.
-        </p>
-      </div>
-      <h2>How this day trading simulator is meant to be used</h2>
+      <h2>How to use this day trading simulator</h2>
       <ol className="steps">
         <li>
-          <strong>Set the scenario.</strong> Starting capital, mark, slippage, and fee should match
-          the paper plan you are studying — not a fantasy balance.
+          <strong>Pick a symbol.</strong> Load delayed daily history for names such as AAPL, MSFT,
+          SPY, QQQ, TSLA, NVDA, and others in the list.
         </li>
         <li>
-          <strong>Place buys and sells.</strong> Whole shares only. The ledger tracks cash, shares,
-          fees, and realised P&amp;L using the same rules as our synthetic workbook.
+          <strong>Set capital, slippage, and fees.</strong> Apply settings to reset the ledger so
+          practice matches the costs you want to rehearse.
         </li>
         <li>
-          <strong>Move the mark deliberately.</strong> There is no live tape. Advancing the mark is
-          how you rehearse what happens when price changes after entry.
+          <strong>Place market, limit, or stop orders.</strong> Market fills at the current mark.
+          Limit and stop orders wait for a later daily bar to trade through your price.
         </li>
         <li>
-          <strong>Export the CSV.</strong> Download the trade log for journaling outside the browser
-          session. Pair it with the{' '}
-          <Link href="/tools/position-size-calculator/">position size calculator</Link> when sizing
-          the next rehearsal.
+          <strong>Advance the tape one day at a time.</strong> Each step applies that day’s OHLC to
+          working orders, then marks the account to the close. Export CSV when you want a journal
+          outside the browser. Pair sizing with the{' '}
+          <Link href="/tools/position-size-calculator/">position size calculator</Link>.
         </li>
       </ol>
       <DayTradingSimulator />
@@ -131,12 +126,19 @@ export default function DayTradingSimulatorPage() {
           from win rate and average win/loss (sequence risk).
         </li>
         <li>
-          <Link href="/tools/stock-simulator/">Stock simulator</Link> — multi-name synthetic stock
-          portfolio lots.
+          <Link href="/tools/stock-simulator/">Stock simulator</Link> — multi-name portfolio lot
+          workbook.
         </li>
       </ul>
       <h2>Frequently asked questions</h2>
       <FaqList items={faqs} />
+      <div className="callout danger">
+        <p>
+          Educational paper rehearsal only. Not a broker, not investment advice, and not a live
+          quote feed — bars are delayed daily history. The SEC’s day-trading bulletin warns that many
+          traders suffer severe losses early on; a simulated profit is not live money.
+        </p>
+      </div>
       <Related
         links={[
           {
