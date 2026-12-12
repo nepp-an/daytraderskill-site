@@ -145,7 +145,7 @@ export default function TermsPage() {
       <p>
         Advertising on this site follows the <Link href="/privacy/">privacy policy</Link>. Google
         AdSense Auto ads may appear on pages (publisher{' '}
-        <code className="inline">ca-pub-3175943774981621</code>). Adsterra Native Banner ads load below the main content in a sandboxed iframe; Adsterra pop-under and Social Bar units remain paused and are not loaded. Ads are not an endorsement of an advertiser, a strategy, or a product.
+        <code className="inline">ca-pub-3175943774981621</code>). Adsterra Native Banner ads load above the main content in a sandboxed iframe on non-legal pages; Adsterra pop-under and Social Bar units remain paused and are not loaded. Ads are not an endorsement of an advertiser, a strategy, or a product.
       </p>
 
       <h2>Changes</h2>
