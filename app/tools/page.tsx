@@ -104,12 +104,12 @@ export default function ToolsHubPage() {
 
       <section aria-labelledby="calculators-heading">
         <div className="section-head">
-          <p className="eyebrow">Free · no login · no market data</p>
+          <p className="eyebrow">Free · no login · paper first</p>
           <h2 id="calculators-heading">Simulators and paper-first calculators</h2>
           <p>
-            Browser-only tools for a written plan. None connect to a broker, read a live quote, or
-            place an order. Simulators rehearse mechanics; calculators do arithmetic for a paper
-            plan.
+            Browser-only tools for a written plan. None connect to a broker or place a live order.
+            The day trading simulator replays delayed daily history; calculators do arithmetic for a
+            paper plan.
           </p>
         </div>
 
@@ -120,9 +120,9 @@ export default function ToolsHubPage() {
               <Link href="/tools/day-trading-simulator/">Day trading simulator</Link>
             </h2>
             <p>
-              Starting capital, buy/sell fills with slippage and fees, and CSV trade-log export.
-              Tool page for the <em>day trading simulator</em> keyword — not the paper-trading
-              concept guide.
+              Delayed daily OHLC for major symbols, market/limit/stop orders, adjustable slippage
+              and fees, CSV fill export. Primary page for the <em>day trading simulator</em>{' '}
+              keyword — not the paper-trading concept guide.
             </p>
             <ul className="card-links">
               <li>

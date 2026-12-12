@@ -1,41 +1,48 @@
 /**
- * Synthetic single-asset paper-trading ledger.
+ * Paper-trading ledger for the day trading simulator.
  *
- * This module is deliberately pure: it has no market-data feed, no network
- * access, no credentials, and no order path. Every price is supplied by the
- * caller, so the same state can be replayed and tested.
+ * Pure module: no network access. Prices come from the caller — either a
+ * delayed historical OHLC bar feed or a manually advanced mark (legacy path).
  *
- * Accounting basis for this workbook:
- * - A buy fee is capitalised into the cost basis. Unit cost = total buy cost
- *   including fees / shares bought, and it is locked at the time of the buy.
- * - A sell fee reduces only that sale's realised P&L. It is not spread back
- *   over the remaining position.
- * - A partial sell carries the locked unit cost proportionally. Remaining unit
- *   cost is not re-amortised.
- * - Cash conservation, equity (cash + mark x shares), and net P&L
- *   (equity - initial cash) are the hard checks.
+ * Accounting basis:
+ * - A buy fee is capitalised into the cost basis.
+ * - A sell fee reduces only that sale's realised P&L.
+ * - Partial sells carry the locked unit cost proportionally.
  */
 
 export type OrderSide = 'buy' | 'sell';
+export type OrderType = 'market' | 'limit' | 'stop';
 
 export type SimulatorConfig = {
   /** Starting simulated cash in USD. */
   initialCash: number;
-  /** Starting synthetic mark price in USD. */
+  /** Starting mark price in USD (first bar close, or manual scenario). */
   initialMarkPrice: number;
   /** Signed price adjustment applied to a buy, e.g. +0.01. */
   buySlippage: number;
   /** Signed price adjustment applied to a sell, e.g. -0.01. */
   sellSlippage: number;
-  /** Flat simulated fee charged on every order, in USD. */
+  /** Flat simulated fee charged on every fill, in USD (may be 0). */
   feePerOrder: number;
-  /** How far the "advance price" controls move the synthetic mark. */
+  /** How far the legacy "advance mark" controls move the synthetic mark. */
   priceStep: number;
+  /** Optional symbol label written into the trade log. */
+  symbol?: string;
+};
+
+export type OhlcBar = {
+  date: string;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume?: number;
 };
 
 export type PaperTrade = {
   id: number;
   side: OrderSide;
+  orderType: OrderType;
   quantity: number;
   markPrice: number;
   slippage: number;
@@ -51,6 +58,18 @@ export type PaperTrade = {
   cashAfter: number;
   sharesAfter: number;
   unitCostAfter: number;
+  symbol: string | null;
+  barDate: string | null;
+  triggerPrice: number | null;
+};
+
+export type PendingOrder = {
+  id: number;
+  side: OrderSide;
+  type: 'limit' | 'stop';
+  quantity: number;
+  /** Limit price for limit orders; stop trigger for stop orders. */
+  price: number;
 };
 
 export type LedgerState = {
@@ -63,6 +82,10 @@ export type LedgerState = {
   realizedPnl: number;
   totalFees: number;
   trades: PaperTrade[];
+  pending: PendingOrder[];
+  nextPendingId: number;
+  /** Last historical bar date applied, if any. */
+  barDate: string | null;
 };
 
 export type LedgerMetrics = {
@@ -80,6 +103,10 @@ export type LedgerMetrics = {
 
 export type OrderResult =
   | { ok: true; state: LedgerState; trade: PaperTrade }
+  | { ok: false; state: LedgerState; reason: string };
+
+export type PendingResult =
+  | { ok: true; state: LedgerState; pending: PendingOrder }
   | { ok: false; state: LedgerState; reason: string };
 
 export type QuantityResult =
@@ -115,6 +142,9 @@ export function createLedger(config: SimulatorConfig = DEFAULT_CONFIG): LedgerSt
     realizedPnl: 0,
     totalFees: 0,
     trades: [],
+    pending: [],
+    nextPendingId: 1,
+    barDate: null,
   };
 }
 
@@ -170,13 +200,123 @@ export function executeOrder(
   }
 
   return side === 'buy'
-    ? executeBuy(state, quantity.value)
-    : executeSell(state, quantity.value);
+    ? executeBuy(state, quantity.value, 'market', state.markPrice, null)
+    : executeSell(state, quantity.value, 'market', state.markPrice, null);
 }
 
-function executeBuy(state: LedgerState, quantity: number): OrderResult {
+export type WorkingOrderInput = {
+  side: OrderSide;
+  type: OrderType;
+  quantity: string | number;
+  /** Required for limit and stop orders. */
+  price?: string | number;
+};
+
+/**
+ * Market orders fill immediately at the current mark ± slippage.
+ * Limit and stop orders join the pending book and fill on later bars / marks.
+ */
+export function submitWorkingOrder(state: LedgerState, input: WorkingOrderInput): OrderResult | PendingResult {
+  const quantity = parseQuantity(input.quantity);
+  if (!quantity.ok) {
+    return { ok: false, state, reason: quantity.reason };
+  }
+
+  if (input.type === 'market') {
+    return input.side === 'buy'
+      ? executeBuy(state, quantity.value, 'market', state.markPrice, null)
+      : executeSell(state, quantity.value, 'market', state.markPrice, null);
+  }
+
+  const parsed = parseTriggerPrice(input.price, input.type);
+  if (!parsed.ok) {
+    return { ok: false, state, reason: parsed.reason };
+  }
+
+  if (input.type === 'limit') {
+    if (input.side === 'buy' && parsed.value >= state.markPrice) {
+      return {
+        ok: false,
+        state,
+        reason: `Buy limit ${parsed.value.toFixed(2)} is at or above the mark ${state.markPrice.toFixed(2)}. Use a market buy, or set a limit below the mark.`,
+      };
+    }
+    if (input.side === 'sell' && parsed.value <= state.markPrice) {
+      return {
+        ok: false,
+        state,
+        reason: `Sell limit ${parsed.value.toFixed(2)} is at or below the mark ${state.markPrice.toFixed(2)}. Use a market sell, or set a limit above the mark.`,
+      };
+    }
+  }
+
+  if (input.type === 'stop') {
+    if (input.side === 'buy' && parsed.value <= state.markPrice) {
+      return {
+        ok: false,
+        state,
+        reason: `Buy stop ${parsed.value.toFixed(2)} must be above the mark ${state.markPrice.toFixed(2)}.`,
+      };
+    }
+    if (input.side === 'sell' && parsed.value >= state.markPrice) {
+      return {
+        ok: false,
+        state,
+        reason: `Sell stop (stop-loss) ${parsed.value.toFixed(2)} must be below the mark ${state.markPrice.toFixed(2)}.`,
+      };
+    }
+  }
+
+  const pending: PendingOrder = {
+    id: state.nextPendingId,
+    side: input.side,
+    type: input.type,
+    quantity: quantity.value,
+    price: parsed.value,
+  };
+
+  return {
+    ok: true,
+    pending,
+    state: {
+      ...state,
+      pending: [...state.pending, pending],
+      nextPendingId: state.nextPendingId + 1,
+    },
+  };
+}
+
+export function cancelPendingOrder(state: LedgerState, pendingId: number): LedgerState {
+  return {
+    ...state,
+    pending: state.pending.filter((p) => p.id !== pendingId),
+  };
+}
+
+function parseTriggerPrice(
+  raw: string | number | undefined,
+  kind: 'limit' | 'stop',
+): { ok: true; value: number } | { ok: false; reason: string } {
+  if (raw === undefined || raw === null || String(raw).trim() === '') {
+    return { ok: false, reason: `Enter a ${kind} price.` };
+  }
+  const cleaned = String(raw).replace(/[$,\s]/g, '').trim();
+  const value = Number(cleaned);
+  if (!Number.isFinite(value) || value <= 0) {
+    return { ok: false, reason: `${kind} price must be a number greater than zero.` };
+  }
+  return { ok: true, value: roundMoney(value) };
+}
+
+function executeBuy(
+  state: LedgerState,
+  quantity: number,
+  orderType: OrderType,
+  referencePrice: number,
+  triggerPrice: number | null,
+): OrderResult {
   const slippage = state.config.buySlippage;
-  const fillPrice = roundMoney(state.markPrice + slippage);
+  const fillPrice = roundMoney(referencePrice + slippage);
   const gross = roundMoney(fillPrice * quantity);
   const fee = roundMoney(state.config.feePerOrder);
   const totalCost = roundMoney(gross + fee);
@@ -192,7 +332,6 @@ function executeBuy(state: LedgerState, quantity: number): OrderResult {
   }
 
   const sharesAfter = state.shares + quantity;
-  // Capitalise the buy fee and any earlier basis into a locked unit cost.
   const unitCostAfter = roundUnitCost(
     (state.shares * state.unitCost + totalCost) / sharesAfter,
   );
@@ -200,6 +339,7 @@ function executeBuy(state: LedgerState, quantity: number): OrderResult {
   const trade: PaperTrade = {
     id: state.trades.length + 1,
     side: 'buy',
+    orderType,
     quantity,
     markPrice: state.markPrice,
     slippage,
@@ -212,6 +352,9 @@ function executeBuy(state: LedgerState, quantity: number): OrderResult {
     cashAfter,
     sharesAfter,
     unitCostAfter,
+    symbol: state.config.symbol ?? null,
+    barDate: state.barDate,
+    triggerPrice,
   };
 
   return {
@@ -232,7 +375,13 @@ function shareLabel(quantity: number): string {
   return `${quantity} ${quantity === 1 ? 'share' : 'shares'}`;
 }
 
-function executeSell(state: LedgerState, quantity: number): OrderResult {
+function executeSell(
+  state: LedgerState,
+  quantity: number,
+  orderType: OrderType,
+  referencePrice: number,
+  triggerPrice: number | null,
+): OrderResult {
   if (quantity > state.shares) {
     return {
       ok: false,
@@ -242,11 +391,10 @@ function executeSell(state: LedgerState, quantity: number): OrderResult {
   }
 
   const slippage = state.config.sellSlippage;
-  const fillPrice = roundMoney(state.markPrice + slippage);
+  const fillPrice = roundMoney(referencePrice + slippage);
   const gross = roundMoney(fillPrice * quantity);
   const fee = roundMoney(state.config.feePerOrder);
   const netProceeds = roundMoney(gross - fee);
-  // Partial sells release basis at the locked unit cost, not a new average.
   const costBasis = roundMoney(state.unitCost * quantity);
   const realizedPnl = roundMoney(netProceeds - costBasis);
   const cashAfter = roundMoney(state.cash + netProceeds);
@@ -255,6 +403,7 @@ function executeSell(state: LedgerState, quantity: number): OrderResult {
   const trade: PaperTrade = {
     id: state.trades.length + 1,
     side: 'sell',
+    orderType,
     quantity,
     markPrice: state.markPrice,
     slippage,
@@ -267,6 +416,9 @@ function executeSell(state: LedgerState, quantity: number): OrderResult {
     cashAfter,
     sharesAfter,
     unitCostAfter,
+    symbol: state.config.symbol ?? null,
+    barDate: state.barDate,
+    triggerPrice,
   };
 
   return {
@@ -284,10 +436,127 @@ function executeSell(state: LedgerState, quantity: number): OrderResult {
   };
 }
 
-/** Move the synthetic mark by a number of configured price steps. */
+/** Move the mark by a number of configured price steps (legacy manual path). */
 export function advanceMark(state: LedgerState, steps: number): LedgerState {
   const next = roundMoney(state.markPrice + steps * state.config.priceStep);
-  return { ...state, markPrice: Math.max(0.01, next) };
+  const withMark = { ...state, markPrice: Math.max(0.01, next) };
+  return resolvePendingAgainstMark(withMark).state;
+}
+
+/**
+ * Apply one delayed daily OHLC bar: try to fill pending limit/stop orders
+ * against the bar range, then set the mark to the bar close.
+ */
+export function applyBar(state: LedgerState, bar: OhlcBar): {
+  state: LedgerState;
+  fills: PaperTrade[];
+  notes: string[];
+} {
+  let next: LedgerState = {
+    ...state,
+    barDate: bar.date,
+    markPrice: roundMoney(bar.open),
+  };
+  const fills: PaperTrade[] = [];
+  const notes: string[] = [];
+  const stillPending: PendingOrder[] = [];
+
+  for (const order of next.pending) {
+    const decision = decideBarFill(order, bar);
+    if (decision.fills !== true) {
+      stillPending.push(order);
+      continue;
+    }
+    const result =
+      order.side === 'buy'
+        ? executeBuy(next, order.quantity, order.type, decision.fillPrice, order.price)
+        : executeSell(next, order.quantity, order.type, decision.fillPrice, order.price);
+    if (!result.ok) {
+      notes.push(`#${order.id} ${order.type} ${order.side} skipped: ${result.reason}`);
+      stillPending.push(order);
+      continue;
+    }
+    next = result.state;
+    fills.push(result.trade);
+    notes.push(
+      `#${order.id} ${order.type} ${order.side} filled ${order.quantity} @ ${result.trade.fillPrice.toFixed(2)} on ${bar.date}`,
+    );
+  }
+
+  next = {
+    ...next,
+    pending: stillPending,
+    markPrice: roundMoney(bar.close),
+    barDate: bar.date,
+  };
+
+  return { state: next, fills, notes };
+}
+
+function decideBarFill(
+  order: PendingOrder,
+  bar: OhlcBar,
+): { fills: false } | { fills: true; fillPrice: number } {
+  if (order.type === 'limit') {
+    if (order.side === 'buy') {
+      if (bar.low > order.price) return { fills: false };
+      // Conservative: fill at the limit when the bar trades through it.
+      const fillPrice = bar.open < order.price ? roundMoney(bar.open) : order.price;
+      return { fills: true, fillPrice };
+    }
+    if (bar.high < order.price) return { fills: false };
+    const fillPrice = bar.open > order.price ? roundMoney(bar.open) : order.price;
+    return { fills: true, fillPrice };
+  }
+
+  // Stop orders: buy stop above market, sell stop below market.
+  if (order.side === 'buy') {
+    if (bar.high < order.price) return { fills: false };
+    const fillPrice = bar.open > order.price ? roundMoney(bar.open) : order.price;
+    return { fills: true, fillPrice };
+  }
+  if (bar.low > order.price) return { fills: false };
+  const fillPrice = bar.open < order.price ? roundMoney(bar.open) : order.price;
+  return { fills: true, fillPrice };
+}
+
+/** After a manual mark move, fill limits/stops that are already through the mark. */
+function resolvePendingAgainstMark(state: LedgerState): {
+  state: LedgerState;
+  fills: PaperTrade[];
+} {
+  let next = state;
+  const fills: PaperTrade[] = [];
+  const stillPending: PendingOrder[] = [];
+
+  for (const order of state.pending) {
+    let shouldFill = false;
+    if (order.type === 'limit') {
+      shouldFill =
+        (order.side === 'buy' && next.markPrice <= order.price) ||
+        (order.side === 'sell' && next.markPrice >= order.price);
+    } else {
+      shouldFill =
+        (order.side === 'buy' && next.markPrice >= order.price) ||
+        (order.side === 'sell' && next.markPrice <= order.price);
+    }
+    if (!shouldFill) {
+      stillPending.push(order);
+      continue;
+    }
+    const result =
+      order.side === 'buy'
+        ? executeBuy(next, order.quantity, order.type, order.price, order.price)
+        : executeSell(next, order.quantity, order.type, order.price, order.price);
+    if (!result.ok) {
+      stillPending.push(order);
+      continue;
+    }
+    next = result.state;
+    fills.push(result.trade);
+  }
+
+  return { state: { ...next, pending: stillPending }, fills };
 }
 
 export function getMetrics(state: LedgerState): LedgerMetrics {
