@@ -8,9 +8,9 @@ import { BRAND, SITE_ORIGIN, UPSTREAM_REPO, UPSTREAM_AUTHOR, UPSTREAM_LICENSE } 
 import { SlashCommand } from '@/components/SlashCommand';
 import { SKILLS } from '@/lib/skills';
 
-const TITLE = 'Day Trader Skill — Install the Claude Pack & 11 Modules';
+const TITLE = 'Day Trader Skill — Claude Install Guide & 11 Modules';
 const DESCRIPTION =
-  'Independent day-trader-skill guide: install the open-source Day Trader Skill Claude pack, browse all 11 trader-* modules, and keep paper trading as the default. Searches for day-trader-skill (hyphen) and Day Trader Skill point here for install and module maps. Not the official project. Not financial advice.';
+  'Day Trader Skill (day-trader-skill) install guide for Claude Code: open-source pack, all 11 trader-* modules, paper trading by default. Independent unofficial guide — not the official project, not financial advice.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -101,7 +101,7 @@ export default function HomePage() {
         <div className="hero-grid">
           <div>
             <p className="eyebrow">Unofficial guide · Claude skill pack</p>
-            <h1 id="hero-heading">Day Trader Skill: install the pack, then open the modules</h1>
+            <h1 id="hero-heading">Day Trader Skill — Claude install guide and 11 modules</h1>
             <p className="hero-lead">
               This homepage is only about <strong>Day Trader Skill</strong> — the open-source Claude
               pack with eleven <code className="inline">trader-*</code> modules. Use it to install,

@@ -8,14 +8,14 @@ import { ClockIcon, PaperIcon, ShieldIcon } from '@/components/icons';
 import { articleJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: { absolute: 'What Is Day Trading? Meaning, Definition & How It Works' },
+  title: { absolute: 'What Is Day Trading? Definition, Pros & Cons (Beginner)' },
   description:
-    'What is day trading? Same-session buys and sells, closed before the close — a paper-first definition for learners using Day Trader Skill, vs swing trading and investing. Not financial advice.',
+    'What is day trading? Clear beginner definition: same-session buys and sells closed before the close, vs swing trading and investing, with paper-first practice tips. Not financial advice.',
   alternates: { canonical: '/learn/what-is-day-trading/' },
   openGraph: {
-    title: 'What Is Day Trading? Meaning, Definition & How It Works',
+    title: 'What Is Day Trading? Definition, Pros & Cons (Beginner)',
     description:
-      'What is day trading? Paper-first same-session definition for Day Trader Skill learners, vs swing trading and investing.',
+      'Beginner definition of day trading: same-session trades vs swing trading and investing, with paper-first practice tips.',
     url: '/learn/what-is-day-trading/',
     images: [
       {
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'What Is Day Trading? Meaning, Definition & How It Works',
-    description: 'What is day trading? Paper-first same-session definition vs swing trading and investing.',
+    title: 'What Is Day Trading? Definition, Pros & Cons (Beginner)',
+    description: 'Beginner definition of day trading vs swing trading and investing. Paper-first. Not financial advice.',
     images: ['/og/what-is.svg'],
   },
 };

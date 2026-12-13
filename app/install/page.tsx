@@ -9,10 +9,10 @@ import { UPSTREAM_REPO } from '@/lib/site';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Add the open-source Day Trader Skill in Claude Code from GitHub: repo URL, plugin, trader-* folders, or a single SKILL.md. Paper-first. Not financial advice.';
+  'How to install Day Trader Skill in Claude Code from GitHub: paste the repo URL, add the plugin, copy trader-* folders, or use a single SKILL.md. Paper-first. Not financial advice.';
 
 export const metadata: Metadata = withPageOg({
-  title: { absolute: 'Day Trader Skill Install (Claude Code, GitHub)' },
+  title: { absolute: 'Install Day Trader Skill for Claude Code (GitHub)' },
   description: DESCRIPTION,
   alternates: { canonical: '/install/' },
   openGraph: {
