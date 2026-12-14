@@ -158,6 +158,24 @@ export default function InstallPage() {
         </tbody>
       </table>
 
+      <ul className="card-links after-install-links">
+        <li>
+          <Link href="/skills/">Open the 11 modules →</Link>
+        </li>
+        <li>
+          <Link href="/paper-trading/">Keep paper trading as the default →</Link>
+        </li>
+        <li>
+          <Link href="/safety/">Safety checklist (Needs approval) →</Link>
+        </li>
+        <li>
+          <Link href="/install/troubleshoot/">Troubleshoot a stuck command →</Link>
+        </li>
+        <li>
+          <Link href="/learn/what-is-day-trading/">Need the same-session definition first? →</Link>
+        </li>
+      </ul>
+
       <h2 id="path-a">Path A — Paste the repo URL into Claude</h2>
       <ol className="steps">
         <li>Open a Claude chat that supports skill install from a repository URL.</li>
@@ -312,23 +330,6 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
           <Link href="/install/troubleshoot/">Troubleshoot</Link> instead of reinstalling from a screenshot.
         </li>
       </ol>
-      <ul className="card-links after-install-links">
-        <li>
-          <Link href="/skills/">Open the 11 modules →</Link>
-        </li>
-        <li>
-          <Link href="/paper-trading/">Keep paper trading as the default →</Link>
-        </li>
-        <li>
-          <Link href="/safety/">Safety checklist (Needs approval) →</Link>
-        </li>
-        <li>
-          <Link href="/install/troubleshoot/">Troubleshoot a stuck command →</Link>
-        </li>
-        <li>
-          <Link href="/learn/what-is-day-trading/">Need the same-session definition first? →</Link>
-        </li>
-      </ul>
 
       <h2>Python &amp; SEC identity</h2>
       <p>
