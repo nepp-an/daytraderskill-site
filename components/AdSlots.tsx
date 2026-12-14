@@ -7,16 +7,24 @@ import { AdFrame } from '@/components/AdFrame';
  * DTS-only Adsterra Native Banner — first screen (above <main>).
  * Sandboxed iframe → /ads/native.html (key c71ffef6…).
  * No fixed-size banner in this repo. No popunder / Social Bar.
- * Skipped on legal pages (privacy / terms / about / contact).
+ * Skipped on the homepage (the page renders AdNative under the hero buttons)
+ * and on legal pages (privacy / terms / about / contact).
  * Do not reuse E7/OCA keys.
  */
 
 const LEGAL_EXACT = new Set(['/privacy', '/terms', '/about', '/contact']);
 
-function isLegalPath(pathname: string): boolean {
+function normalizePath(pathname: string): string {
   const base = pathname.split('?')[0].split('#')[0] || '/';
-  const normalized = base.endsWith('/') && base !== '/' ? base.slice(0, -1) : base;
-  return LEGAL_EXACT.has(normalized);
+  return base.endsWith('/') && base !== '/' ? base.slice(0, -1) : base;
+}
+
+function isLegalPath(pathname: string): boolean {
+  return LEGAL_EXACT.has(normalizePath(pathname));
+}
+
+function isHomePath(pathname: string): boolean {
+  return normalizePath(pathname) === '/';
 }
 
 export function AdNative({ label = 'Advertisement' }: { label?: string }) {
@@ -28,10 +36,10 @@ export function AdNative({ label = 'Advertisement' }: { label?: string }) {
   );
 }
 
-/** First-screen Native; null on legal pages. */
+/** First-screen Native; null on the homepage and on legal pages. */
 export function AdAboveContent({ label = 'Advertisement' }: { label?: string }) {
   const pathname = usePathname() || '/';
-  if (isLegalPath(pathname)) return null;
+  if (isHomePath(pathname) || isLegalPath(pathname)) return null;
   return <AdNative label={label} />;
 }
 

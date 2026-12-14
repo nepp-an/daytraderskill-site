@@ -21,8 +21,9 @@ export type NavItem = {
   label: string;
 };
 
-/** Primary hub navigation: Learn · Paper · Risk · Tools · Safety. */
+/** Primary hub navigation: Install · Learn · Paper · Risk · Tools · Safety. */
 export const NAV: NavItem[] = [
+  { href: '/install/', label: 'Install' },
   { href: '/learn/', label: 'Learn' },
   { href: '/paper-trading/', label: 'Paper' },
   { href: '/safety/#risk', label: 'Risk' },

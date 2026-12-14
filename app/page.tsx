@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AdNative } from '@/components/AdSlots';
 import { FaqList, faqJsonLd } from '@/components/Faq';
 import { JsonLd } from '@/components/JsonLd';
 import { NextPath } from '@/components/NextPath';
@@ -122,6 +123,8 @@ export default function HomePage() {
                 Troubleshoot a stuck command
               </Link>
             </div>
+
+            <AdNative />
 
             <ul className="hero-points">
               <li>Four install paths · no broker connected by install</li>
