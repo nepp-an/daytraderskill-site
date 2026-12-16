@@ -16,8 +16,17 @@ export const metadata: Metadata = {
     title: 'Win Rate Calculator: Expectancy from Wins & Losses',
     description: 'Free win rate calculator: wins, losses, average win, and average loss to estimate win rate, expectancy, and break-even hit rate. Educational only.',
     url: '/tools/win-rate-calculator/',
+    images: [
+      {
+        url: '/og/win-rate-calculator.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Win Rate Calculator — DayTraderSkill.com',
+      },
+    ],
   },
   twitter: {
+    images: ['/og/win-rate-calculator.svg'],
     card: 'summary_large_image',
     title: 'Win Rate Calculator: Expectancy from Wins & Losses',
     description: 'Free win rate calculator: wins, losses, average win, and average loss to estimate win rate, expectancy, and break-even hit rate. Educational only.',

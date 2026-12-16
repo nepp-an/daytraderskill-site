@@ -10,6 +10,20 @@ export const metadata: Metadata = withPageOg({
   description:
     'Contact DayTraderSkill.com for corrections, privacy questions, or site feedback. Independent paper-first education guide — not a broker, not financial advice, not the official Day Trader Skill project.',
   alternates: { canonical: '/contact/' },
+  openGraph: {
+    images: [
+      {
+        url: '/og/contact.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Contact and corrections — DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/contact.svg'],
+  },
 });
 
 const FAQ: FaqItem[] = [

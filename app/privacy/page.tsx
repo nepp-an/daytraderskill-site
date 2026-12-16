@@ -9,6 +9,20 @@ export const metadata: Metadata = withPageOg({
   description:
     'Privacy policy for DayTraderSkill.com: no accounts on this static guide; outbound links to GitHub and third parties; Google Analytics, pvuv.ai, and Google AdSense advertising disclosure with Ads Settings and aboutads.info opt-outs. Not financial advice.',
   alternates: { canonical: '/privacy/' },
+  openGraph: {
+    images: [
+      {
+        url: '/og/privacy.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Privacy policy — DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/privacy.svg'],
+  },
 });
 
 export default function PrivacyPage() {

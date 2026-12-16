@@ -15,8 +15,17 @@ export const metadata: Metadata = {
     description:
       'How this independent guide is researched, drafted with AI assistance, reviewed by the site editorial team, dated, and kept free of affiliate links this cycle.',
     url: '/editorial-policy/',
+    images: [
+      {
+        url: '/og/editorial-policy.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Editorial Policy — DayTraderSkill.com',
+      },
+    ],
   },
   twitter: {
+    images: ['/og/editorial-policy.svg'],
     card: 'summary_large_image',
     title: 'Editorial Policy: Independent, Paper-First, AI-Assisted',
     description:

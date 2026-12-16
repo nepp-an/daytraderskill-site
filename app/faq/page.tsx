@@ -12,6 +12,20 @@ export const metadata: Metadata = withPageOg({
   description:
     'Day Trader Skill FAQ: this site is not the official project, not financial advice, and the pack does not auto-trade. Paper trading is the default.',
   alternates: { canonical: '/faq/' },
+  openGraph: {
+    images: [
+      {
+        url: '/og/faq.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Day Trader Skill FAQ — DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/faq.svg'],
+  },
 });
 
 const faqs = [

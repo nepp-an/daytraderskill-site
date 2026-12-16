@@ -11,6 +11,20 @@ export const metadata: Metadata = withPageOg({
   description:
     'How to install Claude skills from a repository, plugin marketplace, or manual folder — plus permissions, testing, updates, and safe removal. Not financial advice.',
   alternates: { canonical: '/tools/install-claude-skills/' },
+  openGraph: {
+    images: [
+      {
+        url: '/og/install-claude-skills.svg',
+        width: 1200,
+        height: 630,
+        alt: 'How to install Claude skills — DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/install-claude-skills.svg'],
+  },
 });
 
 const faqs = [

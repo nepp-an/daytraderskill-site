@@ -10,6 +10,20 @@ export const metadata: Metadata = withPageOg({
   description:
     'Claude day trader skill safety: paper trading default, Needs approval (never Always allow), typed yes before orders, keys in env. A skill-permission checklist with SEC, Investor.gov, and CFTC sources. Not financial advice.',
   alternates: { canonical: '/safety/' },
+  openGraph: {
+    images: [
+      {
+        url: '/og/safety.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Claude Day Trader Skill safety checklist — DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/safety.svg'],
+  },
 });
 
 const faqs = [

@@ -12,6 +12,18 @@ export const metadata: Metadata = {
     title: 'Position Sizing Meaning (Glossary) | DayTraderSkill',
     description: 'Glossary definition of position sizing: choosing share count from a risk budget and stop distance. Links to the position size calculator.',
     url: '/glossary/position-sizing/',
+    images: [
+      {
+        url: '/og/glossary-position-sizing.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Position sizing glossary — DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/glossary-position-sizing.svg'],
   },
 };
 

@@ -14,6 +14,20 @@ export const metadata: Metadata = withPageOg({
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: '/vs/day-trader-skill-vs-skills-hub/' },
+  openGraph: {
+    images: [
+      {
+        url: '/og/vs-skills-hub.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Day Trader Skill vs Skills Hub — DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/vs-skills-hub.svg'],
+  },
 });
 
 export default function Page() {

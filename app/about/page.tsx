@@ -9,6 +9,20 @@ export const metadata: Metadata = withPageOg({
   description:
     'About DayTraderSkill.com: independent paper-first guide to the Day Trader Skill Claude pack — install, modules, and practice tools. Not the official GitHub project, not a broker, not financial advice.',
   alternates: { canonical: '/about/' },
+  openGraph: {
+    images: [
+      {
+        url: '/og/about.svg',
+        width: 1200,
+        height: 630,
+        alt: 'About DayTraderSkill.com — DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/about.svg'],
+  },
 });
 
 export default function AboutPage() {

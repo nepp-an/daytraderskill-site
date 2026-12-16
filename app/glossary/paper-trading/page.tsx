@@ -12,6 +12,18 @@ export const metadata: Metadata = {
     title: 'Paper Trading Meaning (Glossary) | DayTraderSkill',
     description: 'Glossary definition of paper trading: simulated orders without real money. Points to the full concept page and the day trading simulator tool without stealing either intent.',
     url: '/glossary/paper-trading/',
+    images: [
+      {
+        url: '/og/glossary-paper-trading.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Paper trading glossary — DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/glossary-paper-trading.svg'],
   },
 };
 

@@ -16,8 +16,17 @@ export const metadata: Metadata = {
     title: 'Risk of Ruin Calculator: Edge, Payoff & Risk Units',
     description: 'Educational risk of ruin calculator using win rate, average win/loss payoff, and how many equal risk units the account holds. Simplified model — not a forecast.',
     url: '/tools/risk-of-ruin-calculator/',
+    images: [
+      {
+        url: '/og/risk-of-ruin-calculator.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Risk of Ruin Calculator — DayTraderSkill.com',
+      },
+    ],
   },
   twitter: {
+    images: ['/og/risk-of-ruin-calculator.svg'],
     card: 'summary_large_image',
     title: 'Risk of Ruin Calculator: Edge, Payoff & Risk Units',
     description: 'Educational risk of ruin calculator using win rate, average win/loss payoff, and how many equal risk units the account holds. Simplified model — not a forecast.',

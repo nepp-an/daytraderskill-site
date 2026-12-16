@@ -17,8 +17,17 @@ export const metadata: Metadata = {
     title: 'Stock Simulator: Synthetic Multi-Name Paper Portfolio',
     description: 'Practice share lots across synthetic stocks in the browser.',
     url: '/tools/stock-simulator/',
+    images: [
+      {
+        url: '/og/stock-simulator.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Stock Simulator — DayTraderSkill.com',
+      },
+    ],
   },
   twitter: {
+    images: ['/og/stock-simulator.svg'],
     card: 'summary_large_image',
     title: 'Stock Simulator: Synthetic Multi-Name Paper Portfolio',
     description: 'Multi-name paper portfolio — distinct from the day trading order ticket.',

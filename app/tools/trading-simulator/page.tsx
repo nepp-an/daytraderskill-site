@@ -17,8 +17,17 @@ export const metadata: Metadata = {
     title: 'Trading Simulator: Session Equity Path from Win Rate',
     description: 'Study sequence risk with a seeded equity-path trading simulator.',
     url: '/tools/trading-simulator/',
+    images: [
+      {
+        url: '/og/trading-simulator.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Trading Simulator — DayTraderSkill.com',
+      },
+    ],
   },
   twitter: {
+    images: ['/og/trading-simulator.svg'],
     card: 'summary_large_image',
     title: 'Trading Simulator: Session Equity Path from Win Rate',
     description: 'Multi-trade equity path simulator — not an order ticket clone.',

@@ -16,8 +16,17 @@ export const metadata: Metadata = {
     title: 'Profit Loss Calculator: Gross & Net P&L from Entry/Exit',
     description: 'Free profit loss calculator: entry, exit, shares, side, and fees to estimate gross and net P&L. Browser-only arithmetic for paper plans.',
     url: '/tools/profit-loss-calculator/',
+    images: [
+      {
+        url: '/og/profit-loss-calculator.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Profit Loss Calculator — DayTraderSkill.com',
+      },
+    ],
   },
   twitter: {
+    images: ['/og/profit-loss-calculator.svg'],
     card: 'summary_large_image',
     title: 'Profit Loss Calculator: Gross & Net P&L from Entry/Exit',
     description: 'Free profit loss calculator: entry, exit, shares, side, and fees to estimate gross and net P&L. Browser-only arithmetic for paper plans.',

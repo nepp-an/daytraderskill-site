@@ -12,6 +12,18 @@ export const metadata: Metadata = {
     title: 'Risk Reward Ratio Meaning (Glossary) | DayTraderSkill',
     description: 'Glossary definition of risk/reward ratio: planned reward distance divided by risk distance. Links to the risk reward calculator for arithmetic.',
     url: '/glossary/risk-reward-ratio/',
+    images: [
+      {
+        url: '/og/glossary-risk-reward-ratio.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Risk reward ratio glossary — DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/glossary-risk-reward-ratio.svg'],
   },
 };
 

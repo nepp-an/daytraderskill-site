@@ -16,8 +16,17 @@ export const metadata: Metadata = {
     title: 'Day Trading Calculator: Size, Stop, Target & R:R',
     description: 'Free day trading calculator for a paper long plan: account, risk %, entry, stop, and target → share count, risk at stop, gain at target, and R:R. Browser-only.',
     url: '/tools/day-trading-calculator/',
+    images: [
+      {
+        url: '/og/day-trading-calculator.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Day Trading Calculator — DayTraderSkill.com',
+      },
+    ],
   },
   twitter: {
+    images: ['/og/day-trading-calculator.svg'],
     card: 'summary_large_image',
     title: 'Day Trading Calculator: Size, Stop, Target & R:R',
     description: 'Free day trading calculator for a paper long plan: account, risk %, entry, stop, and target → share count, risk at stop, gain at target, and R:R. Browser-only.',

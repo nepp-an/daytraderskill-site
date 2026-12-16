@@ -12,6 +12,20 @@ export const metadata: Metadata = withPageOg({
   description:
     'Day trader skill not working? Fix namespace mismatches, sandbox/network blocks, permissions, Python, SEC_USER_AGENT, and Needs approval confusion. Intent guide — no fabricated search volume. Not financial advice.',
   alternates: { canonical: '/install/troubleshoot/' },
+  openGraph: {
+    images: [
+      {
+        url: '/og/install-troubleshoot.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Day Trader Skill not working fixes — DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/install-troubleshoot.svg'],
+  },
 });
 
 const faqs = [

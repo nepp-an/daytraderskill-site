@@ -13,6 +13,20 @@ export const metadata: Metadata = withPageOg({
   title: { absolute: 'Terms of Use — DayTraderSkill.com' },
   description: DESCRIPTION,
   alternates: { canonical: '/terms/' },
+  openGraph: {
+    images: [
+      {
+        url: '/og/terms.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Terms of use — DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/terms.svg'],
+  },
 });
 
 export default function TermsPage() {
