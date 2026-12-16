@@ -18,9 +18,18 @@ export const metadata: Metadata = {
     description:
       'Replay delayed daily bars, trade multiple symbols, use limit and stop orders, tune slippage and fees, export the fill log.',
     url: '/tools/day-trading-simulator/',
+    images: [
+      {
+        url: '/og/day-trading-simulator.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Day trading simulator with delayed daily bars, limit and stop orders — DayTraderSkill.com',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
+    images: ['/og/day-trading-simulator.svg'],
     title: 'Day Trading Simulator — Historical Bars, Limit & Stop Orders',
     description:
       'Multi-symbol delayed daily OHLC, market/limit/stop, slippage, fees, CSV export — browser only.',
