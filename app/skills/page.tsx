@@ -147,6 +147,46 @@ export default function SkillsIndexPage() {
         </figcaption>
       </figure>
 
+      <section className="hub-block" aria-labelledby="skill-groups-heading">
+        <h2 id="skill-groups-heading">Browse by workflow stage</h2>
+        <p>
+          Same eleven modules, grouped the way a paper session usually runs. Titles and URLs are
+          unchanged — this is only a map.
+        </p>
+        {(
+          [
+            { title: '01 · Market Research', slugs: ['scanner', 'news', 'analyst', 'pelosi'] },
+            { title: '02 · Trade Planning', slugs: ['entry', 'exit', 'timemachine'] },
+            { title: '03 · Risk Management', slugs: ['budget', 'risk'] },
+            { title: '04 · Execution & Monitoring', slugs: ['broker', 'alerts'] },
+          ] as const
+        ).map((group) => (
+          <div key={group.title} className="hub-block" style={{ marginTop: '1.25rem' }}>
+            <h3>{group.title}</h3>
+            <ul>
+              {group.slugs.map((slug) => {
+                const skill = SKILLS.find((s) => s.slug === slug);
+                if (!skill) return null;
+                return (
+                  <li key={slug}>
+                    <Link href={'/skills/' + skill.slug + '/'}>{skill.name}</Link>
+                    {' — '}
+                    {skill.job}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+        <p className="muted">
+          After a plan is written, rehearse fills in the{" "}
+          <Link href="/tools/day-trading-simulator/">day trading simulator</Link>, size with the{" "}
+          <Link href="/tools/position-size-calculator/">position size calculator</Link>, and keep{" "}
+          <Link href="/paper-trading/">paper trading</Link> plus the{" "}
+          <Link href="/safety/">safety checklist</Link> in the loop.
+        </p>
+      </section>
+
       <table className="data">
         <thead>
           <tr>

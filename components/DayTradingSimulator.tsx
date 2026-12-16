@@ -99,6 +99,11 @@ export function DayTradingSimulator() {
   const [buySlipInput, setBuySlipInput] = useState('0.01');
   const [sellSlipInput, setSellSlipInput] = useState('0.01');
   const [feeInput, setFeeInput] = useState('1');
+  const [riskPctInput, setRiskPctInput] = useState('1');
+  const [planEntryInput, setPlanEntryInput] = useState('');
+  const [planStopInput, setPlanStopInput] = useState('');
+  const [planTargetInput, setPlanTargetInput] = useState('');
+  const [dailyLossPctInput, setDailyLossPctInput] = useState('3');
   const [quantity, setQuantity] = useState('10');
   const [orderType, setOrderType] = useState<OrderType>('market');
   const [orderSide, setOrderSide] = useState<OrderSide>('buy');
@@ -162,6 +167,167 @@ export function DayTradingSimulator() {
 
   const currentBar = market?.bars[barIndex] ?? null;
   const metrics = useMemo(() => (ledger ? getMetrics(ledger) : null), [ledger]);
+
+  const tradePlan = useMemo(() => {
+    const account = parseMoney(cashInput, 'starting capital');
+    const riskPct = parseMoney(riskPctInput, 'risk per trade %');
+    const entry = parseMoney(planEntryInput, 'entry price');
+    const stop = parseMoney(planStopInput, 'stop price');
+    const target = parseMoney(planTargetInput, 'target price');
+    const dailyPct = parseMoney(dailyLossPctInput, 'daily loss limit %', { allowZero: true });
+    const errors: string[] = [];
+    if (!account.ok) errors.push(account.reason);
+    if (!riskPct.ok) errors.push(riskPct.reason);
+    else if (riskPct.value > 100) errors.push('Risk per trade cannot exceed 100%.');
+    if (!entry.ok) errors.push(entry.reason);
+    if (!stop.ok) errors.push(stop.reason);
+    if (!target.ok) errors.push(target.reason);
+    if (!dailyPct.ok) errors.push(dailyPct.reason);
+    else if (dailyPct.value > 100) errors.push('Daily loss limit cannot exceed 100%.');
+
+    if (account.ok && entry.ok && stop.ok && target.ok && stop.value === entry.value) {
+      errors.push('Stop price must differ from entry.');
+    }
+    if (
+      account.ok &&
+      entry.ok &&
+      stop.ok &&
+      target.ok &&
+      (target.value - entry.value) * (entry.value - stop.value) <= 0
+    ) {
+      errors.push(
+        'For a long plan, stop must be below entry and target above entry (short: reverse).',
+      );
+    }
+
+    if (
+      errors.length > 0 ||
+      !account.ok ||
+      !riskPct.ok ||
+      !entry.ok ||
+      !stop.ok ||
+      !target.ok ||
+      !dailyPct.ok
+    ) {
+      return { ok: false as const, errors };
+    }
+
+    const stopDist = Math.abs(entry.value - stop.value);
+    const targetDist = Math.abs(target.value - entry.value);
+    const riskBudget = Math.round(account.value * (riskPct.value / 100) * 100) / 100;
+    const dailyBudget = Math.round(account.value * (dailyPct.value / 100) * 100) / 100;
+    const shares = stopDist > 0 ? Math.floor(riskBudget / stopDist) : 0;
+    const potentialLoss = Math.round(shares * stopDist * 100) / 100;
+    const potentialProfit = Math.round(shares * targetDist * 100) / 100;
+    const rr = stopDist > 0 ? Math.round((targetDist / stopDist) * 100) / 100 : 0;
+    const side: OrderSide = entry.value > stop.value ? 'buy' : 'sell';
+
+    const sessionLoss = ledger
+      ? Math.abs(
+          Math.min(
+            0,
+            ledger.trades.reduce((sum, t) => sum + Math.min(0, t.realizedPnl), 0),
+          ),
+        )
+      : 0;
+
+    const checks: { ok: boolean; label: string }[] = [];
+    checks.push({
+      ok: shares > 0,
+      label:
+        shares > 0
+          ? 'Suggested size ' + shares + ' shares fits the risk budget.'
+          : 'Risk budget is smaller than one share of stop distance.',
+    });
+    checks.push({
+      ok: potentialLoss <= riskBudget + 0.009,
+      label:
+        potentialLoss <= riskBudget + 0.009
+          ? 'Per-trade risk ' + usd.format(potentialLoss) + ' is within ' + usd.format(riskBudget) + '.'
+          : 'Per-trade risk ' + usd.format(potentialLoss) + ' exceeds the ' + usd.format(riskBudget) + ' budget.',
+    });
+    const dailyAfter = sessionLoss + potentialLoss;
+    checks.push({
+      ok: dailyAfter <= dailyBudget + 0.009,
+      label:
+        dailyAfter <= dailyBudget + 0.009
+          ? 'Session realised losses (' +
+            usd.format(sessionLoss) +
+            ') plus this plan stay within the ' +
+            usd.format(dailyBudget) +
+            ' daily cap.'
+          : 'Session losses plus this plan (' +
+            usd.format(dailyAfter) +
+            ') would breach the ' +
+            usd.format(dailyBudget) +
+            ' daily cap.',
+    });
+
+    return {
+      ok: true as const,
+      errors: [] as string[],
+      side,
+      riskBudget,
+      dailyBudget,
+      shares,
+      potentialLoss,
+      potentialProfit,
+      rr,
+      stopDist,
+      targetDist,
+      sessionLoss,
+      checks,
+    };
+  }, [cashInput, riskPctInput, planEntryInput, planStopInput, planTargetInput, dailyLossPctInput, ledger]);
+
+  const performance = useMemo(() => {
+    if (!ledger) return null;
+    const closed = ledger.trades.filter((t) => t.realizedPnl !== 0);
+    if (closed.length === 0) return null;
+
+    const wins = closed.filter((t) => t.realizedPnl > 0);
+    const losses = closed.filter((t) => t.realizedPnl < 0);
+    const winRate = (wins.length / closed.length) * 100;
+    const avgWin = wins.length > 0 ? wins.reduce((s, t) => s + t.realizedPnl, 0) / wins.length : 0;
+    const avgLossAbs =
+      losses.length > 0
+        ? Math.abs(losses.reduce((s, t) => s + t.realizedPnl, 0) / losses.length)
+        : 0;
+    const avgRr = avgLossAbs > 0 ? avgWin / avgLossAbs : null;
+
+    let equity = ledger.config.initialCash;
+    let peak = equity;
+    let maxDd = 0;
+    for (const t of ledger.trades) {
+      equity = t.cashAfter + t.sharesAfter * t.fillPrice;
+      if (equity > peak) peak = equity;
+      const dd = peak - equity;
+      if (dd > maxDd) maxDd = dd;
+    }
+
+    return {
+      closed: closed.length,
+      wins: wins.length,
+      losses: losses.length,
+      winRate,
+      avgRr,
+      maxDrawdown: Math.round(maxDd * 100) / 100,
+    };
+  }, [ledger]);
+
+  function applySuggestedShares() {
+    if (!tradePlan.ok || tradePlan.shares <= 0) {
+      setNotice({ tone: 'error', text: 'Fill a valid trade plan before applying suggested shares.' });
+      return;
+    }
+    setQuantity(String(tradePlan.shares));
+    setOrderSide(tradePlan.side);
+    setNotice({
+      tone: 'success',
+      text: 'Quantity set to ' + tradePlan.shares + ' from the trade plan (still paper only).',
+    });
+  }
+
 
   function applySettings() {
     if (!market || !currentBar) return;
@@ -417,7 +583,141 @@ export function DayTradingSimulator() {
             </div>
 
             <div className="sim-panel">
+              <h3>Trade plan</h3>
+              <p className="calc-hint">
+                Size the rehearsal before you click buy or sell. Fees and slippage are not included
+                in this plan math. Not a trade recommendation.
+              </p>
+              <div className="sim-field">
+                <label htmlFor="dts-risk-pct">Risk per trade (%)</label>
+                <input
+                  id="dts-risk-pct"
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  value={riskPctInput}
+                  onChange={(e) => setRiskPctInput(e.target.value)}
+                />
+              </div>
+              <div className="sim-field">
+                <label htmlFor="dts-plan-entry">Entry price (USD)</label>
+                <input
+                  id="dts-plan-entry"
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  placeholder={currentBar ? String(currentBar.close) : '50'}
+                  value={planEntryInput}
+                  onChange={(e) => setPlanEntryInput(e.target.value)}
+                />
+              </div>
+              <div className="sim-field">
+                <label htmlFor="dts-plan-stop">Stop price (USD)</label>
+                <input
+                  id="dts-plan-stop"
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  value={planStopInput}
+                  onChange={(e) => setPlanStopInput(e.target.value)}
+                />
+              </div>
+              <div className="sim-field">
+                <label htmlFor="dts-plan-target">Target price (USD)</label>
+                <input
+                  id="dts-plan-target"
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  value={planTargetInput}
+                  onChange={(e) => setPlanTargetInput(e.target.value)}
+                />
+              </div>
+              <div className="sim-field">
+                <label htmlFor="dts-daily-loss">Daily loss limit (%)</label>
+                <input
+                  id="dts-daily-loss"
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  value={dailyLossPctInput}
+                  onChange={(e) => setDailyLossPctInput(e.target.value)}
+                />
+              </div>
+              <div className="sim-actions">
+                <button
+                  className="btn small ghost"
+                  type="button"
+                  onClick={() => {
+                    if (!currentBar) return;
+                    setPlanEntryInput(String(currentBar.close));
+                  }}
+                >
+                  Use mark as entry
+                </button>
+                <button
+                  className="btn small primary"
+                  type="button"
+                  onClick={applySuggestedShares}
+                  disabled={!tradePlan.ok || tradePlan.shares <= 0}
+                >
+                  Apply suggested shares
+                </button>
+              </div>
+              <div className="calc-results" aria-live="polite">
+                {!tradePlan.ok ? (
+                  <>
+                    <p className="calc-empty">Enter risk %, entry, stop, and target to size the plan.</p>
+                    {tradePlan.errors.slice(0, 3).map((e) => (
+                      <p className="calc-error" key={e}>
+                        {e}
+                      </p>
+                    ))}
+                  </>
+                ) : (
+                  <>
+                    <div className="calc-metric primary">
+                      <span>Suggested shares</span>
+                      <strong>{qtyFormat.format(tradePlan.shares)}</strong>
+                    </div>
+                    <div className="calc-metric">
+                      <span>Risk budget</span>
+                      <strong>{usd.format(tradePlan.riskBudget)}</strong>
+                    </div>
+                    <div className="calc-metric">
+                      <span>Potential loss</span>
+                      <strong>{usd.format(tradePlan.potentialLoss)}</strong>
+                    </div>
+                    <div className="calc-metric">
+                      <span>Potential profit</span>
+                      <strong>{usd.format(tradePlan.potentialProfit)}</strong>
+                    </div>
+                    <div className="calc-metric">
+                      <span>R:R</span>
+                      <strong>{tradePlan.rr.toFixed(2)} : 1</strong>
+                    </div>
+                    <div className="calc-metric">
+                      <span>Daily loss cap</span>
+                      <strong>{usd.format(tradePlan.dailyBudget)}</strong>
+                    </div>
+                    <ul className="checklist">
+                      {tradePlan.checks.map((c) => (
+                        <li key={c.label}>
+                          <strong>{c.ok ? 'Pass' : 'Check'}:</strong> {c.label}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="calc-hint">
+                      Fees and slippage are not included. Paper only — not financial advice.
+                    </p>
+                  </>
+                )}
+              </div>
+            </div>
+
+            <div className="sim-panel">
               <h3>Order ticket</h3>
+
               <dl className="sim-specs">
                 <div>
                   <dt>Date</dt>
@@ -586,8 +886,51 @@ export function DayTradingSimulator() {
               <Link className="btn small ghost" href="/paper-trading/">
                 Paper trading concept
               </Link>
+              <Link className="btn small ghost" href="/paper-trading/#paper-journal">
+                Paper journal
+              </Link>
+              <Link className="btn small ghost" href="/safety/">
+                Safety checklist
+              </Link>
             </div>
+
+            <h3>Session performance</h3>
+            {!performance ? (
+              <p className="calc-empty">
+                No closed fills with realised P&amp;L yet — stats stay hidden until you complete at
+                least one round-trip sell (or cover) in this session.
+              </p>
+            ) : (
+              <div className="calc-results" aria-live="polite">
+                <div className="calc-metric primary">
+                  <span>Win rate</span>
+                  <strong>{performance.winRate.toFixed(1)}%</strong>
+                </div>
+                <div className="calc-metric">
+                  <span>Closed fills</span>
+                  <strong>
+                    {performance.closed} ({performance.wins}W / {performance.losses}L)
+                  </strong>
+                </div>
+                <div className="calc-metric">
+                  <span>Avg win ÷ avg loss</span>
+                  <strong>
+                    {performance.avgRr == null ? '—' : performance.avgRr.toFixed(2) + ' : 1'}
+                  </strong>
+                </div>
+                <div className="calc-metric">
+                  <span>Max drawdown (approx.)</span>
+                  <strong>{usd.format(performance.maxDrawdown)}</strong>
+                </div>
+                <p className="calc-hint">
+                  Drawn from this browser session only. Record the rehearsal in the{' '}
+                  <Link href="/paper-trading/#paper-journal">paper journal</Link>.
+                </p>
+              </div>
+            )}
+
             <h3>Fill log</h3>
+
             {ledger.trades.length === 0 ? (
               <p className="calc-empty">No fills yet. Submit a market order or let a limit/stop fill on the next day.</p>
             ) : (

@@ -24,12 +24,13 @@ type Fields = {
   risk: string;
   entry: string;
   stop: string;
+  dailyLimit: string;
 };
 
-const EMPTY: Fields = { account: '', risk: '1', entry: '', stop: '' };
+const EMPTY: Fields = { account: '', risk: '1', entry: '', stop: '', dailyLimit: '3' };
 
 /** Worked Example A from the page — arithmetic demo only, not a trade idea. */
-const EXAMPLE_A: Fields = { account: '10000', risk: '1', entry: '50', stop: '2' };
+const EXAMPLE_A: Fields = { account: '10000', risk: '1', entry: '50', stop: '2', dailyLimit: '3' };
 
 export function PositionSizeCalculator() {
   const [fields, setFields] = useState<Fields>(EMPTY);
@@ -40,6 +41,7 @@ export function PositionSizeCalculator() {
     const risk = parseNumber(fields.risk);
     const entry = parseNumber(fields.entry);
     const stop = parseNumber(fields.stop);
+    const dailyLimit = parseNumber(fields.dailyLimit);
     const errors: string[] = [];
 
     if (!Number.isFinite(account) || account <= 0) {
@@ -59,6 +61,11 @@ export function PositionSizeCalculator() {
     if (Number.isFinite(entry) && Number.isFinite(stop) && stop >= entry) {
       errors.push('For this long example, the stop distance must be smaller than the entry price.');
     }
+    if (!Number.isFinite(dailyLimit) || dailyLimit <= 0) {
+      errors.push('Enter a daily loss limit percentage greater than zero.');
+    } else if (dailyLimit > 100) {
+      errors.push('Daily loss limit cannot exceed 100% of the account.');
+    }
 
     if (errors.length > 0) {
       return { ok: false as const, errors };
@@ -71,6 +78,9 @@ export function PositionSizeCalculator() {
     const riskAtStop = shares * stop;
     const positionPercent = account > 0 ? (positionValue / account) * 100 : 0;
     const roundedDown = riskAmount - riskAtStop;
+    const dailyLossBudget = account * (dailyLimit / 100);
+    const sameSizeTradesFit =
+      riskAtStop > 0 ? Math.floor(dailyLossBudget / riskAtStop) : 0;
 
     return {
       ok: true as const,
@@ -86,6 +96,9 @@ export function PositionSizeCalculator() {
       riskAtStop,
       positionPercent,
       roundedDown,
+      dailyLimit,
+      dailyLossBudget,
+      sameSizeTradesFit,
     };
   }, [fields]);
 
@@ -171,6 +184,20 @@ export function PositionSizeCalculator() {
             </p>
           </div>
 
+          <div className="calc-field">
+            <label htmlFor="ps-daily">Daily loss limit (%)</label>
+            <input
+              id="ps-daily"
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              placeholder="3"
+              value={fields.dailyLimit}
+              onChange={(event) => update('dailyLimit', event.target.value)}
+            />
+            <p className="calc-hint">Max account % you are willing to lose across the whole session.</p>
+          </div>
+
           <div className="calc-actions">
             <button className="btn primary small" type="button" onClick={() => setShowResult(true)}>
               Calculate position size
@@ -223,6 +250,14 @@ export function PositionSizeCalculator() {
                 <strong>{usd.format(result.stopPrice)}</strong>
               </div>
               <div className="calc-metric">
+                <span>Daily loss cap</span>
+                <strong>{usd.format(result.dailyLossBudget)}</strong>
+              </div>
+              <div className="calc-metric">
+                <span>Same-size trades / day</span>
+                <strong>{num.format(result.sameSizeTradesFit)}</strong>
+              </div>
+              <div className="calc-metric">
                 <span>Position vs account</span>
                 <strong>{pct.format(result.positionPercent)}%</strong>
               </div>
@@ -264,9 +299,10 @@ export function PositionSizeCalculator() {
       </div>
 
       <p className="journal-note">
-        This calculator is arithmetic for an educational plan. It has no broker connection, no
-        market data, and no order path. It does not recommend a security, a position size, or a
-        trade.
+        Educational sizing arithmetic only. Not a recommendation to buy or sell any security. Rehearse
+        the size in the <Link href="/tools/day-trading-simulator/">day trading simulator</Link>, log
+        it in the <Link href="/paper-trading/#paper-journal">paper journal</Link>, and keep the{' '}
+        <Link href="/safety/">safety checklist</Link> open before any broker path.
       </p>
     </div>
   );

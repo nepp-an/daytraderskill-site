@@ -5,6 +5,26 @@ export const metadata: Metadata = {
   title: { absolute: 'Page not found — DayTraderSkill.com' },
   description:
     'This address is not a page on DayTraderSkill.com. Open the home page, the install guide, or the command comparison instead.',
+  openGraph: {
+    title: 'Page not found — DayTraderSkill.com',
+    description:
+      'This address is not a page on DayTraderSkill.com. Open the home page, the install guide, or the command comparison instead.',
+    images: [
+      {
+        url: '/og/home.svg',
+        width: 1200,
+        height: 630,
+        alt: 'DayTraderSkill.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Page not found — DayTraderSkill.com',
+    description:
+      'This address is not a page on DayTraderSkill.com. Open the home page, the install guide, or the command comparison instead.',
+    images: ['/og/home.svg'],
+  },
 };
 
 export default function NotFound() {

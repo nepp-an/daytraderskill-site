@@ -163,6 +163,22 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="hub-block" aria-labelledby="choose-goal-heading" id="choose-goal">
+        <h2 id="choose-goal-heading">Choose your goal</h2>
+        <p className="muted">
+          Same site, different next click. Hero copy above stays the install guide; these links jump
+          to the workflow piece you need now.
+        </p>
+        <ul className="hero-points">
+          <li><Link href="/install/">Install Claude trading skills</Link> — four paths, paper defaults.</li>
+          <li><Link href="/tools/position-size-calculator/">Calculate position size</Link> — risk % to shares.</li>
+          <li><Link href="/tools/day-trading-simulator/">Practice on the simulator</Link> — delayed bars, plan, fills.</li>
+          <li><Link href="/safety/">Build a risk routine</Link> — Needs approval and paper-first gates.</li>
+          <li><Link href="/learn/day-trading-for-beginners/">Learn day trading from scratch</Link> — beginner pillar.</li>
+        </ul>
+      </section>
+
+
       <section className="hub-section" id="install" aria-labelledby="install-heading">
         <div className="section-head">
           <p className="eyebrow">Start here</p>

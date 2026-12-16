@@ -87,9 +87,10 @@ export default function InstallPage() {
         <p>
           <strong>What install does not do.</strong> None of the four paths connects a broker,
           places an order, or requires a brokerage account. The helper scripts read public data and
-          write local files. A broker connector is a separate, optional setup covered in{' '}
-          <Link href="/skills/broker/">the Order Executor page</Link>; only that path can lead to an
-          order, and only after a risk PASS, your typed yes and a Needs approval card.
+          write local files. That statement covers the install step only. After you separately
+          configure a broker connector, <Link href="/skills/broker/">trader-broker</Link> can reach
+          an order path when a risk check PASSes and you confirm each order (Needs approval — never
+          Always allow). Paper trading remains the default until you change it.
         </p>
       </div>
 
@@ -456,6 +457,16 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
             href: '/paper-trading/',
             label: 'Paper trading practice',
             description: 'Rehearse same-session mechanics before live size.',
+          },
+          {
+            href: '/tools/day-trading-simulator/',
+            label: 'Day trading simulator',
+            description: 'Plan size, place paper orders, review the fill log.',
+          },
+          {
+            href: '/tools/position-size-calculator/',
+            label: 'Position size calculator',
+            description: 'Risk % and stop distance to a share count.',
           },
           {
             href: '/safety/',

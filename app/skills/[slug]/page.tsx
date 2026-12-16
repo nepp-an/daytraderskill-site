@@ -29,6 +29,19 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       guide?.metaDescription ??
       `${skill.summary} When to use, inputs/outputs, cautions. Not financial advice.`,
     alternates: { canonical: `/skills/${skill.slug}/` },
+    openGraph: {
+      images: [
+        {
+          url: '/og/skills.svg',
+          width: 1200,
+          height: 630,
+          alt: skill.name + ' module — DayTraderSkill.com',
+        },
+      ],
+    },
+    twitter: {
+      images: ['/og/skills.svg'],
+    },
   });
 }
 
@@ -51,6 +64,17 @@ export default function SkillPage({ params }: { params: { slug: string } }) {
       </h1>
       <div className="tldr">
         {skill.summary}
+      </div>
+      <div className="callout" aria-label="Short answers">
+        <p>
+          <strong>What problem it solves.</strong> {skill.job}.
+        </p>
+        <p>
+          <strong>What you provide.</strong> {skill.inputs}
+        </p>
+        <p>
+          <strong>What you get.</strong> {skill.outputs}
+        </p>
       </div>
       <p>
         This skill does not predict prices or guarantee outcomes. Examples below are historical or
@@ -155,6 +179,26 @@ export default function SkillPage({ params }: { params: { slug: string } }) {
             href: '/skills/',
             label: 'All 11 skills',
             description: 'The full command list, from scanner to Pelosi tracker.',
+          },
+          {
+            href: '/tools/day-trading-simulator/',
+            label: 'Day trading simulator',
+            description: 'Rehearse a plan with delayed bars before live size.',
+          },
+          {
+            href: '/tools/position-size-calculator/',
+            label: 'Position size calculator',
+            description: 'Turn risk % and stop distance into a share count.',
+          },
+          {
+            href: '/paper-trading/',
+            label: 'Paper trading hub',
+            description: 'Checklist, journal, and practice loop.',
+          },
+          {
+            href: '/safety/',
+            label: 'Safety checklist',
+            description: 'Paper defaults, Needs approval, and broker limits.',
           },
         ]}
       />
