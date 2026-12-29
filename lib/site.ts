@@ -73,7 +73,6 @@ export const FOOTER_GROUPS: FooterGroup[] = [
       { href: '/install/', label: 'Day Trader Skill install' },
       { href: '/skills/', label: '11 skill modules' },
       { href: '/vs/', label: 'Tool comparisons' },
-      { href: '/glossary/paper-trading/', label: 'Glossary: paper trading' },
     ],
   },
   {

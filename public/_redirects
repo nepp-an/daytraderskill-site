@@ -16,3 +16,13 @@
 /trader-rebalance/ /skills/ 301
 /trader-copycat /skills/ 301
 /trader-copycat/ /skills/ 301
+
+# Thin glossary entries merged into the full pages (AdSense low-value cleanup).
+/glossary/paper-trading/ /paper-trading/ 301
+/glossary/paper-trading /paper-trading/ 301
+/glossary/position-sizing/ /tools/position-size-calculator/ 301
+/glossary/position-sizing /tools/position-size-calculator/ 301
+/glossary/risk-reward-ratio/ /tools/risk-reward-calculator/ 301
+/glossary/risk-reward-ratio /tools/risk-reward-calculator/ 301
+/glossary/ /learn/ 301
+/glossary /learn/ 301

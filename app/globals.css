@@ -1191,31 +1191,6 @@ code.slash-command::before {
   font-size: 0.9rem;
 }
 
-/* Native ad: first screen above </main>. Full height (no mobile squash). */
-.native-ad {
-  max-width: var(--max-hub);
-  width: 100%;
-  margin: 1rem auto 0.75rem;
-  padding: 0 1rem 0.5rem;
-  overflow-x: clip;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-.native-ad--above {
-  margin-top: 0.75rem;
-}
-.native-ad .ad-slot-label {
-  display: block;
-  align-self: center;
-  margin: 0 0 0.25rem;
-  color: var(--muted);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.8;
-}
-
 /* Footer */
 .site-footer {
   margin-top: 3rem;

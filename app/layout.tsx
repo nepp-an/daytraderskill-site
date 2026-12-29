@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { DisclaimerBar } from '@/components/DisclaimerBar';
-import { AdAboveContent } from '@/components/AdSlots';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { BRAND, DISCLAIMER_SHORT, GA4_MEASUREMENT_ID, SITE_ORIGIN } from '@/lib/site';
@@ -84,9 +83,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         `}</Script>
         <DisclaimerBar />
         <SiteHeader />
-        {/* Native ad — DTS key c71ffef6… only, sandboxed iframe /ads/native.html.
-            First screen (above </main>). Skipped on legal pages. Popunder/Social Bar stay off. */}
-        <AdAboveContent />
         <main>{children}</main>
         <SiteFooter />
       </body>
