@@ -7,12 +7,13 @@ import { SlashCommand } from '@/components/SlashCommand';
 import { ToolsNav } from '@/components/ToolsNav';
 import { UPSTREAM_REPO } from '@/lib/site';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
+import { faqJsonLd } from '@/components/Faq';
 
 const DESCRIPTION =
-  'How to install Day Trader Skill in Claude Code from GitHub: paste the repo URL, add the plugin, copy trader-* folders, or use a single SKILL.md. Paper-first. Not financial advice.';
+  'Install Day Trader Skill in Claude Code: paste the GitHub URL, add the plugin, or copy the trader-* folders. Four paths, then a read-only check.';
 
 export const metadata: Metadata = withPageOg({
-  title: { absolute: 'Install Day Trader Skill for Claude Code (GitHub)' },
+  title: { absolute: 'How to Install Day Trader Skill in Claude Code' },
   description: DESCRIPTION,
   alternates: { canonical: '/install/' },
   openGraph: {
@@ -30,17 +31,40 @@ export const metadata: Metadata = withPageOg({
   },
 });
 
+
+const installFaqs = [
+  {
+    q: 'What is the quickest way to install Day Trader Skill in Claude Code?',
+    a: 'Use the plugin path. In a Claude Code session, add the marketplace Jakeschincariol/day-trader-skill with the plugin marketplace add command, then run plugin install day-trader-skill@day-trader-skill. Commands then show up with the day-trader-skill: prefix, such as day-trader-skill:trader-scanner.',
+  },
+  {
+    q: 'Do I need a brokerage account to install it?',
+    a: 'No. None of the four install paths connects a broker, places an order, or asks for a brokerage account. The helper scripts read public data and write local files.',
+  },
+  {
+    q: 'Which Python version do the helper scripts need?',
+    a: 'Python 3.8 or newer. The upstream standard-library tools need no mandatory pip install. Check with python3 --version, or py -3 --version on Windows.',
+  },
+  {
+    q: 'What should I do after the install finishes?',
+    a: 'Open the 11 skill modules to see what each command reads and writes, keep paper trading as the default, and read the safety checklist before enabling any broker connector. If a command does not appear, use the install troubleshoot page.',
+  },
+];
+
 export default function InstallPage() {
   return (
     <>
       <JsonLd
-        data={articleJsonLd({
+        data={[
+          articleJsonLd({
           headline: 'Day Trader Skill Install (Claude Code, GitHub)',
           description: DESCRIPTION,
           path: '/install/',
           datePublished: '2026-11-05',
-          dateModified: '2026-12-04',
-        })}
+          dateModified: '2026-12-29',
+          }),
+          faqJsonLd(installFaqs),
+        ]}
       />
       <ToolsNav current="/install/" />
       <h1>Day Trader Skill install: Claude Code trading skill &amp; four paths</h1>
@@ -93,6 +117,15 @@ export default function InstallPage() {
           Always allow). Paper trading remains the default until you change it.
         </p>
       </div>
+
+      <p>
+        <strong>Short answer:</strong> in a Claude Code session, add the marketplace{' '}
+        <code className="inline">Jakeschincariol/day-trader-skill</code>, then install{' '}
+        <code className="inline">day-trader-skill@day-trader-skill</code>. That is Path B below.
+        If you only use Claude chat, paste the repo URL instead (Path A). After it loads, open the{' '}
+        <Link href="/skills/">11 skill modules</Link>, or see how this pack compares in{' '}
+        <Link href="/vs/">Day Trader Skill vs trader-skill v1</Link>.
+      </p>
 
       <h2>Before you start</h2>
       <ul className="checklist">
@@ -438,6 +471,16 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
         20 October 2026 (commit <code className="inline">3d0f4ef698</code>), with plugin version
         2.0.0; this page was checked 26 November 2026.
       </p>
+
+      <h2>Install FAQ</h2>
+      <div className="faq-list">
+        {installFaqs.map((item) => (
+          <section key={item.q}>
+            <h3 className="faq-q">{item.q}</h3>
+            <p>{item.a}</p>
+          </section>
+        ))}
+      </div>
 
       <h2>Next: when install “works” but feels broken</h2>
       <p>

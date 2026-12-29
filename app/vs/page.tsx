@@ -6,12 +6,13 @@ import { SlashCommand } from '@/components/SlashCommand';
 import { ToolsNav } from '@/components/ToolsNav';
 import { UPSTREAM_REPO, UPSTREAM_V1 } from '@/lib/site';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
+import { faqJsonLd } from '@/components/Faq';
 
 const DESCRIPTION =
-  'Day Trader Skill vs trader-skill v1: side-by-side Claude command lists, shared pieces, and what each pack is built for. Independent comparison — not a performance ranking.';
+  'Day Trader Skill vs trader-skill v1 for Claude: which commands each pack has, what they share, and which workflow each one is built for. Not a ranking.';
 
 export const metadata: Metadata = withPageOg({
-  title: { absolute: 'Day Trader Skill vs trader-skill v1: Claude Commands' },
+  title: { absolute: 'Day Trader Skill vs trader-skill v1 for Claude' },
   description: DESCRIPTION,
   alternates: { canonical: '/vs/' },
   openGraph: {
@@ -57,17 +58,39 @@ const V2_COMMANDS = [
   { command: 'trader-pelosi', job: 'Pelosi Tracker', detail: 'Reads House Clerk PTRs, flags holdings and keeps Senate reports on a manual route.' },
 ];
 
+const vsFaqs = [
+  {
+    q: 'Is Day Trader Skill the same project as trader-skill v1?',
+    a: 'They are two public MIT repositories from the same author. The v2 README calls day-trader-skill the day-trading sequel to trader-skill. They share seven commands, but v2 is built for one intraday trade and v1 leans toward longer-horizon research and portfolio work.',
+  },
+  {
+    q: 'Which commands are only in Day Trader Skill?',
+    a: 'Day Trader Skill adds trader-scanner, trader-entry, trader-exit and trader-timemachine. trader-skill v1 keeps trader-copycat, trader-screener, trader-tax and trader-rebalance, which v2 does not carry.',
+  },
+  {
+    q: 'Do I need to install both packs?',
+    a: 'No. You only need both if you personally want both workflows. Installing more skills does not improve expectancy, and neither pack is a hands-off trading bot.',
+  },
+  {
+    q: 'Which one should I install for intraday practice?',
+    a: 'Day Trader Skill, if you want to rehearse one session trade end to end: scanner, news, entry, exit, Time Machine, then sizing and risk. Stay on paper while you learn. The install guide covers the four setup paths.',
+  },
+];
+
 export default function VsPage() {
   return (
     <>
       <JsonLd
-        data={articleJsonLd({
+        data={[
+          articleJsonLd({
           headline: 'Day Trader Skill vs trader-skill v1: Claude Commands',
           description: DESCRIPTION,
           path: '/vs/',
           datePublished: '2026-11-05',
-          dateModified: '2026-12-02',
-        })}
+          dateModified: '2026-12-29',
+          }),
+          faqJsonLd(vsFaqs),
+        ]}
       />
       <ToolsNav current="/vs/" />
       <p className="calc-hint">
@@ -85,6 +108,12 @@ export default function VsPage() {
         real command lists and the verified dates, not a performance ranking or a competitor feature
         guess.
       </div>
+      <p>
+        To set up the v2 pack, use the <Link href="/install/">Day Trader Skill install guide</Link>.
+        The full v2 list, with inputs and limits for each command, is on the{' '}
+        <Link href="/skills/">11 skill modules</Link> page, including the{' '}
+        <Link href="/skills/timemachine/">Time Machine replay skill</Link>.
+      </p>
 
       <div className="callout danger">
         <p>
@@ -367,6 +396,16 @@ export default function VsPage() {
         </li>
         <li>Upstream looks abandoned for your risk tolerance — wait, fork carefully, or use paper-only prompts.</li>
       </ul>
+
+      <h2>Comparison FAQ</h2>
+      <div className="faq-list">
+        {vsFaqs.map((item) => (
+          <section key={item.q}>
+            <h3 className="faq-q">{item.q}</h3>
+            <p>{item.a}</p>
+          </section>
+        ))}
+      </div>
 
       <h2>Honest bottom line</h2>
       <div className="callout">

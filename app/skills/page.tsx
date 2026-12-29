@@ -9,10 +9,10 @@ import { SKILLS } from '@/lib/skills';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'All 11 Day Trader Skill modules for Claude Code: trader-* commands with inputs, outputs, and limits. Paper-first skill map — not trade ideas or financial advice.';
+  'The Day Trader Skill catalog for Claude Code: all 11 trader-* modules, what each one reads and writes, and where it stops. Paper-first, not trade ideas.';
 
 export const metadata: Metadata = withPageOg({
-  title: { absolute: 'Day Trader Skill Modules — 11 Claude trader-* Commands' },
+  title: { absolute: 'Day Trader Skill Catalog: 11 Claude Code Modules' },
   description: DESCRIPTION,
   alternates: { canonical: '/skills/' },
   openGraph: {
@@ -71,7 +71,7 @@ export default function SkillsIndexPage() {
             description: DESCRIPTION,
             path: '/skills/',
             datePublished: '2026-11-05',
-            dateModified: '2026-12-08',
+            dateModified: '2026-12-29',
           }),
           faqJsonLd(faqs),
         ]}
@@ -87,6 +87,11 @@ export default function SkillsIndexPage() {
         order is scanner, news, entry, exit, Time Machine, budget, risk, then broker, with alerts in
         parallel.
       </div>
+      <p>
+        New to the pack? The <Link href="/">Day Trader Skill overview</Link> explains what it is.
+        To see how it differs from the earlier trader-skill v1, read{' '}
+        <Link href="/vs/">Day Trader Skill vs trader-skill v1</Link>.
+      </p>
       <p>
         This website is an independent guide, not the official project. Each module page covers
         prerequisites, command-level steps, a labelled historical example, and failure limits — not
@@ -292,6 +297,7 @@ export default function SkillsIndexPage() {
           { href: '/learn/what-is-day-trading/', label: 'What is day trading?' },
           { href: '/safety/', label: 'Safety & Needs approval' },
           { href: '/changelog-watch/', label: 'GitHub repo watch checklist' },
+          { href: '/vs/', label: 'Day Trader Skill vs trader-skill v1' },
         ]}
       />
     </>

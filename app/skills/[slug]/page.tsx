@@ -23,7 +23,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       absolute:
         skill.slug === 'broker'
           ? 'Day Trader Skill: Broker Order Executor (trader-broker)'
-          : `Day Trader Skill: ${skill.name} (${skill.command.replace(/^\//, '')})`,
+          : skill.slug === 'timemachine'
+            ? 'Time Machine Skill: Replay a Plan in Claude Code'
+            : `Day Trader Skill: ${skill.name} (${skill.command.replace(/^\//, '')})`,
     },
     description:
       guide?.metaDescription ??
@@ -65,6 +67,15 @@ export default function SkillPage({ params }: { params: { slug: string } }) {
       <div className="tldr">
         {skill.summary}
       </div>
+      {skill.slug === 'timemachine' ? (
+        <p>
+          Time Machine is the replay step in the{' '}
+          <Link href="/skills/">Day Trader Skill catalog</Link>. It runs after the exit plan is
+          written and before sizing. If the pack is not installed yet, start with the{' '}
+          <Link href="/install/">install guide</Link>. To see why v1 has no replay command, read{' '}
+          <Link href="/vs/">Day Trader Skill vs trader-skill v1</Link>.
+        </p>
+      ) : null}
       <div className="callout" aria-label="Short answers">
         <p>
           <strong>What problem it solves.</strong> {skill.job}.
