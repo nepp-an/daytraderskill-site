@@ -38,7 +38,7 @@ export default function AboutPage() {
         <p className="article-meta">
           <span>DayTraderSkill Editorial Desk</span>
           <span>
-            Last reviewed <time dateTime="2026-12-29">29 December 2026</time>
+            Last reviewed <time dateTime="2026-12-04">4 December 2026</time>
           </span>
         </p>
       </header>

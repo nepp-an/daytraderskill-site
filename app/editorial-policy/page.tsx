@@ -58,7 +58,7 @@ export default function EditorialPolicyPage() {
         <h1>Editorial policy: how we research, review, and correct pages</h1>
         <p className="article-meta">
           <span>DayTraderSkill Editorial Desk</span>
-          <span>Last reviewed <time dateTime="2026-12-29">29 December 2026</time></span>
+          <span>Last reviewed 26 November 2026</span>
         </p>
       </header>
 
