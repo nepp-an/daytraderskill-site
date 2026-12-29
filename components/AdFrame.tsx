@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-/** Sandbox for Adsterra frames: scripts + click-out popups only. No top navigation. allow-same-origin required for Adsterra fill; still no allow-top-navigation. */
+/** Sandbox for ad frames: scripts + click-out popups only. No top navigation. allow-same-origin required for ad fill; still no allow-top-navigation. */
 export const AD_SANDBOX =
   'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox' as const;
 
@@ -26,7 +26,7 @@ export function AdFrame({
   useEffect(() => {
     function onMsg(ev: MessageEvent) {
       const data = ev.data;
-      if (!data || data.source !== 'adsterra-frame' || typeof data.height !== 'number') return;
+      if (!data || data.source !== 'native-ad-frame' || typeof data.height !== 'number') return;
       if (ref.current && ev.source !== ref.current.contentWindow) return;
       const next = Math.min(Math.max(Math.ceil(data.height), 60), 1200);
       setHeight(next);

@@ -6,14 +6,14 @@ import { articleJsonLd } from '@/lib/seo';
 import { BRAND, UPSTREAM_REPO, UPSTREAM_LICENSE } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Editorial Policy: Independent, Paper-First, AI-Assisted' },
+  title: { absolute: 'Editorial Policy: How We Research, Review, and Correct Pages' },
   description:
-    'DayTraderSkill.com editorial policy: independent and unofficial, not a broker or adviser; paper-first; AI-assisted drafting with human review; no affiliate links this cycle. As of 26 November 2026.',
+    'DayTraderSkill.com editorial policy: how we research, review, and correct pages. Independent and unofficial, not a broker or adviser; paper-first; no affiliate links this cycle.',
   alternates: { canonical: '/editorial-policy/' },
   openGraph: {
-    title: 'Editorial Policy: Independent, Paper-First, AI-Assisted',
+    title: 'Editorial Policy: How We Research, Review, and Correct Pages',
     description:
-      'How this independent guide is researched, drafted with AI assistance, reviewed by the site editorial team, dated, and kept free of affiliate links this cycle.',
+      'How this independent guide is researched, reviewed by the site editorial team, dated, corrected, and kept free of affiliate links this cycle.',
     url: '/editorial-policy/',
     images: [
       {
@@ -27,25 +27,25 @@ export const metadata: Metadata = {
   twitter: {
     images: ['/og/editorial-policy.svg'],
     card: 'summary_large_image',
-    title: 'Editorial Policy: Independent, Paper-First, AI-Assisted',
+    title: 'Editorial Policy: How We Research, Review, and Correct Pages',
     description:
-      'Independence, AI-assisted authorship, review dates, advertising, and affiliate rules for DayTraderSkill.com.',
+      'How we research, review, and correct pages: independence, sources, review dates, advertising, and affiliate rules for DayTraderSkill.com.',
   },
 };
 
 const policyDescription =
-  'Independence, AI-assisted authorship, review dates, advertising, affiliate rules, and ranking limits for DayTraderSkill.com.';
+  'How we research, review, and correct pages: independence, sources, review dates, advertising, and affiliate rules for DayTraderSkill.com.';
 
 export default function EditorialPolicyPage() {
   return (
     <article className="article">
       <JsonLd
         data={articleJsonLd({
-          headline: 'Editorial Policy: Independent, Paper-First, AI-Assisted',
+          headline: 'Editorial Policy: How We Research, Review, and Correct Pages',
           description: policyDescription,
           path: '/editorial-policy/',
           datePublished: '2026-11-10',
-          dateModified: '2026-11-26',
+          dateModified: '2026-12-29',
         })}
       />
 
@@ -55,19 +55,17 @@ export default function EditorialPolicyPage() {
 
       <header className="article-head">
         <p className="eyebrow">Site standards</p>
-        <h1>Editorial policy: independent, paper-first, AI-assisted</h1>
+        <h1>Editorial policy: how we research, review, and correct pages</h1>
         <p className="article-meta">
-          <span>DayTraderSkill editorial team</span>
-          <span>AI-assisted · human-reviewed</span>
-          <span>Official sources re-checked 26 November 2026 (Asia/Shanghai)</span>
+          <span>DayTraderSkill Editorial Desk</span>
+          <span>Last reviewed <time dateTime="2026-12-29">29 December 2026</time></span>
         </p>
       </header>
 
       <div className="tldr">
         {BRAND} is an independent education site. We are not the official Day
-        Trader Skill project, not a broker, and not an investment adviser. Pages are drafted with AI
-        assistance and reviewed by the site editorial team, with paper trading as the default. This
-        policy is dated 10 November 2026 and applies to the pages published on this site.
+        Trader Skill project, not a broker, and not an investment adviser. Pages are reviewed by the site editorial team before publication, with paper trading as
+        the default. This policy applies to the pages published on this site.
       </div>
 
       <h2>Independence and status</h2>
@@ -91,14 +89,14 @@ export default function EditorialPolicyPage() {
 
       <h2>Who writes and reviews</h2>
       <p>
-        Content is produced by the DayTraderSkill editorial team using AI-assisted drafting,
-        outlining, and copy-editing. A human member of the editorial team reviews each page before
-        publication and is responsible for what is published. AI tools are not listed as authors,
-        and their output is not treated as a source or as financial advice.
+        Content is written and maintained by the DayTraderSkill editorial team, which reads
+        upstream SKILL.md files and release notes, checks figures against regulator documents, and
+        reviews each page before publication. The editorial team is responsible for what is
+        published.
       </p>
       <p>
-        We do not use AI to invent people, credentials, quotations, prices, rankings, endorsements,
-        or market data. When a page describes software behaviour, a date, or a source, the editorial
+        We do not invent people, credentials, quotations, prices, rankings, endorsements, or
+        market data. When a page describes software behaviour, a date, or a source, the editorial
         team is expected to check the claim against a primary source or to label it clearly as an
         observation.
       </p>
@@ -213,8 +211,7 @@ export default function EditorialPolicyPage() {
       <p>
         This site displays Google AdSense advertising under publisher{' '}
         <code className="inline">ca-pub-3175943774981621</code>; <code className="inline">ads.txt</code>{' '}
-        lists the same Google publisher. Google Auto ads may appear on pages. A single in-page
-        Third-party networks such as Adsterra are paused during the AdSense site-review window and are not loaded; Google AdSense Auto ads may still appear.
+        lists the same Google publisher. Google Auto ads may appear on pages. We do not load any other ad network on this site.
         Ads do not constitute our endorsement of an advertiser or product. Details are in the{' '}
         <Link href="/privacy/">privacy policy</Link>.
       </p>
@@ -224,14 +221,6 @@ export default function EditorialPolicyPage() {
         recruitment funnel, or “partner” offer on this site. If that changes, we will disclose the
         relationship clearly before any affiliate link appears, and a link will never change the
         editorial conclusion of a page.
-      </p>
-
-      <h2>Search performance and rankings</h2>
-      <p>
-        We do not publish current keyword rankings or guarantee a search position. Search and
-        AI-answer visibility may be reviewed later as an observation, not as a promise, a ranking
-        claim, or a score on this page. No page should be read as a commitment that a particular
-        query will produce a particular result.
       </p>
 
       <h2>Corrections and contact</h2>

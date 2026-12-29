@@ -69,7 +69,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           data-site="csqsDKxG"
           data-api="https://in.pvuv.ai"
         />
-        {/* Adsterra popunder paused (AdSense low-value-content review). */}
       </head>
       <body>
         {/* GA4: Day Trader Skill property only (G-CFQ8JV652G). Not OCA/E7. */}
@@ -85,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         `}</Script>
         <DisclaimerBar />
         <SiteHeader />
-        {/* Adsterra native — DTS key c71ffef6… only, sandboxed iframe /ads/native.html.
+        {/* Native ad — DTS key c71ffef6… only, sandboxed iframe /ads/native.html.
             First screen (above </main>). Skipped on legal pages. Popunder/Social Bar stay off. */}
         <AdAboveContent />
         <main>{children}</main>

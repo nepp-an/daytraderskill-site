@@ -255,8 +255,7 @@ export default function PositionSizeCalculatorPage() {
         <Link href="/tools/risk-reward-calculator/">risk/reward calculator</Link>, optionally confirm
         the combined plan in the{' '}
         <Link href="/tools/day-trading-calculator/">day trading calculator</Link>, and rehearse fills
-        in the <Link href="/tools/day-trading-simulator/">day trading simulator</Link>. This page
-        keeps the primary keyword focus on <strong>position size calculator</strong>.
+        in the <Link href="/tools/day-trading-simulator/">day trading simulator</Link>.
       </p>
 
       <h2>Frequently asked questions</h2>

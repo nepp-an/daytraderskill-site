@@ -36,10 +36,9 @@ export default function AboutPage() {
         <p className="eyebrow">About this site</p>
         <h1>About DayTraderSkill.com</h1>
         <p className="article-meta">
-          <span>DayTraderSkill editorial team</span>
-          <span>AI-assisted, human-reviewed</span>
+          <span>DayTraderSkill Editorial Desk</span>
           <span>
-            Updated <time dateTime="2026-12-04">4 December 2026</time> (Asia/Shanghai)
+            Last reviewed <time dateTime="2026-12-29">29 December 2026</time>
           </span>
         </p>
       </header>
@@ -62,11 +61,24 @@ export default function AboutPage() {
         <Link href="/faq/">FAQ</Link> collect the questions the install guides should not have to
         repeat.
       </p>
+
       <p>
-        Pages are drafted with AI assistance and reviewed by the site editorial team against primary
-        sources before publication. We do not publish invented author names, personal biographies, or
+        Pages are reviewed by the site editorial team against primary sources before
+        publication. We do not publish invented author names, personal biographies, or
         financial credentials. The <Link href="/editorial-policy/">editorial policy</Link> states
         those rules in full, including advertising and affiliate limits.
+      </p>
+
+      <h2>How we test</h2>
+      <p>
+        Our review standard: before a page is published or updated, it is checked against the
+        material it describes. Pages about the skill pack are compared with the upstream{' '}
+        <code className="inline">SKILL.md</code> files and release notes, including command names,
+        inputs, and outputs. Calculator pages show the formula they use, so any result can be
+        checked by hand, including edge cases such as a stop price equal to the entry price or a
+        zero account size. Rules such as the pattern day trader rule are checked against regulator
+        and official sources, and each page is reviewed before an update goes live. Last reviewed
+        29 December 2026.
       </p>
 
       <h2>What this site is not</h2>

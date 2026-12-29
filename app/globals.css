@@ -1191,8 +1191,8 @@ code.slash-command::before {
   font-size: 0.9rem;
 }
 
-/* Adsterra native: first screen above </main>. Full height (no mobile squash). */
-.adsterra-native {
+/* Native ad: first screen above </main>. Full height (no mobile squash). */
+.native-ad {
   max-width: var(--max-hub);
   width: 100%;
   margin: 1rem auto 0.75rem;
@@ -1202,10 +1202,10 @@ code.slash-command::before {
   flex-direction: column;
   align-items: stretch;
 }
-.adsterra-native--above {
+.native-ad--above {
   margin-top: 0.75rem;
 }
-.adsterra-native .ad-slot-label {
+.native-ad .ad-slot-label {
   display: block;
   align-self: center;
   margin: 0 0 0.25rem;

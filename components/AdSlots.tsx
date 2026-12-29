@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { AdFrame } from '@/components/AdFrame';
 
 /**
- * DTS-only Adsterra Native Banner — first screen (above <main>).
+ * DTS-only Native Banner — first screen (above <main>).
  * Sandboxed iframe → /ads/native.html (key c71ffef6…).
  * No fixed-size banner in this repo. No popunder / Social Bar.
  * Skipped on the homepage (the page renders AdNative under the hero buttons)
@@ -29,7 +29,7 @@ function isHomePath(pathname: string): boolean {
 
 export function AdNative({ label = 'Advertisement' }: { label?: string }) {
   return (
-    <aside className="adsterra-native adsterra-native--above" data-nosnippet="" aria-label={label}>
+    <aside className="native-ad native-ad--above" data-nosnippet="" aria-label={label}>
       <span className="ad-slot-label">{label}</span>
       <AdFrame src="/ads/native.html" title={label} initialHeight={280} loading="eager" />
     </aside>

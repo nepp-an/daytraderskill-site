@@ -56,11 +56,6 @@ export default function Page() {
               <td>Interactive tool</td>
               <td>Concept + checklist + journal</td>
             </tr>
-            <tr>
-              <td>Keyword focus</td>
-              <td>day trading simulator</td>
-              <td>what is paper trading / paper trading meaning</td>
-            </tr>
           </tbody>
         </table>
       </div>

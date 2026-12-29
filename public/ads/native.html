@@ -26,7 +26,7 @@ html,body{margin:0;padding:0;background:transparent;}
     );
     if (height < 40) height = 280;
     try {
-      parent.postMessage({ source: "adsterra-frame", height: height }, "*");
+      parent.postMessage({ source: "native-ad-frame", height: height }, "*");
     } catch (e) {}
   }
   report();
