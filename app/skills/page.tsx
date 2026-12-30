@@ -288,6 +288,11 @@ export default function SkillsIndexPage() {
         <Link href="/claude-trading-bot/">claude trading bot</Link>, that guide walks through the
         setups, a few prompts, and the limits.
       </p>
+      <p>
+        If you are weighing these modules against a paid or black-box{' '}
+        <Link href="/ai-trading-bot/">AI trading bot</Link>, that guide compares the main bot
+        types, the costs people overlook, and the red flags to check first.
+      </p>
 
       <h2>Frequently asked questions</h2>
       <FaqList items={faqs} />

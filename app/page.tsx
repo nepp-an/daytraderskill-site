@@ -347,6 +347,11 @@ export default function HomePage() {
           <Link href="/claude-trading-bot/">claude trading bot</Link>? That guide covers what
           Claude can and cannot do, the common setups, and why to start on paper.
         </p>
+        <p>
+          Still comparing options? Our <Link href="/ai-trading-bot/">AI trading bot</Link> guide
+          compares rule-based, quant, and LLM agent bots, the real costs, and the scam red flags
+          to check before you test anything on paper.
+        </p>
         <div className="cta-row">
           <Link className="btn primary" href="/install/">
             Read the install guide

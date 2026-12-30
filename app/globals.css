@@ -2555,3 +2555,18 @@ code.slash-command::before {
 .after-install-steps li {
   margin: 0.45rem 0;
 }
+
+
+/* /ai-trading-bot/ comparison table: keep words intact; scroll inside the wrapper on narrow screens. */
+.table-scroll table.bot-compare,
+.table-scroll table.bot-compare th,
+.table-scroll table.bot-compare td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.table-scroll table.bot-compare {
+  min-width: 760px;
+}
+.table-scroll table.bot-compare th[scope='row'] {
+  min-width: 9.5rem;
+}

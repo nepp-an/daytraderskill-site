@@ -257,6 +257,11 @@ export default function ClaudeTradingBotPage() {
         you are new to simulated accounts, read <Link href="/paper-trading/">what is paper trading</Link>{' '}
         first. Nothing on this page is financial advice.
       </p>
+      <p>
+        Claude is only one route. If you are comparing it with other kinds of{' '}
+        <Link href="/ai-trading-bot/">AI trading bot</Link>, that guide puts rule-based, quant,
+        and LLM agent bots side by side, with costs and scam red flags.
+      </p>
 
       <h2>Frequently asked questions</h2>
       <FaqList items={faqs} />
