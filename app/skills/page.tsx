@@ -9,10 +9,10 @@ import { SKILLS } from '@/lib/skills';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 
 const DESCRIPTION =
-  'The Day Trader Skill catalog for Claude Code: all 11 trader-* modules, what each one reads and writes, and where it stops. Paper-first, not trade ideas.';
+  'Catalog of the 11 Claude Code trader-* modules: scanner, news, entry, exit, risk, broker and more, with what each reads, writes, and where it stops.';
 
 export const metadata: Metadata = withPageOg({
-  title: { absolute: 'Day Trader Skill Catalog: 11 Claude Code Modules' },
+  title: { absolute: '11 Claude Code Trading Modules | DayTraderSkill' },
   description: DESCRIPTION,
   alternates: { canonical: '/skills/' },
   openGraph: {
@@ -88,8 +88,9 @@ export default function SkillsIndexPage() {
         parallel.
       </div>
       <p>
-        New to the pack? The <Link href="/">Day Trader Skill overview</Link> explains what it is.
-        To see how it differs from the earlier trader-skill v1, read{' '}
+        New to the pack? Start with the <Link href="/">day trader skill</Link> overview on the
+        homepage — it explains what the pack is and how to install it. To see how it differs from
+        the earlier trader-skill v1, read{' '}
         <Link href="/vs/">Day Trader Skill vs trader-skill v1</Link>.
       </p>
       <p>

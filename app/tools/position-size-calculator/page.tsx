@@ -239,7 +239,7 @@ export default function PositionSizeCalculatorPage() {
         </li>
       </ul>
       <p>
-        Read the <Link href="/safety/#risk">risk basics</Link> and the{' '}
+        Read the <Link href="/safety/">risk basics</Link> and the{' '}
         <Link href="/learn/day-trading-for-beginners/">beginner pillar</Link> before treating a
         number as a plan. The{' '}
         <Link href="/learn/how-to-start-day-trading/">how to start day trading roadmap</Link> explains
@@ -294,7 +294,7 @@ export default function PositionSizeCalculatorPage() {
             description: 'The roadmap from mechanics and rules to review.',
           },
           {
-            href: '/safety/#risk',
+            href: '/safety/',
             label: 'Risk basics and hard rules',
             description: 'The guardrails that belong around any size decision.',
           },

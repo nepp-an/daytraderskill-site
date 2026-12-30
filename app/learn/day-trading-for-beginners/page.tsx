@@ -240,7 +240,7 @@ export default function DayTradingForBeginnersPage() {
         you find out whether you actually followed the plan or only described it well.
       </p>
       <p>
-        Read the <Link href="/safety/#risk">risk basics</Link> before you think about live capital.
+        Read the <Link href="/safety/">risk basics</Link> before you think about live capital.
         The <Link href="/tools/position-size-calculator/">position size calculator</Link> turns a
         risk percentage and stop distance into a share count, and the{' '}
         <Link href="/paper-trading/">paper trading guide</Link> explains how to rehearse the whole

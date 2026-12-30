@@ -26,7 +26,7 @@ export const NAV: NavItem[] = [
   { href: '/install/', label: 'Install' },
   { href: '/learn/', label: 'Learn' },
   { href: '/paper-trading/', label: 'Paper' },
-  { href: '/safety/#risk', label: 'Risk' },
+  { href: '/safety/', label: 'Risk' },
   { href: '/tools/', label: 'Tools' },
   { href: '/safety/', label: 'Safety' },
 ];
@@ -52,7 +52,7 @@ export const FOOTER_GROUPS: FooterGroup[] = [
     links: [
       { href: '/paper-trading/', label: 'What is paper trading?' },
       { href: '/safety/', label: 'Safety checklist' },
-      { href: '/safety/#risk', label: 'Risk basics' },
+      { href: '/safety/', label: 'Risk basics' },
       { href: '/faq/', label: 'FAQ' },
     ],
   },

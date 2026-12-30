@@ -289,7 +289,7 @@ export function PositionSizeCalculator() {
                 <Link className="btn small ghost" href="/tools/risk-reward-calculator/">
                   Risk-reward calculator
                 </Link>
-                <Link className="btn small ghost" href="/safety/#risk">
+                <Link className="btn small ghost" href="/safety/">
                   Risk rules
                 </Link>
               </div>

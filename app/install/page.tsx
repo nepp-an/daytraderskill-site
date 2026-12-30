@@ -5,7 +5,7 @@ import { NextPath } from '@/components/NextPath';
 import { Related } from '@/components/Related';
 import { SlashCommand } from '@/components/SlashCommand';
 import { ToolsNav } from '@/components/ToolsNav';
-import { UPSTREAM_REPO } from '@/lib/site';
+import { SITE_ORIGIN, UPSTREAM_REPO } from '@/lib/site';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
 import { faqJsonLd } from '@/components/Faq';
 
@@ -61,12 +61,23 @@ export default function InstallPage() {
           description: DESCRIPTION,
           path: '/install/',
           datePublished: '2026-11-05',
-          dateModified: '2026-12-29',
+          dateModified: '2026-12-30',
           }),
           faqJsonLd(installFaqs),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+              { '@type': 'ListItem', position: 2, name: 'Install', item: `${SITE_ORIGIN}/install/` },
+            ],
+          },
         ]}
       />
       <ToolsNav current="/install/" />
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/">Home</Link> / Install
+      </nav>
       <h1>Day Trader Skill install: Claude Code trading skill &amp; four paths</h1>
       <p className="hero-lead">
         Install the <strong>Day Trader Skill</strong> — the open-source{' '}
@@ -481,6 +492,76 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
           </section>
         ))}
       </div>
+
+      <h2 id="common-errors">Common install errors and quick fixes</h2>
+      <p>
+        Most “it didn’t install” reports come down to one of these four. Match what you saw, fix
+        that, then run the <a href="#verify">read-only checks</a> again.
+      </p>
+      <table className="data">
+        <thead>
+          <tr>
+            <th>What you see</th>
+            <th>Likely cause</th>
+            <th>Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code className="inline">/plugin: No such file or directory</code> (or the zsh /
+              PowerShell version of it)
+            </td>
+            <td>You typed a Claude Code session command at a normal shell prompt.</td>
+            <td>
+              Start a session with <code className="inline">claude</code>, then type{' '}
+              <code className="inline">/plugin …</code>. From the shell, use{' '}
+              <code className="inline">claude plugin marketplace add …</code> and{' '}
+              <code className="inline">claude plugin install …</code> instead.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <SlashCommand command="trader-scanner" /> not found after the plugin install
+            </td>
+            <td>
+              Plugin skills are namespaced, so the command is{' '}
+              <SlashCommand command="day-trader-skill:trader-scanner" />.
+            </td>
+            <td>
+              Type the namespaced command, or copy the folders (<a href="#path-c">Path C</a>) if you
+              want bare <SlashCommand command="trader-scanner" /> names. If nothing shows up at all,
+              check the plugin is enabled and run <code className="inline">/reload-plugins</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>The skill text loads, but the helper scripts crash</td>
+            <td>
+              Python 3.8+ is missing or not on PATH for the terminal Claude Code uses.
+            </td>
+            <td>
+              Run <code className="inline">python3 --version</code> (Windows:{' '}
+              <code className="inline">py -3 --version</code>), install 3.8 or newer if needed, then
+              reopen that terminal.
+            </td>
+          </tr>
+          <tr>
+            <td>News, filings or analyst calls fail against SEC</td>
+            <td>No polite identity string is set for SEC endpoints.</td>
+            <td>
+              Set <code className="inline">SEC_USER_AGENT=&quot;Your Name you@example.com&quot;</code> or the{' '}
+              <code className="inline">sec_user_agent</code> value in{' '}
+              <code className="inline">trader/config.json</code>, then retry slowly.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        More cases — blocked network, partial scans, empty tickets — are on the{' '}
+        <Link href="/install/troubleshoot/">install troubleshooting page</Link>. New to the pack
+        itself? The <Link href="/">day trader skill</Link> homepage explains what it does and how
+        the eleven modules fit together.
+      </p>
 
       <h2>Next: when install “works” but feels broken</h2>
       <p>

@@ -97,7 +97,7 @@ export default function Page() {
         links={[
 { href: '/tools/win-rate-calculator/', label: 'Win rate calculator', description: 'Estimate expectancy from a sample.' },
 { href: '/tools/position-size-calculator/', label: 'Position size calculator', description: 'Choose risk per trade before counting units.' },
-{ href: '/safety/#risk', label: 'Risk basics', description: 'Hard rules around any size decision.' }
+{ href: '/safety/', label: 'Risk basics', description: 'Hard rules around any size decision.' }
         ]}
       />
       <NextPath

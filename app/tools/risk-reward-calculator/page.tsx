@@ -240,7 +240,7 @@ export default function RiskRewardCalculatorPage() {
             description: 'A paper-first roadmap from mechanics to review.',
           },
           {
-            href: '/safety/#risk',
+            href: '/safety/',
             label: 'Risk basics and hard rules',
             description: 'The guardrails that belong around the arithmetic.',
           },
