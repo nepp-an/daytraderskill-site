@@ -283,6 +283,11 @@ export default function SkillsIndexPage() {
         poor basis for an intraday entry. If a command is missing after setup, stop and use the
         troubleshoot page instead of loosening safety defaults.
       </p>
+      <p>
+        If you want the bigger picture of using these modules inside a{' '}
+        <Link href="/claude-trading-bot/">claude trading bot</Link>, that guide walks through the
+        setups, a few prompts, and the limits.
+      </p>
 
       <h2>Frequently asked questions</h2>
       <FaqList items={faqs} />

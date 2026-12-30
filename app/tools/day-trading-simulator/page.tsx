@@ -124,6 +124,20 @@ export default function DayTradingSimulatorPage() {
         </li>
       </ol>
       <DayTradingSimulator />
+      <h2>Free day trading simulator</h2>
+      <p>
+        This day trading simulator is completely free. There is no sign-up, no account, and no
+        credit card. Open the page and start trading with a virtual paper balance right in your
+        browser. Nothing to install, and nothing gets uploaded.
+      </p>
+      <p>
+        That makes it a simple place for beginners to practice entries, stops, and position
+        sizing without risking real money. Try a market order, set a stop below your entry, and
+        see how the paper balance moves as you step through the days. Change the starting capital
+        to match the account size you want to rehearse. If a trade goes wrong, reset and try
+        again. The bars are delayed daily history, so treat every result as practice, not a
+        forecast.
+      </p>
       <h2>How this page differs from related tools</h2>
       <ul>
         <li>

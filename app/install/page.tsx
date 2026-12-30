@@ -356,6 +356,11 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
         stay on paper, lock safety defaults, or fix a missing command. On a phone, stay in this
         order so you do not skip straight to a live broker path.
       </p>
+      <p>
+        If you came here hoping to build a{' '}
+        <Link href="/claude-trading-bot/">claude trading bot</Link>, read that guide first. It
+        explains what Claude can and cannot do and how to keep the whole setup on paper.
+      </p>
       <ol className="steps after-install-steps">
         <li>
           <strong>Open the modules map.</strong>{' '}

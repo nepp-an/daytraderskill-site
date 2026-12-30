@@ -342,6 +342,11 @@ export default function HomePage() {
             <Link href="/vs/">Day Trader Skill vs trader-skill v1</Link>
           </li>
         </ul>
+        <p>
+          Wondering whether Claude can run a{' '}
+          <Link href="/claude-trading-bot/">claude trading bot</Link>? That guide covers what
+          Claude can and cannot do, the common setups, and why to start on paper.
+        </p>
         <div className="cta-row">
           <Link className="btn primary" href="/install/">
             Read the install guide
