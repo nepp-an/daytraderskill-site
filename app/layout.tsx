@@ -54,6 +54,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        {/* Critical reset prevents user-agent body margin:8px CLS before external CSS arrives */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              '*,*::before,*::after{box-sizing:border-box}html{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.65;color:#e9f0f7;background:#0a1017;-webkit-text-size-adjust:100%}body{margin:0;max-width:100%;overflow-x:clip;background:#0a1017}',
+          }}
+        />
         {/* Icons come only from metadata.icons above, so the head is not doubled. */}
         {/* Google AdSense — Auto ads; same pub as OCA/E7 */}
         <script
