@@ -210,8 +210,10 @@ export default function RiskRewardCalculatorPage() {
         Use this page for the <strong>risk reward calculator</strong> intent. Size shares on the{' '}
         <Link href="/tools/position-size-calculator/">position size calculator</Link>, estimate
         closed-trade P&amp;L on the{' '}
-        <Link href="/tools/profit-loss-calculator/">profit loss calculator</Link>, and rehearse in the{' '}
-        <Link href="/tools/day-trading-simulator/">day trading simulator</Link>.
+        <Link href="/tools/profit-loss-calculator/">profit loss calculator</Link>, map call and put
+        payoffs on the{' '}
+        <Link href="/tools/options-profit-calculator/">options profit calculator</Link>, and rehearse
+        in the <Link href="/tools/day-trading-simulator/">day trading simulator</Link>.
       </p>
 
       <h2>Frequently asked questions</h2>

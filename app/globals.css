@@ -2570,3 +2570,152 @@ code.slash-command::before {
 .table-scroll table.bot-compare th[scope='row'] {
   min-width: 9.5rem;
 }
+
+/* Options profit calculator extensions */
+.opt-field-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #d6e3ef;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.opt-toggle-row,
+.opt-input-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.opt-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: #091017;
+}
+
+.opt-toggle-btn {
+  padding: 0.45rem 0.35rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #9fb4c6;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.opt-toggle-btn.active {
+  background: #173a2d;
+  color: #c9ffe7;
+  box-shadow: inset 0 0 0 1px #397a5e;
+}
+
+.opt-pnl-pos {
+  color: #7ee3b4 !important;
+}
+
+.opt-pnl-neg {
+  color: #ff9c8e !important;
+}
+
+.opt-return-note {
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.opt-table-section {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.opt-table-title {
+  margin: 0 0 0.55rem;
+  color: #d6e3ef;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.opt-table td,
+.opt-table th {
+  font-variant-numeric: tabular-nums;
+  padding: 0.42rem 0.55rem;
+}
+
+.opt-row-selected td {
+  background: rgba(89, 211, 154, 0.12) !important;
+  font-weight: 650;
+}
+
+.opt-row-breakeven td {
+  background: rgba(135, 197, 255, 0.1) !important;
+}
+
+.opt-badge {
+  display: inline-block;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.opt-badge-itm {
+  background: rgba(89, 211, 154, 0.16);
+  color: #9af0c7;
+}
+
+.opt-badge-atm {
+  background: rgba(135, 197, 255, 0.16);
+  color: #b4dcff;
+}
+
+.opt-badge-otm {
+  background: rgba(159, 180, 198, 0.12);
+  color: #9fb4c6;
+}
+
+.terms-dl {
+  margin: 1rem 0 1.5rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.terms-dl dt {
+  color: #e9f0f7;
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.terms-dl dd {
+  margin: 0.15rem 0 0.55rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+  color: #c4d3e1;
+  line-height: 1.6;
+}
+
+.terms-dl dd:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+@media (max-width: 520px) {
+  .opt-toggle-row {
+    grid-template-columns: 1fr;
+  }
+
+  .opt-table td,
+  .opt-table th {
+    padding: 0.36rem 0.35rem;
+    font-size: 0.78rem;
+  }
+}

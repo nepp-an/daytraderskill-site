@@ -34,7 +34,6 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: 'Is this the same as the position size calculator?', a: 'No. This combines sizing with target/R:R in one long example. The dedicated position size page goes deeper on stop-distance sizing alone.' },
   { q: 'Does it support shorts?', a: 'This version is a long example only. Use the profit loss calculator for short P&L arithmetic.' },
   { q: 'Why do many paper traders cap risk at 0.5% to 1% per trade?', a: 'A fixed small percentage keeps a normal five-trade losing streak survivable. At 1% risk per trade, five straight losses draw the account down by about 5% instead of putting you in a deep hole.' },
   { q: 'What if the suggested share count costs more than my account balance?', a: 'Cap shares by your available cash or buying power. A very tight stop can output a large share count that requires margin; never ignore notional exposure just because the stop looks close.' },
@@ -87,9 +86,8 @@ export default function Page() {
       </div>
       <h2>When to use the day trading calculator</h2>
       <p>
-        Use this combined planner when you want size and payoff on one screen. For single-purpose
-        depth, keep using the position size and risk/reward pages; for fills, open the day trading
-        simulator.
+        Use this combined planner when you want size and payoff on one screen. It plans one long
+        trade: share count from a 1% risk cap plus the target R:R.
       </p>
 
       <DayTradingCalculator />

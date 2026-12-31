@@ -89,7 +89,10 @@ export default function Page() {
       <p>
         Enter the planned entry and exit, share count, long or short, and total fees. The tool
         reports per-share move, gross P&amp;L, and net P&amp;L versus notional. It does not know
-        your broker&apos;s fee schedule unless you type fees yourself.
+        your broker&apos;s fee schedule unless you type fees yourself. Planning calls or puts
+        instead of shares? Use the{' '}
+        <Link href="/tools/options-profit-calculator/">options profit calculator</Link> for strike,
+        premium, breakeven, and expiry P/L.
       </p>
 
       <ProfitLossCalculator />

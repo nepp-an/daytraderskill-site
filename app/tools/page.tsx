@@ -271,6 +271,22 @@ export default function ToolsHubPage() {
           </article>
 
           <article className="index-card">
+            <p className="card-kicker">Options payoff</p>
+            <h2>
+              <Link href="/tools/options-profit-calculator/">Options profit calculator</Link>
+            </h2>
+            <p>
+              Call or put, long or short, strike, premium, and contracts → breakeven, max profit,
+              max loss, and expiry P/L table.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/options-profit-calculator/">options profit calculator</Link>
+              </li>
+            </ul>
+          </article>
+
+          <article className="index-card">
             <span className="tool-teaser-icon" aria-hidden="true">
               <CalculatorIcon size={22} />
             </span>

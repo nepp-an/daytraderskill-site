@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Options Profit Calculator — DayTraderSkill.com">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b131b"/>
+      <stop offset="55%" stop-color="#0f1d29"/>
+      <stop offset="100%" stop-color="#0b1a18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="84%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#59d39a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#59d39a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#59d39a"/>
+      <stop offset="100%" stop-color="#87c5ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="none" stroke="#223648" stroke-width="2"/>
+
+  <g transform="translate(78 58)">
+    <rect width="34" height="34" rx="9" fill="#102521" stroke="#59d39a" stroke-opacity="0.5"/>
+    <path d="M9 23 15 15l6 4 7-8" fill="none" stroke="#59d39a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="126" y="77" fill="#e9f0f7" font-size="21" font-weight="750">DayTraderSkill</text>
+  <text x="126" y="98" fill="#8da2b7" font-size="13">Independent · paper-first · not financial advice</text>
+
+  <text x="78" y="196" fill="#59d39a" font-size="17" font-weight="750" letter-spacing="3">FREE PAPER-FIRST TOOL</text>
+  <text x="78" y="256" fill="#dfe9f2" font-size="27" font-weight="500">Call &amp; put expiry P/L, breakeven, max profit, and max loss</text>
+  <rect x="78" y="278" width="86" height="4" rx="2" fill="url(#line)"/>
+  <text x="78" y="330" fill="#f2f7fc" font-size="66" font-weight="800" letter-spacing="-2">Options Profit</text>
+  <text x="78" y="406" fill="#f2f7fc" font-size="66" font-weight="800" letter-spacing="-2">Calculator</text>
+
+  <g><rect x="78" y="518" width="166" height="42" rx="21" fill="#0d1720" stroke="#2d465b"/><text x="161" y="545" text-anchor="middle" fill="#c4d4e3" font-size="17" font-weight="650">Call &amp; Put P/L</text></g>
+  <g><rect x="264" y="518" width="144" height="42" rx="21" fill="#0d1720" stroke="#2d465b"/><text x="336" y="545" text-anchor="middle" fill="#c4d4e3" font-size="17" font-weight="650">Breakeven</text></g>
+  <g><rect x="428" y="518" width="136" height="42" rx="21" fill="#0d1720" stroke="#2d465b"/><text x="496" y="545" text-anchor="middle" fill="#c4d4e3" font-size="17" font-weight="650">Max Loss</text></g>
+
+  <text x="1122" y="590" text-anchor="end" fill="#7e93a8" font-size="15">daytraderskill.com</text>
+</svg>
