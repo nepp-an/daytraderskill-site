@@ -173,6 +173,7 @@ export default function HomePage() {
           <li><Link href="/tools/day-trading-simulator/">Practice on the simulator</Link> — delayed bars, plan, fills.</li>
           <li><Link href="/safety/">Build a risk routine</Link> — Needs approval and paper-first gates.</li>
           <li><Link href="/learn/day-trading-for-beginners/">Learn day trading from scratch</Link> — beginner pillar.</li>
+          <li><Link href="/ai-trading/">ai trading</Link> — how it works, the limits, and free browser tools to test it.</li>
         </ul>
       </section>
 

@@ -66,7 +66,7 @@ export default function ToolsHubPage() {
           <Link href="/tools/position-size-calculator/">position size calculator</Link> for a written
           risk amount, then the{' '}
           <Link href="/tools/risk-reward-calculator/">risk/reward calculator</Link>. Every tool here
-          has limits. None of it is a signal service, a broker, or a promise of profit.
+          has limits. None of it is a signal service, a broker, or a promise of profit. Testing automated rules? Pair these tools with our <Link href="/ai-trading/">ai trading</Link> guide.
         </p>
         <p className="compliance-note">
           <strong>Needs approval:</strong> if a tool can reach an order path, keep a human

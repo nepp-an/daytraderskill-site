@@ -128,7 +128,7 @@ export default function ClaudeTradingBotPage() {
         A Claude trading bot is Claude, usually Claude Code, set up to write trading code, read
         charts and data, and run the same checklist every session. Used as a claude trading agent
         or an ai trading bot assistant, it saves time on research and routine checks. It cannot
-        predict the market or promise profits. Start on paper trading.
+        predict the market or promise profits. Start on paper trading. If you want the broader overview before picking a workflow, read our <Link href="/ai-trading/">ai trading</Link> guide.
       </p>
 
       <h2>Can a Claude trading bot actually make money?</h2>

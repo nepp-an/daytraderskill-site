@@ -162,7 +162,7 @@ export default function AiTradingBotPage() {
           <strong>Quick answer:</strong> An AI trading bot turns market data and explicit rules
           into alerts or orders. It does not know where prices go next. Most paid black-box bots
           disappoint retail traders because you cannot see the rules, while fees and slippage
-          still apply. The only safe start is an auditable workflow tested on paper first.
+          still apply. The only safe start is an auditable workflow tested on paper first. For the broader overview across scripts, ML models, and LLM agents, start with our <Link href="/ai-trading/">ai trading</Link> guide.
         </p>
       </div>
 

@@ -2719,3 +2719,198 @@ code.slash-command::before {
     font-size: 0.78rem;
   }
 }
+
+/* /ai-trading/ flagship editorial & tool-hub layout */
+.ai-trading-page .ai-hero {
+  margin: 0.75rem 0 2.1rem;
+  padding: 1.5rem 1.45rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 92% 12%, rgba(89, 211, 154, 0.13), transparent 46%),
+    linear-gradient(160deg, var(--bg-elev), #0d1620);
+  box-shadow: var(--shadow);
+}
+
+.ai-trading-page .ai-hero h1 {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.ai-trading-page .ai-hero-def {
+  margin: 0 0 1.1rem;
+  max-width: 66ch;
+}
+
+.ai-trading-page .ai-jump-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.1rem;
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(7, 12, 17, 0.55);
+  font-size: 0.9rem;
+}
+
+.ai-trading-page .ai-jump-strip li {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ai-trading-page .ai-jump-strip li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+
+.ai-trading-page .ai-jump-strip a {
+  color: #dce8f4;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ai-trading-page .ai-jump-strip a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.ai-trading-page .ai-hero-actions {
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.ai-trading-page .ai-text-link {
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.ai-trading-page .table-scroll table.ai-compare,
+.ai-trading-page .table-scroll table.ai-compare th,
+.ai-trading-page .table-scroll table.ai-compare td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.ai-trading-page .table-scroll table.ai-compare {
+  min-width: 640px;
+}
+
+.ai-trading-page .table-scroll table.ai-compare th[scope='row'] {
+  min-width: 9.5rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.ai-trading-page .ai-stage-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.15rem;
+}
+
+.ai-trading-page .ai-stage-card {
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  background: var(--bg-elev);
+}
+
+.ai-trading-page .ai-stage-card h3 {
+  margin: 0 0 0.5rem;
+  color: #f0f6fc;
+  font-size: 1.06rem;
+}
+
+.ai-trading-page .ai-stage-card p {
+  margin: 0.45rem 0;
+}
+
+.ai-trading-page .ai-miss {
+  margin-top: 0.75rem !important;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(229, 189, 107, 0.08);
+  border: 1px solid rgba(229, 189, 107, 0.25);
+  color: #e8dec0;
+  font-size: 0.92rem;
+}
+
+.ai-trading-page .ai-miss strong {
+  color: var(--warn);
+}
+
+.ai-trading-page .ai-risk-grid {
+  display: grid;
+  gap: 0.95rem;
+  margin: 1.1rem 0 1.35rem;
+}
+
+.ai-trading-page .ai-risk-card {
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elev);
+}
+
+.ai-trading-page .ai-risk-card h3 {
+  margin: 0 0 0.4rem;
+  color: #f2f7fc;
+}
+
+.ai-trading-page .ai-risk-card p {
+  margin: 0;
+  color: #cbd8e6;
+}
+
+.ai-trading-page .ai-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin-top: 1.1rem;
+}
+
+.ai-trading-page .ai-tool-card {
+  display: block;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg-elev);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ai-trading-page .ai-tool-card:hover {
+  border-color: var(--accent);
+  background: var(--bg-soft);
+}
+
+.ai-trading-page .ai-tool-card h3 {
+  margin: 0 0 0.35rem;
+  color: #f2f7fc;
+  font-size: 1.02rem;
+}
+
+.ai-trading-page .ai-tool-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .ai-trading-page .ai-hero {
+    padding: 1.15rem 1rem;
+  }
+
+  .ai-trading-page .ai-tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
