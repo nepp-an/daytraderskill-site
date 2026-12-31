@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0a1017"/>
+  <rect x="36" y="36" width="1128" height="558" rx="18" fill="#101a24" stroke="#263648" stroke-width="2"/>
+  <text x="84" y="118" fill="#59d39a" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="1.5">DAYTRADERSKILL.COM · DAILY 5-CHART CHALLENGE</text>
+  <text x="84" y="206" fill="#e9f0f7" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800">Daily Candlestick Pattern Quiz</text>
+  <text x="84" y="266" fill="#9bafc4" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="500">Real 2022–2025 SPY, QQQ, AAPL &amp; NVDA charts · 3 progressive hints · 3-day reveal</text>
+  <rect x="84" y="320" width="1032" height="190" rx="12" fill="#0a1017" stroke="#263648"/>
+  <rect x="760" y="336" width="150" height="158" rx="8" fill="rgba(138,184,255,0.12)" stroke="#8ab8ff" stroke-dasharray="5 4"/>
+  <line x1="200" y1="360" x2="200" y2="445" stroke="#ef8c7e" stroke-width="3"/><rect x="184" y="376" width="32" height="48" fill="#ef8c7e"/>
+  <line x1="310" y1="380" x2="310" y2="465" stroke="#ef8c7e" stroke-width="3"/><rect x="294" y="398" width="32" height="45" fill="#ef8c7e"/>
+  <line x1="420" y1="400" x2="420" y2="480" stroke="#ef8c7e" stroke-width="3"/><rect x="404" y="418" width="32" height="44" fill="#ef8c7e"/>
+  <line x1="530" y1="415" x2="530" y2="492" stroke="#59d39a" stroke-width="3"/><rect x="514" y="440" width="32" height="28" fill="#59d39a"/>
+  <line x1="640" y1="410" x2="640" y2="486" stroke="#ef8c7e" stroke-width="3"/><rect x="624" y="428" width="32" height="36" fill="#ef8c7e"/>
+  <line x1="805" y1="432" x2="805" y2="486" stroke="#ef8c7e" stroke-width="3"/><rect x="789" y="444" width="32" height="26" fill="#ef8c7e"/>
+  <line x1="870" y1="368" x2="870" y2="488" stroke="#59d39a" stroke-width="3"/><rect x="854" y="388" width="32" height="86" fill="#59d39a"/>
+  <text x="84" y="556" fill="#8ab8ff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">daytraderskill.com/tools/candlestick-pattern-quiz/</text>
+</svg>

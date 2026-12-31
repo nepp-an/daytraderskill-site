@@ -156,7 +156,10 @@ export default function DayTradingSimulatorPage() {
       <p>
         When you hit Finish, the scorecard compares your equity curve against Buy &amp; Hold over
         the exact same dates and encodes your run into a shareable{' '}
-        <code>?s=&amp;t=&amp;r=</code> URL. <Link href="/safety/">Educational only. Not financial advice.</Link>
+        <code>?s=&amp;t=&amp;r=</code> URL. Log your replay results in the{' '}
+        <Link href="/tools/trading-journal/">trading journal</Link>, or drill real chart setups in
+        the <Link href="/tools/candlestick-pattern-quiz/">candlestick pattern quiz</Link>.{' '}
+        <Link href="/safety/">Educational only. Not financial advice.</Link>
       </p>
 
       <h2>Free day trading simulator</h2>

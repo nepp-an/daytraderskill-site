@@ -181,6 +181,38 @@ export default function ToolsHubPage() {
           </article>
 
           <article className="index-card">
+            <p className="card-kicker">Local-first journal</p>
+            <h2>
+              <Link href="/tools/trading-journal/">Free trading journal</Link>
+            </h2>
+            <p>
+              Log entry, stop, exit, R-multiple, and rule adherence in local storage. Auto-computes
+              win rate, expectancy, cumulative R curve, CSV export, and Bar Replay import.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/trading-journal/">trading journal</Link>
+              </li>
+            </ul>
+          </article>
+
+          <article className="index-card">
+            <p className="card-kicker">Daily chart drill</p>
+            <h2>
+              <Link href="/tools/candlestick-pattern-quiz/">Daily candlestick pattern quiz</Link>
+            </h2>
+            <p>
+              5 daily real 2022–2025 SPY, QQQ, AAPL, and NVDA charts with 3 progressive hints,
+              3-day outcome reveal, and shareable scorecard.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/candlestick-pattern-quiz/">candlestick pattern quiz</Link>
+              </li>
+            </ul>
+          </article>
+
+          <article className="index-card">
             <span className="tool-teaser-icon" aria-hidden="true">
               <CalculatorIcon size={22} />
             </span>
