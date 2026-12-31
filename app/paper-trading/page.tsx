@@ -173,7 +173,8 @@ export default function PaperTradingPage() {
           alt="Simulation flow: open a paper account, write rules, place a simulated order, then review the journal."
           width={720}
           height={320}
-          loading="lazy"
+          loading="eager"
+              fetchPriority="high"
         />
         <figcaption>
           The loop for a first paper session. No real capital, no live order API, no signals.

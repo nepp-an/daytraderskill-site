@@ -112,7 +112,8 @@ export default function DayTradingForBeginnersPage() {
           alt="Four-stage beginner path: mechanics, one written process, paper repetitions, and journal review."
           width={720}
           height={320}
-          loading="lazy"
+          loading="eager"
+              fetchPriority="high"
         />
         <figcaption>
           A study sequence, not a performance promise. Each stage produces notes you can review.

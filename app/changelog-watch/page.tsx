@@ -90,7 +90,8 @@ export default function ChangelogWatchPage() {
           alt="Checklist for checking the official GitHub repository: latest code push on the Commits tab, inspect forks before cloning, and judge staleness yourself."
           width={720}
           height={320}
-          loading="lazy"
+          loading="eager"
+              fetchPriority="high"
         />
         <figcaption>
           Confirm a code push on GitHub. This page will not refresh itself when the repository

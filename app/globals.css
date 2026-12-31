@@ -3454,3 +3454,9 @@ code.slash-command::before {
     display: none;
   }
 }
+
+.sim-loading-stage {
+  min-height: 640px;
+  display: flex;
+  align-items: flex-start;
+}

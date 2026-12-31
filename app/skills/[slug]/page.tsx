@@ -97,9 +97,22 @@ export default function SkillPage({ params }: { params: { slug: string } }) {
 
       <h2>Before you start</h2>
       <ul className="checklist">
-        {guide.prerequisites.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
+        {guide.prerequisites.map((item) => {
+          const parts = item.split('@');
+          return (
+            <li key={item}>
+              {parts.length === 2 ? (
+                <>
+                  {parts[0]}
+                  <span>@</span>
+                  {parts[1]}
+                </>
+              ) : (
+                item
+              )}
+            </li>
+          );
+        })}
       </ul>
       <p className="muted">
         From a local clone, the first command is usually{' '}

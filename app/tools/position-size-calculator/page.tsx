@@ -125,7 +125,8 @@ export default function PositionSizeCalculatorPage() {
           alt="Position size formula: account size times risk percent equals the risk budget, divided by stop distance to estimate shares."
           width={720}
           height={300}
-          loading="lazy"
+          loading="eager"
+              fetchPriority="high"
         />
         <figcaption>
           Risk-first arithmetic: the stop distance and the risk budget set the share count, not the

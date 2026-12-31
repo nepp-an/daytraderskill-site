@@ -142,7 +142,8 @@ export default function LearnHubPage() {
           alt="Reading order for the three day trading guides: the definition, the beginner pillar, and the how-to-start roadmap."
           width={720}
           height={320}
-          loading="lazy"
+          loading="eager"
+              fetchPriority="high"
         />
         <figcaption>
           Use this hub to choose a starting point. Each card links to a full guide; this page is

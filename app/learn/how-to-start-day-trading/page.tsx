@@ -119,7 +119,8 @@ export default function HowToStartDayTradingPage() {
           alt="Five-stage roadmap: learn the definition, study mechanics, choose one market, write a one-page plan, then practise on paper and review."
           width={720}
           height={340}
-          loading="lazy"
+          loading="eager"
+              fetchPriority="high"
         />
         <figcaption>
           A paper-first roadmap. The human gate stays in place: simulator first, approvals before any

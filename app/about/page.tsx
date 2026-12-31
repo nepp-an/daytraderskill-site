@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
+import { ContactEmail } from '@/components/ContactEmail';
 import { Related } from '@/components/Related';
-import { BRAND, CONTACT_EMAIL, SITE_ORIGIN, UPSTREAM_AUTHOR, UPSTREAM_LICENSE, UPSTREAM_REPO } from '@/lib/site';
+import { BRAND, SITE_ORIGIN, UPSTREAM_AUTHOR, UPSTREAM_LICENSE, UPSTREAM_REPO } from '@/lib/site';
 import { breadcrumbJsonLd, webPageJsonLd, withPageOg } from '@/lib/seo';
 
 export const metadata: Metadata = withPageOg({
@@ -174,7 +175,7 @@ export default function AboutPage() {
       <h2>Contact and legal pages</h2>
       <p>
         Corrections, privacy questions, and site feedback:{' '}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or the{' '}
+        <ContactEmail /> or the{' '}
         <Link href="/contact/">contact page</Link>. That is the only address we publish. The{' '}
         <Link href="/privacy/">privacy policy</Link> explains accounts, analytics, and advertising.{' '}
         <Link href="/terms/">Terms of use</Link> cover acceptable use, warranties, and the same

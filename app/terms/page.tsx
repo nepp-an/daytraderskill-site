@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
+import { ContactEmail } from '@/components/ContactEmail';
 import { Related } from '@/components/Related';
 import { articleJsonLd, withPageOg } from '@/lib/seo';
-import { BRAND, CONTACT_EMAIL, SITE_ORIGIN, UPSTREAM_AUTHOR, UPSTREAM_LICENSE, UPSTREAM_REPO } from '@/lib/site';
+import { BRAND, SITE_ORIGIN, UPSTREAM_AUTHOR, UPSTREAM_LICENSE, UPSTREAM_REPO } from '@/lib/site';
 
 const TITLE = 'Terms of Use';
 const DESCRIPTION =
@@ -62,7 +63,7 @@ export default function TermsPage() {
         independent, paper-first educational website. We are not a broker, not an investment
         adviser, and not the official Day Trader Skill GitHub project. Nothing here is financial
         advice or a promise that we will trade for you. The guides and browser tools are provided
-        as-is. Questions go to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        as-is. Questions go to <ContactEmail />.
       </div>
 
       <h2>Agreement and scope</h2>
@@ -172,7 +173,7 @@ export default function TermsPage() {
       <h2>Contact</h2>
       <p>
         Questions about these terms, privacy, or a correction: email{' '}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or use the{' '}
+        <ContactEmail /> or use the{' '}
         <Link href="/contact/">contact page</Link>. That is the address already published on this
         site. We do not publish a separate phone number or a registered legal entity name here.
       </p>

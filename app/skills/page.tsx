@@ -145,7 +145,8 @@ export default function SkillsIndexPage() {
           alt="Typical checklist order of the eleven trader-* modules: scanner through broker, with alerts in parallel and analyst and disclosure tools on a schedule."
           width={720}
           height={340}
-          loading="lazy"
+          loading="eager"
+              fetchPriority="high"
         />
         <figcaption>
           A usual rehearsal order, not an automated strategy. Only the broker module can lead to an

@@ -150,7 +150,8 @@ export default function HomePage() {
               alt="Diagram of install → modules → paper practice for Day Trader Skill"
               width={640}
               height={420}
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
               decoding="async"
             />
             <figcaption>

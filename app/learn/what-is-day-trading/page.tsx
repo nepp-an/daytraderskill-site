@@ -135,7 +135,8 @@ export default function WhatIsDayTradingPage() {
           alt="Comparison of day trading, swing trading, and investing by holding period and focus."
           width={720}
           height={320}
-          loading="lazy"
+          loading="eager"
+              fetchPriority="high"
         />
         <figcaption>
           The holding period is the defining difference. Each approach carries different costs and

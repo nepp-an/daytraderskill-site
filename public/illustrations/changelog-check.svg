@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="watchTitle watchDesc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-labelledby="watchTitle watchDesc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
   <title id="watchTitle">How to check the official GitHub repository yourself</title>
   <desc id="watchDesc">Use the Commits tab for the latest code push, do not treat the Updated stamp as a push, inspect forks before cloning, and remember this page is not a live feed.</desc>
   <defs>

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FaqList, faqJsonLd, type FaqItem } from '@/components/Faq';
+import { ContactEmail } from '@/components/ContactEmail';
+import { JsonLd } from '@/components/JsonLd';
 import { Related } from '@/components/Related';
-import { BRAND, CONTACT_EMAIL, SITE_ORIGIN, UPSTREAM_REPO } from '@/lib/site';
+import { BRAND, SITE_ORIGIN, UPSTREAM_REPO } from '@/lib/site';
 import { withPageOg } from '@/lib/seo';
 
 export const metadata: Metadata = withPageOg({
@@ -37,17 +39,14 @@ const FAQ: FaqItem[] = [
   },
   {
     q: 'I found a factual error on a guide — what should I do?',
-    a: `Email ${CONTACT_EMAIL} with the page URL and the correction. For bugs in the upstream Day Trader Skill software itself, prefer opening an Issue on the official GitHub repository.`,
+    a: 'Email the address listed at the top of this page with the page URL and the correction. For bugs in the upstream Day Trader Skill software itself, prefer opening an Issue on the official GitHub repository.',
   },
 ];
 
 export default function ContactPage() {
   return (
     <article className="article">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ)) }}
-      />
+      <JsonLd data={faqJsonLd(FAQ)} />
 
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link> / Contact
@@ -66,7 +65,7 @@ export default function ContactPage() {
 
       <div className="tldr">
         Reach {BRAND} by email at{' '}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> for corrections, privacy questions,
+        <ContactEmail /> for corrections, privacy questions,
         and site feedback. We are an independent publisher — <strong>not</strong> a broker, not an
         advisory firm, and not the official Day Trader Skill project. We do not publish a phone
         number or a second contact address.
@@ -75,7 +74,7 @@ export default function ContactPage() {
       <div className="callout">
         <p>
           <strong>Email.</strong>{' '}
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <ContactEmail />
           <br />
           Include the page URL for factual fixes. For partnerships, say what you need in one short
           paragraph. Messages reach the site operator.

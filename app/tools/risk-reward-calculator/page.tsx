@@ -124,7 +124,8 @@ export default function RiskRewardCalculatorPage() {
           alt="Diagram comparing a one-risk-unit stop distance with a three-risk-unit target distance."
           width={720}
           height={300}
-          loading="lazy"
+          loading="eager"
+              fetchPriority="high"
         />
         <figcaption>
           Risk is the distance to invalidation; reward is the distance to the planned target. A ratio

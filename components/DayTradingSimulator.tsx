@@ -498,7 +498,7 @@ export function DayTradingSimulator() {
         your browser.
       </p>
 
-      {loading ? <p className="calc-empty">Loading delayed daily history…</p> : null}
+      {loading ? <div className="sim-loading-stage"><p className="calc-empty">Loading delayed daily history…</p></div> : null}
       {loadError ? (
         <p className="sim-notice error" role="alert">
           {loadError}

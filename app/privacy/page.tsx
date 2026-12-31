@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
+import { ContactEmail } from '@/components/ContactEmail';
 import { Related } from '@/components/Related';
-import { BRAND, CONTACT_EMAIL, GA4_MEASUREMENT_ID, SITE_ORIGIN } from '@/lib/site';
+import { BRAND, GA4_MEASUREMENT_ID, SITE_ORIGIN } from '@/lib/site';
 import { breadcrumbJsonLd, webPageJsonLd, withPageOg } from '@/lib/seo';
 
 export const metadata: Metadata = withPageOg({
@@ -169,7 +170,7 @@ export default function PrivacyPage() {
       <h2>Contact</h2>
       <p>
         Questions about this policy or a privacy request: email{' '}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or see the{' '}
+        <ContactEmail /> or see the{' '}
         <Link href="/contact/">contact page</Link>. That is the only address we publish for this
         site.
       </p>

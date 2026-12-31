@@ -151,7 +151,7 @@ export default function InstallPage() {
         </li>
         <li>
           For SEC-facing tools (news filings / analyst), prepare a polite identity string:{' '}
-          <code className="inline">Your Name you@example.com</code> for{' '}
+          <code className="inline">Your Name you<span>@</span>example.com</code> for{' '}
           <code className="inline">SEC_USER_AGENT</code> or <code className="inline">trader/config.json</code>.
         </li>
         <li>
@@ -390,7 +390,7 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
         and use whichever interpreter reports 3.8 or newer for the checks below.
       </p>
       <p>Identify yourself for SEC endpoints, for example:</p>
-      <pre>{`export SEC_USER_AGENT="Your Name you@example.com"`}</pre>
+      <pre>export SEC_USER_AGENT=&quot;Your Name you<span>@</span>example.com&quot;</pre>
       <p>
         Or set <code className="inline">sec_user_agent</code> inside{' '}
         <code className="inline">trader/config.json</code> following upstream’s example config files.
@@ -554,7 +554,7 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
             <td>News, filings or analyst calls fail against SEC</td>
             <td>No polite identity string is set for SEC endpoints.</td>
             <td>
-              Set <code className="inline">SEC_USER_AGENT=&quot;Your Name you@example.com&quot;</code> or the{' '}
+              Set <code className="inline">SEC_USER_AGENT=&quot;Your Name you<span>@</span>example.com&quot;</code> or the{' '}
               <code className="inline">sec_user_agent</code> value in{' '}
               <code className="inline">trader/config.json</code>, then retry slowly.
             </td>
