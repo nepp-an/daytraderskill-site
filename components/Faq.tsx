@@ -1,4 +1,6 @@
-export type FaqItem = { q: string; a: string };
+import type { ReactNode } from 'react';
+
+export type FaqItem = { q: string; a: string; render?: ReactNode };
 
 export function FaqList({ items }: { items: FaqItem[] }) {
   return (
@@ -6,7 +8,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
       {items.map((item) => (
         <details key={item.q} className="faq-item">
           <summary>{item.q}</summary>
-          <p>{item.a}</p>
+          <p>{item.render ?? item.a}</p>
         </details>
       ))}
     </div>
