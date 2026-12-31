@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { JsonLd } from '@/components/JsonLd';
 import { Related } from '@/components/Related';
 import { BRAND, CONTACT_EMAIL, GA4_MEASUREMENT_ID, SITE_ORIGIN } from '@/lib/site';
-import { withPageOg } from '@/lib/seo';
+import { breadcrumbJsonLd, webPageJsonLd, withPageOg } from '@/lib/seo';
 
 export const metadata: Metadata = withPageOg({
   title: 'Privacy Policy',
@@ -28,6 +29,21 @@ export const metadata: Metadata = withPageOg({
 export default function PrivacyPage() {
   return (
     <article className="article">
+      <JsonLd
+        data={webPageJsonLd({
+          name: 'Privacy Policy',
+          description:
+            'Privacy policy for DayTraderSkill.com: no accounts on this static guide; outbound links to GitHub and third parties; Google Analytics, pvuv.ai, and Google AdSense advertising disclosure with Ads Settings and aboutads.info opt-outs. Not financial advice.',
+          path: '/privacy/',
+          dateModified: '2026-12-31',
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Privacy', path: '/privacy/' },
+        ])}
+      />
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link> / Privacy
       </nav>

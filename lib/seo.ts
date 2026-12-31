@@ -40,6 +40,53 @@ export function articleJsonLd({
   };
 }
 
+type WebPageInput = {
+  name: string;
+  description: string;
+  path: string;
+  dateModified?: string;
+};
+
+export function webPageJsonLd({
+  name,
+  description,
+  path,
+  dateModified = '2026-12-31',
+}: WebPageInput) {
+  const url = `${SITE_ORIGIN}${path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': url,
+    url,
+    name,
+    description,
+    dateModified,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: BRAND,
+      url: SITE_ORIGIN,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: BRAND,
+      url: SITE_ORIGIN,
+    },
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: `${SITE_ORIGIN}${item.path}`,
+    })),
+  };
+}
 
 /** Attach self-canonical Open Graph / Twitter fields so pages do not inherit the layout homepage URL or default title. */
 export function withPageOg(meta: Metadata): Metadata {

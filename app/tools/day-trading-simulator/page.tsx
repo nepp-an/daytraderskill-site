@@ -184,6 +184,11 @@ export default function DayTradingSimulatorPage() {
             label: 'Day trading calculator',
             description: 'Combined size + R:R planning arithmetic.',
           },
+          {
+            href: '/compare/day-trading-simulator-vs-paper-trading/',
+            label: 'Day trading simulator vs paper trading',
+            description: 'Side-by-side split: historical bar replay vs live-feed paper sessions.',
+          },
         ]}
       />
       <NextPath

@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { JsonLd } from '@/components/JsonLd';
 import { NextPath } from '@/components/NextPath';
 import { Related } from '@/components/Related';
 import { ToolsNav } from '@/components/ToolsNav';
 import { CalculatorIcon, ScaleIcon } from '@/components/icons';
+import { breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
 import { UPSTREAM_REPO } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -36,6 +38,21 @@ export const metadata: Metadata = {
 export default function ToolsHubPage() {
   return (
     <div className="hub-page">
+      <JsonLd
+        data={webPageJsonLd({
+          name: 'Day Trading Tools: Calculators, Journal & Skill Guides',
+          description:
+            'Free day trading tools for paper practice: day trading simulator, position size and risk/reward calculators, P&L, win rate, risk of ruin, and Day Trader Skill guides. Browser-only; no signals or orders.',
+          path: '/tools/',
+          dateModified: '2026-12-31',
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Tools', path: '/tools/' },
+        ])}
+      />
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link> / Tools
       </nav>
@@ -436,6 +453,11 @@ export default function ToolsHubPage() {
             href: '/safety/',
             label: 'Safety checklist',
             description: 'The non-negotiables for trading tools.',
+          },
+          {
+            href: '/compare/day-trading-simulator-vs-paper-trading/',
+            label: 'Day trading simulator vs paper trading',
+            description: 'When to use historical bar replay vs live-feed paper trading.',
           },
         ]}
       />

@@ -1,0 +1,103 @@
+# DayTraderSkill.com — Full Factual Reference
+
+Last verified: 2026-12-31
+Site: https://daytraderskill.com/
+Concise index: https://daytraderskill.com/llms.txt
+Status: Independent, unofficial educational guide and browser-only paper-trading tools hub. Not financial advice, not a broker, not affiliated with the upstream Day Trader Skill authors.
+
+---
+
+## 1. Home — Day Trader Skill Install Guide & 11 Modules
+URL: https://daytraderskill.com/
+
+- Purpose: Independent guide to the open-source Claude Code skill pack `day-trader-skill` (MIT license, authored by Jake Schincariol at https://github.com/Jakeschincariol/day-trader-skill), paired with free paper-first day trading calculators and simulators.
+- Core stance: Paper trading is the default practice mode. No signals, no profit promises, and no trade-on-your-behalf service.
+- Pack structure: Eleven `/trader-*` slash-command modules sharing a local `trader/` workspace: `/trader-scanner`, `/trader-news`, `/trader-entry`, `/trader-exit`, `/trader-timemachine`, `/trader-budget`, `/trader-risk`, `/trader-broker`, `/trader-alerts`, `/trader-analyst`, and `/trader-pelosi`.
+- Primary site hubs: `/install/` (setup paths), `/skills/` (11 module docs), `/tools/` (browser calculators and simulators), `/learn/` (day trading fundamentals), and `/safety/` (permission and paper-first rules).
+
+---
+
+## 2. AI Trading Bot Guide
+URL: https://daytraderskill.com/ai-trading-bot/
+
+- What an AI trading bot is: Software that reads market data, evaluates a setup or rule set, and either drafts an order ticket for human approval or sends an order through a broker API. It does not remove market risk or guarantee returns.
+- Three main bot categories compared:
+  1. Rule-based / technical bots: Deterministic if/then triggers (moving averages, RSI, grid orders); easiest to audit and backtest, brittle when market regimes shift.
+  2. Machine-learning / quantitative bots: Statistical models trained on historical features; high risk of overfitting to past noise and degraded live fills.
+  3. LLM / agentic assistants (such as Claude Code workflows): Read news, filings, and structured scanner outputs to draft checklists, risk checks, and trade plans; too slow for sub-second execution and should stay behind human approval gates.
+- Real costs often overlooked: Subscription fees, market-data feeds, API usage tokens, bid-ask spread, slippage, commissions, and time spent monitoring failures.
+- Scam red flags: Guaranteed monthly returns or fixed win rates, unverifiable screenshots without broker statements, pressure to deposit into an unregulated broker, or black-box bots asking for withdrawal-enabled API keys.
+- Recommended testing order: Test rules in a historical replay simulator, run live-feed paper trading for a meaningful sample of trades while logging fees and slippage, and never enable unattended live auto-trading.
+
+---
+
+## 3. Claude Trading Bot Guide
+URL: https://daytraderskill.com/claude-trading-bot/
+
+- Reality check: Claude is a language model, not a low-latency execution engine. It cannot predict intraday price moves or guarantee profits.
+- Three practical ways traders use Claude:
+  1. Prompted research and journaling: Summarizing SEC filings, earnings releases, and reviewing trade logs.
+  2. Local Claude Code skill packs (such as Day Trader Skill): Structured slash commands that separate scanning, news, sizing, risk checks, and order drafting into auditable steps.
+  3. Custom MCP / script bridges: Connecting Claude to read-only market data or a paper-trading broker API with explicit human confirmation before any order.
+- What Claude is good at: Enforcing a pre-trade checklist, summarizing public news/filings, checking position size and daily loss rules, and formatting post-session trade reviews.
+- What Claude cannot do reliably: Tick-by-tick execution, guaranteeing fill prices, replacing broker risk controls, or operating safely with "Always allow" order permissions.
+
+---
+
+## 4. Free Day Trading Simulator
+URL: https://daytraderskill.com/tools/day-trading-simulator/
+
+- What it is: A browser-only paper-trading simulator using delayed daily historical market data (including major US equities and ETFs such as SPY, QQQ, AAPL, MSFT, NVDA, TSLA, AMD, AMZN, GOOGL, and META).
+- Capabilities: Configurable starting paper capital, buy/sell order tickets, configurable slippage, position tracking, realized/unrealized P&L, fill log, and CSV export for trade review.
+- Boundaries: No account sign-up, no broker connection, no live quote feed, and no real-money order path. Built for rehearsing order mechanics, sizing, and stop/target discipline before live-feed paper trading.
+- Companion pages: `/paper-trading/` (concept guide, checklist, and journal) and `/compare/day-trading-simulator-vs-paper-trading/` (when to use historical replay vs live-feed paper trading).
+
+---
+
+## 5. 11 Day Trader Skill Modules
+URL: https://daytraderskill.com/skills/
+
+- Single-trade pipeline:
+  - `/trader-scanner` (Chart Scanner): Screens US equities from public Nasdaq Trader lists and Yahoo Finance bars for rule-based setups.
+  - `/trader-news` (News Monitor): Pulls headlines and SEC filings for shortlisted tickers.
+  - `/trader-entry` (Entry Timer): Tracks a candidate setup bar by bar against entry criteria.
+  - `/trader-exit` (Exit Planner): Sets stop-loss, profit target, and time-stop levels before entry.
+  - `/trader-timemachine` (Time Machine): Replays historical outcomes before risking capital.
+  - `/trader-budget` (Budget Manager): Calculates share count from a fixed dollar risk budget.
+  - `/trader-risk` (Risk Manager): Audits a planned trade against account limits and outputs PASS or BLOCK.
+  - `/trader-broker` (Order Executor): Displays the order ticket and only submits after explicit typed `yes` confirmation; paper trading is the default.
+- Monitoring and research modules:
+  - `/trader-alerts` (Price Alerts): Alerts on stop, target, or end-of-day flat time.
+  - `/trader-analyst` (Earnings Analyst): Summarizes public earnings facts and dates.
+  - `/trader-pelosi` (Pelosi Tracker): Reads delayed public congressional financial disclosures (informational only, not intraday signals).
+
+---
+
+## 6. Safety Checklist — Paper Defaults & Needs Approval
+URL: https://daytraderskill.com/safety/
+
+- Non-negotiable defaults:
+  1. Keep broker connections in paper-trading mode while learning and testing.
+  2. Keep tool permissions set to `Needs approval` — never set order-capable tools to `Always allow`.
+  3. Require an explicit typed `yes` confirmation on every order ticket after reviewing symbol, side, quantity, order type, and stop.
+  4. Store API keys only in environment variables (never paste keys into chat prompts or commit them to git) and disable withdrawal permissions on broker API keys.
+- Dual approval model: Automated risk checks (`/trader-risk` PASS/BLOCK) plus human review before any order leaves the workspace.
+- Regulatory context: References public SEC, Investor.gov, and CFTC warnings that day trading carries a high risk of rapid financial loss and that simulated results do not guarantee live performance.
+
+---
+
+## 7. Install Day Trader Skill
+URL: https://daytraderskill.com/install/
+
+- Four install paths documented for Claude Code: plugin/marketplace install, git clone into local Claude skills directory, manual folder copy, and project-scoped workspace install.
+- Verification steps: Confirm `/trader-scanner` and other `/trader-*` commands appear in Claude Code, check Python and package prerequisites, and verify paper mode before connecting any broker credentials.
+- Troubleshooting: Common issues (namespace mismatches, plugin cache errors, missing Python dependencies, SEC_USER_AGENT header) are documented at `/install/troubleshoot/`.
+
+---
+
+## 8. Editorial Policy
+URL: https://daytraderskill.com/editorial-policy/
+
+- Independence: DayTraderSkill.com is an independent tutorial and tools site, not the official Day Trader Skill repository and not affiliated with its authors, any broker, or any signal service.
+- Standards: Educational, paper-first guidance; no fabricated backtests, no guaranteed-return claims, no affiliate links in the current cycle.
+- Review and corrections: Pages display review dates and link to primary sources (upstream MIT repo, FINRA, SEC, Investor.gov, CFTC). Corrections and privacy inquiries go to privacy@daytraderskill.com.

@@ -309,6 +309,7 @@ export default function SkillsIndexPage() {
           { href: '/safety/', label: 'Safety & Needs approval' },
           { href: '/changelog-watch/', label: 'GitHub repo watch checklist' },
           { href: '/vs/', label: 'Day Trader Skill vs trader-skill v1' },
+          { href: '/vs/day-trader-skill-vs-skills-hub/', label: 'Day Trader Skill vs Skills Hub directories' },
         ]}
       />
     </>

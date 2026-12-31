@@ -156,6 +156,7 @@ export default function FaqPage() {
           { href: '/safety/', label: 'Safety & paper trading' },
           { href: '/paper-trading/', label: 'Paper-trading guide' },
           { href: '/vs/', label: 'Claude trading skills comparison' },
+          { href: '/vs/day-trader-skill-vs-skills-hub/', label: 'Day Trader Skill vs Skills Hub directories' },
           { href: '/editorial-policy/', label: 'Editorial policy' },
         ]}
       />

@@ -613,6 +613,7 @@ Copy-Item -Path trader-* -Destination ".claude\skills\" -Recurse -Force`}</pre>
           { href: '/paper-trading/', label: 'What is paper trading?' },
           { href: '/learn/what-is-day-trading/', label: 'What is day trading?' },
           { href: '/vs/', label: 'Claude trading skills vs this pack' },
+          { href: '/vs/day-trader-skill-vs-skills-hub/', label: 'Day Trader Skill vs Skills Hub directories' },
         ]}
       />
     </>

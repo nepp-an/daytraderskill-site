@@ -34,9 +34,11 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-{ q: 'Does this place a trade?', a: 'No. It is browser arithmetic only.' },
-{ q: 'Can I model shorts?', a: 'Yes. Choose Short so P&L uses (entry − exit) × shares − fees.' },
-{ q: 'Are taxes included?', a: 'No. Taxes, borrow fees, and overnight financing are out of scope.' }
+  { q: 'Does this place a trade?', a: 'No. It is browser arithmetic only.' },
+  { q: 'Can I model shorts?', a: 'Yes. Choose Short so P&L uses (entry − exit) × shares − fees.' },
+  { q: 'Are taxes included?', a: 'No. Taxes, borrow fees, and overnight financing are out of scope.' },
+  { q: 'How should I enter slippage in a profit/loss check?', a: 'Either worsen your entry and exit prices by your expected per-share slippage (for example, add $0.03 to a long entry and subtract $0.03 from the exit) or add total estimated slippage dollars into the fees field.' },
+  { q: 'Why does percentage return look smaller than dollar P&L on leveraged accounts?', a: 'Notional return is measured against full position value (entry × shares), not margin posted. Always compare dollar risk and net P&L against your total account equity.' }
 ];
 
 export default function Page() {
@@ -49,7 +51,7 @@ export default function Page() {
             description: 'Free profit loss calculator: entry, exit, shares, side, and fees to estimate gross and net P&L. Browser-only arithmetic for paper plans.',
             path: '/tools/profit-loss-calculator/',
             datePublished: '2026-12-05',
-            dateModified: '2026-12-05',
+            dateModified: '2026-12-31',
           }),
           {
             '@context': 'https://schema.org',
@@ -91,6 +93,70 @@ export default function Page() {
       </p>
 
       <ProfitLossCalculator />
+
+      <h2>Long and short P&amp;L formulas</h2>
+      <p>
+        Before logging a paper fill, check both gross price move and net result after costs:
+      </p>
+      <ul>
+        <li>
+          <strong>Long trade net P&amp;L</strong> = <code>(Exit − Entry) × Shares − Fees</code>
+        </li>
+        <li>
+          <strong>Short trade net P&amp;L</strong> = <code>(Entry − Exit) × Shares − Fees</code>
+        </li>
+        <li>
+          <strong>Return on notional</strong> ={' '}
+          <code>Net P&amp;L / (Entry × Shares) × 100%</code>
+        </li>
+      </ul>
+
+      <h2>Worked trade example with commission and slippage</h2>
+      <p>
+        Suppose you test a 200-share long paper trade at a $50.00 planned entry ($10,000 notional)
+        and exit at $51.40, with $2.00 total commissions/regulatory fees and $0.05 per share of
+        round-trip slippage ($10.00 total):
+      </p>
+      <div className="table-wrap">
+        <table className="data">
+          <thead>
+            <tr>
+              <th>Line item</th>
+              <th>Calculation</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gross move</td>
+              <td>($51.40 − $50.00) × 200 shares</td>
+              <td>+$280.00</td>
+            </tr>
+            <tr>
+              <td>Slippage ($0.05/sh)</td>
+              <td>$0.05 × 200 shares</td>
+              <td>-$10.00</td>
+            </tr>
+            <tr>
+              <td>Commissions &amp; fees</td>
+              <td>Entry + exit tickets</td>
+              <td>-$2.00</td>
+            </tr>
+            <tr>
+              <td><strong>Net P&amp;L</strong></td>
+              <td>$280.00 − $12.00 total friction</td>
+              <td><strong>+$268.00 (+2.68%)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        On a short trade of 200 shares from $50.00 down to $49.10 with the same $12.00 friction,
+        gross profit is <code>($50.00 − $49.10) × 200 = +$180.00</code> and net P&amp;L is{' '}
+        <code>+$168.00</code>. Small-target scalps get hit hardest by friction, so always compare
+        your average win against realistic round-trip costs.
+      </p>
+
       <h2>Frequently asked questions</h2>
       <FaqList items={faqs} />
       <Related

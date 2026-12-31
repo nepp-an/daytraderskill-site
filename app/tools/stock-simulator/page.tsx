@@ -107,6 +107,11 @@ export default function StockSimulatorPage() {
             label: 'Position size calculator',
             description: 'Size from risk before you buy a lot.',
           },
+          {
+            href: '/compare/day-trading-simulator-vs-paper-trading/',
+            label: 'Day trading simulator vs paper trading',
+            description: 'Compare historical replay simulators against live-feed paper trading.',
+          },
         ]}
       />
       <NextPath

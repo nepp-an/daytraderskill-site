@@ -45,6 +45,8 @@ export const FOOTER_GROUPS: FooterGroup[] = [
       { href: '/learn/what-is-day-trading/', label: 'What is day trading?' },
       { href: '/learn/how-to-start-day-trading/', label: 'How to start day trading' },
       { href: '/learn/pattern-day-trader-rule/', label: 'Pattern day trader rule 2026' },
+      { href: '/ai-trading-bot/', label: 'AI Trading Bot Guide' },
+      { href: '/claude-trading-bot/', label: 'Claude Trading Bot' },
     ],
   },
   {

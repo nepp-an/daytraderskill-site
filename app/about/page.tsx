@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { JsonLd } from '@/components/JsonLd';
 import { Related } from '@/components/Related';
 import { BRAND, CONTACT_EMAIL, SITE_ORIGIN, UPSTREAM_AUTHOR, UPSTREAM_LICENSE, UPSTREAM_REPO } from '@/lib/site';
-import { withPageOg } from '@/lib/seo';
+import { breadcrumbJsonLd, webPageJsonLd, withPageOg } from '@/lib/seo';
 
 export const metadata: Metadata = withPageOg({
   title: { absolute: 'About Day Trader Skill — Independent Guide, Not Official' },
@@ -28,6 +29,21 @@ export const metadata: Metadata = withPageOg({
 export default function AboutPage() {
   return (
     <article className="article">
+      <JsonLd
+        data={webPageJsonLd({
+          name: 'About Day Trader Skill — Independent Guide, Not Official',
+          description:
+            'About DayTraderSkill.com: independent paper-first guide to the Day Trader Skill Claude pack — install, modules, and practice tools. Not the official GitHub project, not a broker, not financial advice.',
+          path: '/about/',
+          dateModified: '2026-12-31',
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about/' },
+        ])}
+      />
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link> / About
       </nav>
