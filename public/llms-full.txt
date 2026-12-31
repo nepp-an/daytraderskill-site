@@ -49,6 +49,7 @@ URL: https://daytraderskill.com/tools/day-trading-simulator/
 
 - What it is: A browser-only paper-trading simulator using delayed daily historical market data (including major US equities and ETFs such as SPY, QQQ, AAPL, MSFT, NVDA, TSLA, AMD, AMZN, GOOGL, and META).
 - Capabilities: Configurable starting paper capital, buy/sell order tickets, configurable slippage, position tracking, realized/unrealized P&L, fill log, and CSV export for trade review.
+- Bar Replay: A separate mode replays 2022–2025 daily bars for SPY, QQQ, AAPL, and NVDA. Replay results can be imported into /tools/trading-journal/.
 - Boundaries: No account sign-up, no broker connection, no live quote feed, and no real-money order path. Built for rehearsing order mechanics, sizing, and stop/target discipline before live-feed paper trading.
 - Companion pages: `/paper-trading/` (concept guide, checklist, and journal) and `/compare/day-trading-simulator-vs-paper-trading/` (when to use historical replay vs live-feed paper trading).
 
@@ -101,3 +102,40 @@ URL: https://daytraderskill.com/editorial-policy/
 - Independence: DayTraderSkill.com is an independent tutorial and tools site, not the official Day Trader Skill repository and not affiliated with its authors, any broker, or any signal service.
 - Standards: Educational, paper-first guidance; no fabricated backtests, no guaranteed-return claims, no affiliate links in the current cycle.
 - Review and corrections: Pages display review dates and link to primary sources (upstream MIT repo, FINRA, SEC, Investor.gov, CFTC). Corrections and privacy inquiries go to privacy@daytraderskill.com.
+
+---
+
+## 9. AI Trading
+URL: https://daytraderskill.com/ai-trading/
+
+- Definition: AI trading is when software uses machine learning or a language model to generate trading ideas, size positions, or place orders. It does not mean the model can predict prices.
+- Coverage: How AI trading works, types of AI trading, limits and risks, free ways to test it, and free tools on this site.
+- Practice: Test ideas with paper money before risking real money. Educational only, not financial advice.
+
+---
+
+## 10. Options Profit Calculator
+URL: https://daytraderskill.com/tools/options-profit-calculator/
+
+- Inputs: Call or put, long or short position, strike price, premium per share, contract count, and price at expiry.
+- Outputs: Profit or loss at expiration, breakeven, maximum profit, and maximum loss for a single-leg option.
+- Formula: Standard US equity options cover 100 shares per contract. Results exclude commissions, assignment fees, dividends, and early exercise. The calculator runs locally in the browser.
+
+---
+
+## 11. Free Trading Journal
+URL: https://daytraderskill.com/tools/trading-journal/
+
+- What it records: Entry, stop, exit, setup tags, and whether the trader followed the plan.
+- What it calculates: Win rate, expectancy, R multiples, and a cumulative R curve, including a comparison of trades that followed the rules with trades that broke them.
+- Storage and sharing: Free, no sign-up. Entries are stored locally in the browser. Supports importing Bar Replay results and exporting CSV.
+
+---
+
+## 12. Daily Candlestick Pattern Quiz
+URL: https://daytraderskill.com/tools/candlestick-pattern-quiz/
+
+- Question bank: 96 real daily chart examples from 2022–2025 SPY, QQQ, AAPL, and NVDA data, covering eight candlestick patterns.
+- Modes: Five daily questions based on the UTC date, plus random practice.
+- How it works: Up to three progressive hints. After answering, the quiz reveals the chart and what happened over the next three trading days.
+- Boundary: Historical patterns do not guarantee future price moves.

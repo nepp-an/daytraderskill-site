@@ -4,11 +4,12 @@
 
 Last verified: 2026-12-31
 Full citation-ready summaries: https://daytraderskill.com/llms-full.txt
-Sitemap (45 URLs): https://daytraderskill.com/sitemap.xml
+Sitemap (49 URLs): https://daytraderskill.com/sitemap.xml
 
 ## Core AI & Claude Trading Bot Guides
 
 - [Day Trader Skill home](https://daytraderskill.com/): Independent install guide, 11 trader-* module overview, and paper-first starting paths.
+- [AI Trading](https://daytraderskill.com/ai-trading/): What AI trading is, how it works, its limits and risks, and how to test it with free paper-trading tools.
 - [AI Trading Bot Guide](https://daytraderskill.com/ai-trading-bot/): How AI trading bots work, rule-based vs ML vs LLM bot types, real costs, scam red flags, and how to test on paper first.
 - [Claude Trading Bot](https://daytraderskill.com/claude-trading-bot/): What Claude can and cannot do in a trading workflow, three setup paths, practical prompts, and paper-first limits.
 - [Install Day Trader Skill](https://daytraderskill.com/install/): Four install paths for adding the third-party Day Trader Skill pack to Claude Code, plus common setup fixes.
@@ -20,7 +21,10 @@ Sitemap (45 URLs): https://daytraderskill.com/sitemap.xml
 ## Free Trading Simulators & Calculators
 
 - [Day trading tools hub](https://daytraderskill.com/tools/): Directory of all browser-only calculators, simulators, and Claude skill guides.
-- [Day trading simulator](https://daytraderskill.com/tools/day-trading-simulator/): Free browser paper-trading simulator with delayed daily historical bars, slippage, order ticket, and CSV export.
+- [Day trading simulator](https://daytraderskill.com/tools/day-trading-simulator/): Free browser paper-trading simulator with delayed daily historical bars, slippage, order ticket, and CSV export. Includes Bar Replay using 2022–2025 daily data for SPY, QQQ, AAPL, and NVDA.
+- [Free Trading Journal](https://daytraderskill.com/tools/trading-journal/): Browser-only trading journal with local storage, R-multiple statistics, rule adherence, Bar Replay import, and CSV export.
+- [Daily Candlestick Pattern Quiz](https://daytraderskill.com/tools/candlestick-pattern-quiz/): Five daily candlestick puzzles using real 2022–2025 charts, with progressive hints and explanations.
+- [Options Profit Calculator](https://daytraderskill.com/tools/options-profit-calculator/): Long and short call and put profit or loss at expiration, breakeven, max profit, and max loss.
 - [Position size calculator](https://daytraderskill.com/tools/position-size-calculator/): Account size, risk percent, entry, and stop distance to share count and dollar risk.
 - [Risk/reward calculator](https://daytraderskill.com/tools/risk-reward-calculator/): Entry, stop, and target to R:R ratio and breakeven win rate before fees.
 - [Profit loss calculator](https://daytraderskill.com/tools/profit-loss-calculator/): Long and short trade P&L with commissions, slippage, and worked examples.
