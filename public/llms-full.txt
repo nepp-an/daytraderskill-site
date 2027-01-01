@@ -139,3 +139,19 @@ URL: https://daytraderskill.com/tools/candlestick-pattern-quiz/
 - Modes: Five daily questions based on the UTC date, plus random practice.
 - How it works: Up to three progressive hints. After answering, the quiz reveals the chart and what happened over the next three trading days.
 - Boundary: Historical patterns do not guarantee future price moves.
+
+---
+
+## Futures Position Size & Tick Calculator
+URL: https://daytraderskill.com/tools/futures-position-size-calculator/
+
+- Inputs: Verified CME contract presets (ES, MES, NQ, MNQ, CL, GC) or custom tick size/value, long/short direction, stop by price or ticks, account balance, % or fixed $ risk, round-trip fee, slippage ticks, and optional remaining prop-firm drawdown dollar cap.
+- Outputs: Max whole contracts, actual total dollar risk, risk per contract, Standard vs. Micro comparison (ES/MES, NQ/MNQ), and 1R/1.5R/2R/3R target matrix.
+
+---
+
+## Stock Average & Average Down Calculator
+URL: https://daytraderskill.com/tools/stock-average-calculator/
+
+- Inputs: Unlimited purchase lots (shares, buy price, optional fee), optional current market price, and reverse target-average inputs (next buy price, target average cost, optional order fee).
+- Outputs: Total shares, total cost basis, weighted average cost, unrealized P/L ($ and %), breakeven % move, visual cost-basis chart, and exact + rounded-up whole shares needed to hit a target average (including clear guardrails for impossible targets).

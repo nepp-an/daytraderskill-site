@@ -319,6 +319,45 @@ export default function ToolsHubPage() {
           </article>
 
           <article className="index-card">
+            <p className="card-kicker">Futures risk &amp; ticks</p>
+            <h2>
+              <Link href="/tools/futures-position-size-calculator/">
+                Futures position size calculator
+              </Link>
+            </h2>
+            <p>
+              Verified CME presets for ES, MES, NQ, MNQ, CL, and GC plus custom contracts → whole
+              contracts from dollar risk, fees, slippage, Standard vs. Micro comparison, and
+              optional drawdown cap.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/futures-position-size-calculator/">
+                  Open futures position size calculator →
+                </Link>
+              </li>
+            </ul>
+          </article>
+
+          <article className="index-card">
+            <p className="card-kicker">Multi-lot cost basis</p>
+            <h2>
+              <Link href="/tools/stock-average-calculator/">Stock average calculator</Link>
+            </h2>
+            <p>
+              Unlimited purchase lots with optional fees, visual cost-basis chart, breakeven % move,
+              and reverse solver for exact shares needed to reach a target average price.
+            </p>
+            <ul className="card-links">
+              <li>
+                <Link href="/tools/stock-average-calculator/">
+                  Open stock average calculator →
+                </Link>
+              </li>
+            </ul>
+          </article>
+
+          <article className="index-card">
             <span className="tool-teaser-icon" aria-hidden="true">
               <CalculatorIcon size={22} />
             </span>

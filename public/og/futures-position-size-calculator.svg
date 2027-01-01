@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Futures Position Size &amp; Tick Calculator — DayTraderSkill.com">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b131b"/>
+      <stop offset="55%" stop-color="#0f1d29"/>
+      <stop offset="100%" stop-color="#0b1a18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="20%" r="48%">
+      <stop offset="0%" stop-color="#59d39a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#59d39a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="none" stroke="#223648" stroke-width="2"/>
+
+  <g transform="translate(78 58)">
+    <rect width="34" height="34" rx="9" fill="#102521" stroke="#59d39a" stroke-opacity="0.5"/>
+    <path d="M9 23 15 15l6 4 7-8" fill="none" stroke="#59d39a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="126" y="77" fill="#e9f0f7" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">DayTraderSkill</text>
+  <text x="126" y="98" fill="#8da2b7" font-family="system-ui, -apple-system, sans-serif" font-size="13">Independent · paper-first · not financial advice</text>
+
+  <text x="78" y="190" fill="#59d39a" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="2">VERIFIED CME PRESETS · ES · MES · NQ · MNQ · CL · GC</text>
+  <text x="78" y="254" fill="#e9f0f7" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800">Futures Position Size</text>
+  <text x="78" y="316" fill="#e9f0f7" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800">&amp; Tick Calculator</text>
+  <text x="78" y="370" fill="#9bafc4" font-family="system-ui, -apple-system, sans-serif" font-size="22">Whole contracts from dollar risk, ticks, fees &amp; slippage —</text>
+  <text x="78" y="402" fill="#9bafc4" font-family="system-ui, -apple-system, sans-serif" font-size="22">with Standard vs. Micro comparison &amp; drawdown cap.</text>
+
+  <!-- Right metric card -->
+  <g transform="translate(760 148)">
+    <rect width="362" height="330" rx="18" fill="#0d1822" stroke="#294055" stroke-width="1.5"/>
+    <text x="26" y="40" fill="#8da2b7" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">ES vs MES · $500 RISK · 32 TICKS</text>
+    <rect x="26" y="58" width="146" height="96" rx="12" fill="#102521" stroke="#59d39a" stroke-opacity="0.45"/>
+    <text x="42" y="88" fill="#9af0c7" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">E-mini ES</text>
+    <text x="42" y="128" fill="#e9f0f7" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="800">1 ct</text>
+    <text x="42" y="146" fill="#9bafc4" font-family="system-ui, -apple-system, sans-serif" font-size="13">$417.00 risk</text>
+
+    <rect x="190" y="58" width="146" height="96" rx="12" fill="#122030" stroke="#8ab8ff" stroke-opacity="0.45"/>
+    <text x="206" y="88" fill="#8ab8ff" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Micro MES</text>
+    <text x="206" y="128" fill="#e9f0f7" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="800">11 cts</text>
+    <text x="206" y="146" fill="#9bafc4" font-family="system-ui, -apple-system, sans-serif" font-size="13">$467.39 risk</text>
+
+    <line x1="26" y1="184" x2="336" y2="184" stroke="#223648" stroke-width="1"/>
+    <text x="26" y="216" fill="#9bafc4" font-family="system-ui, -apple-system, sans-serif" font-size="15">ES Tick: 0.25 pts = $12.50 ($50/pt)</text>
+    <text x="26" y="246" fill="#9bafc4" font-family="system-ui, -apple-system, sans-serif" font-size="15">NQ Tick: 0.25 pts = $5.00 ($20/pt)</text>
+    <text x="26" y="276" fill="#9bafc4" font-family="system-ui, -apple-system, sans-serif" font-size="15">CL Tick: $0.01 = $10.00 · GC: $0.10 = $10</text>
+    <text x="26" y="308" fill="#59d39a" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">1R · 1.5R · 2R · 3R Targets Included</text>
+  </g>
+
+  <text x="78" y="554" fill="#8ab8ff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">daytraderskill.com/tools/futures-position-size-calculator/</text>
+</svg>

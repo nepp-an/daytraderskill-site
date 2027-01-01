@@ -164,6 +164,11 @@ export default function Page() {
       <FaqList items={faqs} />
       <Related
         links={[
+          {
+            href: '/tools/stock-average-calculator/',
+            label: 'Stock average calculator',
+            description: 'Combine multiple stock purchase lots with fees and solve for target average price.',
+          },
 { href: '/tools/day-trading-calculator/', label: 'Day trading calculator', description: 'Size + R:R in one planning view.' },
 { href: '/tools/win-rate-calculator/', label: 'Win rate calculator', description: 'Win rate and expectancy from a sample.' },
 { href: '/tools/day-trading-simulator/', label: 'Day trading simulator', description: 'Rehearse fills with slippage.' }

@@ -3,6 +3,8 @@ import Link from 'next/link';
 const LINKS = [
   { href: '/tools/day-trading-simulator/', label: 'Day trading sim' },
   { href: '/tools/position-size-calculator/', label: 'Position size' },
+  { href: '/tools/futures-position-size-calculator/', label: 'Futures size' },
+  { href: '/tools/stock-average-calculator/', label: 'Stock average' },
   { href: '/tools/risk-reward-calculator/', label: 'Risk / reward' },
   { href: '/tools/profit-loss-calculator/', label: 'P&L' },
   { href: '/tools/win-rate-calculator/', label: 'Win rate' },

@@ -223,6 +223,11 @@ export default function RiskRewardCalculatorPage() {
       <Related
         links={[
           {
+            href: '/tools/futures-position-size-calculator/',
+            label: 'Futures position size calculator',
+            description: 'Convert R-multiples and tick stops into whole ES, MES, NQ, MNQ, CL, or GC contracts.',
+          },
+          {
             href: '/tools/position-size-calculator/',
             label: 'Stock position size calculator',
             description: 'Turn the stop distance and risk budget into a share count.',

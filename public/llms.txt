@@ -25,6 +25,8 @@ Sitemap (49 URLs): https://daytraderskill.com/sitemap.xml
 - [Free Trading Journal](https://daytraderskill.com/tools/trading-journal/): Browser-only trading journal with local storage, R-multiple statistics, rule adherence, Bar Replay import, and CSV export.
 - [Daily Candlestick Pattern Quiz](https://daytraderskill.com/tools/candlestick-pattern-quiz/): Five daily candlestick puzzles using real 2022–2025 charts, with progressive hints and explanations.
 - [Options Profit Calculator](https://daytraderskill.com/tools/options-profit-calculator/): Long and short call and put profit or loss at expiration, breakeven, max profit, and max loss.
+- [Futures Position Size & Tick Calculator](https://daytraderskill.com/tools/futures-position-size-calculator/): Verified CME presets (ES, MES, NQ, MNQ, CL, GC) plus custom contracts, whole-contract sizing with fees and slippage, Standard vs. Micro comparison, and optional prop-firm drawdown cap.
+- [Stock Average & Average Down Calculator](https://daytraderskill.com/tools/stock-average-calculator/): Unlimited multi-lot weighted average cost with fees, visual cost-basis SVG chart, breakeven move, and reverse target-average share solver.
 - [Position size calculator](https://daytraderskill.com/tools/position-size-calculator/): Account size, risk percent, entry, and stop distance to share count and dollar risk.
 - [Risk/reward calculator](https://daytraderskill.com/tools/risk-reward-calculator/): Entry, stop, and target to R:R ratio and breakeven win rate before fees.
 - [Profit loss calculator](https://daytraderskill.com/tools/profit-loss-calculator/): Long and short trade P&L with commissions, slippage, and worked examples.

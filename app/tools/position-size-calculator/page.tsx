@@ -265,6 +265,16 @@ export default function PositionSizeCalculatorPage() {
       <Related
         links={[
           {
+            href: '/tools/futures-position-size-calculator/',
+            label: 'Futures position size calculator',
+            description: 'Size ES, MES, NQ, MNQ, CL, and GC futures contracts by ticks and dollar risk.',
+          },
+          {
+            href: '/tools/stock-average-calculator/',
+            label: 'Stock average calculator',
+            description: 'Calculate multi-lot weighted average cost and shares needed for a target average.',
+          },
+          {
             href: '/tools/risk-reward-calculator/',
             label: 'Risk-reward calculator',
             description: 'Compare the distance to the stop with the distance to the target.',
