@@ -100,45 +100,45 @@ export default function InstallPage() {
       </div>
 
       <h2>Day trader skill install: which path should I use?</h2>
-      <table className="data">
-        <thead>
-          <tr>
-            <th>Path</th>
-            <th>Best when</th>
-            <th>Trade-off</th>
+      <table className="data install-paths" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Path</th>
+            <th scope="col" role="columnheader">Best when</th>
+            <th scope="col" role="columnheader">Trade-off</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell" data-label="Path">
               <a href="#path-a">A · Paste URL</a>
             </td>
-            <td>You work in Claude chat and want the fewest steps</td>
-            <td>Depends on Claude’s current skill-install UX</td>
+            <td role="cell" data-label="Best when">You work in Claude chat and want the fewest steps</td>
+            <td role="cell" data-label="Trade-off">Depends on Claude’s current skill-install UX</td>
           </tr>
-          <tr>
-            <td>
+          <tr role="row">
+            <td role="cell" data-label="Path">
               <a href="#path-b">B · Claude Code plugin</a>
             </td>
-            <td>You already live in Claude Code / terminal agents</td>
-            <td>
+            <td role="cell" data-label="Best when">You already live in Claude Code / terminal agents</td>
+            <td role="cell" data-label="Trade-off">
               Commands are namespaced as{' '}
               <code className="inline">/day-trader-skill:trader-…</code>
             </td>
           </tr>
-          <tr>
-            <td>
+          <tr role="row">
+            <td role="cell" data-label="Path">
               <a href="#path-c">C · Copy folders</a>
             </td>
-            <td>You want plain <SlashCommand command="trader-scanner" /> style names</td>
-            <td>You maintain updates with git pull + re-copy</td>
+            <td role="cell" data-label="Best when">You want plain <SlashCommand command="trader-scanner" /> style names</td>
+            <td role="cell" data-label="Trade-off">You maintain updates with git pull + re-copy</td>
           </tr>
-          <tr>
-            <td>
+          <tr role="row">
+            <td role="cell" data-label="Path">
               <a href="#path-d">D · Paste SKILL.md</a>
             </td>
-            <td>No Claude Code; you only need the method text</td>
-            <td>You lose the Python tooling unless you run scripts yourself</td>
+            <td role="cell" data-label="Best when">No Claude Code; you only need the method text</td>
+            <td role="cell" data-label="Trade-off">You lose the Python tooling unless you run scripts yourself</td>
           </tr>
         </tbody>
       </table>
@@ -162,11 +162,50 @@ export default function InstallPage() {
       </ul>
 
 
-      <p className="muted">
-        Installing skills does not make day trading safe. Keep{' '}
-        <Link href="/paper-trading/">paper trading</Link> as the default and read the{' '}
-        <Link href="/safety/">safety checklist</Link> before any broker connector. None of the four
-        paths connects a broker or places an order by itself.
+      <p>
+        This is the <strong>day trader skill install</strong> guide —
+        including the <strong>Claude Code trading skill</strong> plugin path. Path A (paste URL) is
+        fastest for Claude chat. Path B is for Claude Code plugins. Path C copies folders for plain{' '}
+        <SlashCommand command="trader-*" href="/skills/" /> commands. Path D pastes a single{' '}
+        <code className="inline">SKILL.md</code> when you cannot install tools. Always set paper
+        defaults and read the <Link href="/safety/">safety checklist</Link> before any broker
+        connector.
+      </p>
+
+      <p>
+        Names such as <SlashCommand command="trader-scanner" /> are Claude Code slash commands and
+        local skill-folder names, not addresses on this website. This site documents the scanner
+        module at <Link href="/skills/scanner/">the scanner guide</Link>, not as a site path that
+        matches the command name. The same pattern applies to the other modules on the{' '}
+        <Link href="/skills/">skills index</Link>.
+      </p>
+
+      <div className="callout danger">
+        <p>
+          Installing skills does not make day trading safe. The SEC’s{' '}
+          <a href="https://www.sec.gov/reportspubs/investor-publications/investorpubsdaytipshtm.html" rel="noopener noreferrer" target="_blank">
+            2005 day-trading bulletin
+          </a>{' '}
+          warns that many traders suffer severe losses in their first months. Keep{' '}
+          <strong>paper trading</strong> as the default.
+        </p>
+      </div>
+
+      <div className="callout">
+        <p>
+          <strong>What install does not do.</strong> None of the four paths connects a broker,
+          places an order, or requires a brokerage account. The helper scripts read public data and
+          write local files. That statement covers the install step only. After you separately
+          configure a broker connector, <Link href="/skills/broker/">trader-broker</Link> can reach
+          an order path when a risk check PASSes and you confirm each order (Needs approval — never
+          Always allow). Paper trading remains the default until you change it.
+        </p>
+      </div>
+
+      <p>
+        After it loads, open the{' '}
+        <Link href="/skills/">11 skill modules</Link>, or see how this pack compares in{' '}
+        <Link href="/vs/">Day Trader Skill vs trader-skill v1</Link>.
       </p>
 
       <h2>Before you start</h2>

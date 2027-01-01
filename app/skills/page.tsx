@@ -98,8 +98,8 @@ export default function SkillsIndexPage() {
 <section className="hub-block" aria-labelledby="skill-groups-heading">
         <h2 id="skill-groups-heading">Browse by workflow stage</h2>
         <p>
-          Same eleven modules, grouped the way a paper session usually runs. Titles and URLs are
-          unchanged — this is only a map.
+          The eleven modules are grouped in the order you'd usually use them during a paper session.
+          Pick one to see its commands and step-by-step guide.
         </p>
         {(
           [
@@ -163,14 +163,20 @@ export default function SkillsIndexPage() {
       
       <p>
         New to the pack? Start with the <Link href="/">day trader skill</Link> overview on the
-        homepage — it explains what the pack is and how to install it. Each module page covers
-        prerequisites, command-level steps, a labelled historical example, and failure limits. If a
-        command does not appear after install, use{' '}
-        <Link href="/install/troubleshoot/">the troubleshoot page</Link>. This site is an independent
-        guide, not the official project.
+        homepage — it explains what the pack is and how to install it. To see how it differs from
+        the earlier trader-skill v1, read{' '}
+        <Link href="/vs/">Day Trader Skill vs trader-skill v1</Link>.
+      </p>
+      <p>
+        This website is an independent guide, not the official project. Each module page covers
+        prerequisites, command-level steps, a labelled historical example, and failure limits — not
+        trade ideas. If a command does not appear after install, use{' '}
+        <Link href="/install/troubleshoot/">the troubleshoot page</Link> rather than re-copying a
+        screenshot. The related links at the bottom of each module are skill-specific, so the
+        scanner page does not send you to the same four places as the disclosure tracker page.
       </p>
 
-<h2>Day trader skills vs the Day Trader Skill pack</h2>
+      <h2>Day trader skills vs the Day Trader Skill pack</h2>
       <p>
         Searchers looking for <strong>day trader skills</strong> (plural) often want the habits and
         checklist pieces behind same-session trading: scanning, news context, entry/exit planning,
@@ -201,7 +207,7 @@ export default function SkillsIndexPage() {
       <p>
         Command names such as <SlashCommand command="trader-timemachine" /> are Claude Code slash
         commands and module identifiers, not website paths. Time Machine is documented at{' '}
-        <Link href="/skills/timemachine/">the Time Machine guide</Link>. The table below lists all
+        <Link href="/skills/timemachine/">the Time Machine guide</Link>. The table above lists all
         eleven, each linked to its existing module page. The sections after the table describe what
         each module accepts, what it writes, and what it will not do, so you can decide whether you
         need that command at all.

@@ -5040,3 +5040,101 @@ code.slash-command::before {
     line-height: 1.35;
   }
 }
+
+/* Install path chooser: keep the desktop table; give each path a full-width card on phones. */
+@media (max-width: 720px) {
+  table.data.install-paths thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  table.data.install-paths,
+  table.data.install-paths tbody,
+  table.data.install-paths tbody tr,
+  table.data.install-paths tbody td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-x: visible;
+  }
+
+  table.data.install-paths {
+    border: 0;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  table.data.install-paths tbody tr {
+    margin: 0 0 0.85rem;
+    padding: 0 1rem 0.35rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-elev);
+  }
+
+  table.data.install-paths tbody tr:nth-child(n) td {
+    background: transparent;
+    border: 0;
+    padding: 0.7rem 0 0.65rem;
+    text-align: left;
+    line-height: 1.55;
+    writing-mode: horizontal-tb;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  table.data.install-paths tbody td:first-child {
+    border-bottom: 1px solid var(--border);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  table.data.install-paths tbody td:first-child a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 1.75rem;
+    text-decoration: none;
+  }
+
+  table.data.install-paths tbody td:first-child a::after {
+    content: "→";
+    content: "→" / "";
+  }
+
+  table.data.install-paths tbody td + td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--muted);
+    font-size: 0.73rem;
+    font-weight: 650;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  table.data.install-paths td code {
+    color: var(--text);
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
+
+@media (min-width: 721px) {
+  table.data.install-paths td:first-child a,
+  table.data.install-paths td code {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
