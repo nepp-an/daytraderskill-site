@@ -78,19 +78,18 @@ export default function Page() {
         </p>
       </header>
       <div className="tldr">Free day trading calculator for a paper long plan: account, risk %, entry, stop, and target → share count, risk at stop, gain at target, and R:R. Browser-only.</div>
-      <div className="callout danger">
-        <p>
-          Educational tool only. No broker connection, no live quotes, and no order path. Paper
-          trading remains the default practice mode on this site.
-        </p>
+      <p className="muted">Educational arithmetic only — no broker, no live quotes, no order path.</p>
+      <div id="calculator" className="tool-anchor">
+        <DayTradingCalculator />
       </div>
+
       <h2>When to use the day trading calculator</h2>
       <p>
         Use this combined planner when you want size and payoff on one screen. It plans one long
         trade: share count from a 1% risk cap plus the target R:R.
       </p>
 
-      <DayTradingCalculator />
+      
 
       <h2>Worked 1% risk position-sizing example</h2>
       <p>

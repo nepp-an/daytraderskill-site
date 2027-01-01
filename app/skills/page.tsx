@@ -87,74 +87,15 @@ export default function SkillsIndexPage() {
         order is scanner, news, entry, exit, Time Machine, budget, risk, then broker, with alerts in
         parallel.
       </div>
-      <p>
-        New to the pack? Start with the <Link href="/">day trader skill</Link> overview on the
-        homepage — it explains what the pack is and how to install it. To see how it differs from
-        the earlier trader-skill v1, read{' '}
-        <Link href="/vs/">Day Trader Skill vs trader-skill v1</Link>.
-      </p>
-      <p>
-        This website is an independent guide, not the official project. Each module page covers
-        prerequisites, command-level steps, a labelled historical example, and failure limits — not
-        trade ideas. If a command does not appear after install, use{' '}
-        <Link href="/install/troubleshoot/">the troubleshoot page</Link> rather than re-copying a
-        screenshot. The related links at the bottom of each module are skill-specific, so the
-        scanner page does not send you to the same four places as the disclosure tracker page.
-      </p>
 
-      <h2>Day trader skills vs the Day Trader Skill pack</h2>
-      <p>
-        Searchers looking for <strong>day trader skills</strong> (plural) often want the habits and
-        checklist pieces behind same-session trading: scanning, news context, entry/exit planning,
-        sizing, risk checks, and a deliberate broker step. On this site those pieces are implemented
-        as eleven paper-first <code className="inline">trader-*</code> modules inside the open-source
-        Day Trader Skill pack — not as a broker course and not as trade tips.
-      </p>
-      <ul>
-        <li>
-          <strong>Skills as modules.</strong> Each command has inputs, outputs, and failure limits on
-          its own page. A scanner match or a risk PASS is not a recommendation.
-        </li>
-        <li>
-          <strong>Skills as a rehearsal order.</strong> A usual paper path is scanner → news → entry →
-          exit → Time Machine → budget → risk → broker, with alerts in parallel.
-        </li>
-        <li>
-          <strong>Skills before live size.</strong> Keep{' '}
-          <Link href="/paper-trading/">paper trading</Link> as the default. If you still need the
-          vocabulary of same-session trading, read{' '}
-          <Link href="/learn/what-is-day-trading/">what is day trading</Link> first.
-        </li>
-      </ul>
-      <p>
-        Install is separate from understanding: use the <Link href="/install/">install guide</Link>{' '}
-        when you are ready to load the pack into Claude Code, then return here for the module map.
-      </p>
-      <p>
-        Command names such as <SlashCommand command="trader-timemachine" /> are Claude Code slash
-        commands and module identifiers, not website paths. Time Machine is documented at{' '}
-        <Link href="/skills/timemachine/">the Time Machine guide</Link>. The table below lists all
-        eleven, each linked to its existing module page. The sections after the table describe what
-        each module accepts, what it writes, and what it will not do, so you can decide whether you
-        need that command at all.
-      </p>
+      <div className="tool-jump" aria-label="Quick actions">
+        <Link className="primary" href="/install/">Install the pack</Link>
+        <Link href="/paper-trading/">Paper trading</Link>
+        <Link href="/tools/day-trading-simulator/">Day trading simulator</Link>
+        <Link href="/vs/">vs trader-skill v1</Link>
+      </div>
 
-      <figure className="page-visual">
-        <img
-          src="/illustrations/skills-flow.svg"
-          alt="Typical checklist order of the eleven trader-* modules: scanner through broker, with alerts in parallel and analyst and disclosure tools on a schedule."
-          width={720}
-          height={340}
-          loading="eager"
-              fetchPriority="high"
-        />
-        <figcaption>
-          A usual rehearsal order, not an automated strategy. Only the broker module can lead to an
-          order, and only after your explicit yes.
-        </figcaption>
-      </figure>
-
-      <section className="hub-block" aria-labelledby="skill-groups-heading">
+<section className="hub-block" aria-labelledby="skill-groups-heading">
         <h2 id="skill-groups-heading">Browse by workflow stage</h2>
         <p>
           Same eleven modules, grouped the way a paper session usually runs. Titles and URLs are
@@ -218,6 +159,68 @@ export default function SkillsIndexPage() {
           ))}
         </tbody>
       </table>
+
+      
+      <p>
+        New to the pack? Start with the <Link href="/">day trader skill</Link> overview on the
+        homepage — it explains what the pack is and how to install it. Each module page covers
+        prerequisites, command-level steps, a labelled historical example, and failure limits. If a
+        command does not appear after install, use{' '}
+        <Link href="/install/troubleshoot/">the troubleshoot page</Link>. This site is an independent
+        guide, not the official project.
+      </p>
+
+<h2>Day trader skills vs the Day Trader Skill pack</h2>
+      <p>
+        Searchers looking for <strong>day trader skills</strong> (plural) often want the habits and
+        checklist pieces behind same-session trading: scanning, news context, entry/exit planning,
+        sizing, risk checks, and a deliberate broker step. On this site those pieces are implemented
+        as eleven paper-first <code className="inline">trader-*</code> modules inside the open-source
+        Day Trader Skill pack — not as a broker course and not as trade tips.
+      </p>
+      <ul>
+        <li>
+          <strong>Skills as modules.</strong> Each command has inputs, outputs, and failure limits on
+          its own page. A scanner match or a risk PASS is not a recommendation.
+        </li>
+        <li>
+          <strong>Skills as a rehearsal order.</strong> A usual paper path is scanner → news → entry →
+          exit → Time Machine → budget → risk → broker, with alerts in parallel.
+        </li>
+        <li>
+          <strong>Skills before live size.</strong> Keep{' '}
+          <Link href="/paper-trading/">paper trading</Link> as the default. If you still need the
+          vocabulary of same-session trading, read{' '}
+          <Link href="/learn/what-is-day-trading/">what is day trading</Link> first.
+        </li>
+      </ul>
+      <p>
+        Install is separate from understanding: use the <Link href="/install/">install guide</Link>{' '}
+        when you are ready to load the pack into Claude Code, then return here for the module map.
+      </p>
+      <p>
+        Command names such as <SlashCommand command="trader-timemachine" /> are Claude Code slash
+        commands and module identifiers, not website paths. Time Machine is documented at{' '}
+        <Link href="/skills/timemachine/">the Time Machine guide</Link>. The table below lists all
+        eleven, each linked to its existing module page. The sections after the table describe what
+        each module accepts, what it writes, and what it will not do, so you can decide whether you
+        need that command at all.
+      </p>
+
+      <figure className="page-visual">
+        <img
+          src="/illustrations/skills-flow.svg"
+          alt="Typical checklist order of the eleven trader-* modules: scanner through broker, with alerts in parallel and analyst and disclosure tools on a schedule."
+          width={720}
+          height={340}
+          loading="eager"
+              fetchPriority="high"
+        />
+        <figcaption>
+          A usual rehearsal order, not an automated strategy. Only the broker module can lead to an
+          order, and only after your explicit yes.
+        </figcaption>
+      </figure>
 
       <h2>What each module does, and what it does not do</h2>
       <p>

@@ -86,78 +86,18 @@ export default function InstallPage() {
         broker or require a brokerage account. Start on paper, keep approvals on, and read the{' '}
         <Link href="/safety/">safety checklist</Link> before enabling any order-capable tool.
       </p>
+
       <div className="tldr">
-        This is the <strong>day trader skill install</strong> guide —
-        including the <strong>Claude Code trading skill</strong> plugin path. Path A (paste URL) is
-        fastest for Claude chat. Path B is for Claude Code plugins. Path C copies folders for plain{' '}
-        <SlashCommand command="trader-*" href="/skills/" /> commands. Path D pastes a single{' '}
-        <code className="inline">SKILL.md</code> when you cannot install tools. Always set paper
-        defaults and read the <Link href="/safety/">safety checklist</Link> before any broker
-        connector. Source:{' '}
+        <strong>Short answer:</strong> in Claude Code, add marketplace{' '}
+        <code className="inline">Jakeschincariol/day-trader-skill</code>, then install{' '}
+        <code className="inline">day-trader-skill@day-trader-skill</code> (Path B). In Claude chat,
+        paste the repo URL (Path A). Path C copies <code className="inline">trader-*</code> folders;
+        Path D pastes a single <code className="inline">SKILL.md</code>. Source:{' '}
         <a href={UPSTREAM_REPO} rel="noopener noreferrer" target="_blank">
           upstream GitHub
         </a>{' '}
         — this page is not the official site.
       </div>
-      <p>
-        Names such as <SlashCommand command="trader-scanner" /> are Claude Code slash commands and
-        local skill-folder names, not addresses on this website. This site documents the scanner
-        module at <Link href="/skills/scanner/">the scanner guide</Link>, not as a site path that
-        matches the command name. The same pattern applies to the other modules on the{' '}
-        <Link href="/skills/">skills index</Link>.
-      </p>
-
-      <div className="callout danger">
-        <p>
-          Installing skills does not make day trading safe. The SEC’s{' '}
-          <a href="https://www.sec.gov/reportspubs/investor-publications/investorpubsdaytipshtm.html" rel="noopener noreferrer" target="_blank">
-            2005 day-trading bulletin
-          </a>{' '}
-          warns that many traders suffer severe losses in their first months. Keep{' '}
-          <strong>paper trading</strong> as the default.
-        </p>
-      </div>
-
-      <div className="callout">
-        <p>
-          <strong>What install does not do.</strong> None of the four paths connects a broker,
-          places an order, or requires a brokerage account. The helper scripts read public data and
-          write local files. That statement covers the install step only. After you separately
-          configure a broker connector, <Link href="/skills/broker/">trader-broker</Link> can reach
-          an order path when a risk check PASSes and you confirm each order (Needs approval — never
-          Always allow). Paper trading remains the default until you change it.
-        </p>
-      </div>
-
-      <p>
-        <strong>Short answer:</strong> in a Claude Code session, add the marketplace{' '}
-        <code className="inline">Jakeschincariol/day-trader-skill</code>, then install{' '}
-        <code className="inline">day-trader-skill@day-trader-skill</code>. That is Path B below.
-        If you only use Claude chat, paste the repo URL instead (Path A). After it loads, open the{' '}
-        <Link href="/skills/">11 skill modules</Link>, or see how this pack compares in{' '}
-        <Link href="/vs/">Day Trader Skill vs trader-skill v1</Link>.
-      </p>
-
-      <h2>Before you start</h2>
-      <ul className="checklist">
-        <li>Claude account and/or Claude Code installed, depending on the path.</li>
-        <li>
-          <strong>Python 3.8+</strong> on the machine that will run the helper scripts (
-          <code className="inline">python3 --version</code>).
-        </li>
-        <li>
-          Nothing mandatory to <code className="inline">pip install</code> for the upstream
-          standard-library tools.
-        </li>
-        <li>
-          For SEC-facing tools (news filings / analyst), prepare a polite identity string:{' '}
-          <code className="inline">Your Name you<span>@</span>example.com</code> for{' '}
-          <code className="inline">SEC_USER_AGENT</code> or <code className="inline">trader/config.json</code>.
-        </li>
-        <li>
-          Read <Link href="/safety/">Safety</Link> before enabling any brokerage MCP / connector.
-        </li>
-      </ul>
 
       <h2>Day trader skill install: which path should I use?</h2>
       <table className="data">
@@ -218,6 +158,35 @@ export default function InstallPage() {
         </li>
         <li>
           <Link href="/learn/what-is-day-trading/">Need the same-session definition first? →</Link>
+        </li>
+      </ul>
+
+
+      <p className="muted">
+        Installing skills does not make day trading safe. Keep{' '}
+        <Link href="/paper-trading/">paper trading</Link> as the default and read the{' '}
+        <Link href="/safety/">safety checklist</Link> before any broker connector. None of the four
+        paths connects a broker or places an order by itself.
+      </p>
+
+      <h2>Before you start</h2>
+      <ul className="checklist">
+        <li>Claude account and/or Claude Code installed, depending on the path.</li>
+        <li>
+          <strong>Python 3.8+</strong> on the machine that will run the helper scripts (
+          <code className="inline">python3 --version</code>).
+        </li>
+        <li>
+          Nothing mandatory to <code className="inline">pip install</code> for the upstream
+          standard-library tools.
+        </li>
+        <li>
+          For SEC-facing tools (news filings / analyst), prepare a polite identity string:{' '}
+          <code className="inline">Your Name you<span>@</span>example.com</code> for{' '}
+          <code className="inline">SEC_USER_AGENT</code> or <code className="inline">trader/config.json</code>.
+        </li>
+        <li>
+          Read <Link href="/safety/">Safety</Link> before enabling any brokerage MCP / connector.
         </li>
       </ul>
 

@@ -79,12 +79,11 @@ export default function Page() {
         </p>
       </header>
       <div className="tldr">Free win rate calculator: wins, losses, average win, and average loss to estimate win rate, expectancy, and break-even hit rate. Educational only.</div>
-      <div className="callout danger">
-        <p>
-          Educational tool only. No broker connection, no live quotes, and no order path. Paper
-          trading remains the default practice mode on this site.
-        </p>
+      <p className="muted">Educational arithmetic only — no broker, no live quotes, no order path.</p>
+      <div id="calculator" className="tool-anchor">
+        <WinRateCalculator />
       </div>
+
       <h2>What this win rate calculator shows</h2>
       <p>
         Win rate alone is incomplete. Pair it with average win and average loss to see expectancy
@@ -92,7 +91,7 @@ export default function Page() {
         not hopes.
       </p>
 
-      <WinRateCalculator />
+      
 
       <h2>Break-even win rate and expectancy formulas</h2>
       <p>

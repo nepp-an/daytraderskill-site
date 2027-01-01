@@ -1112,20 +1112,26 @@ code.slash-command::before {
 
 .subnav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 1.2rem 0 1.6rem;
-  padding: 0.55rem;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0.4rem 0.45rem;
   border: 1px solid var(--border);
   border-radius: 11px;
   background: rgba(16, 26, 36, 0.75);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
 }
 
 .subnav a {
-  padding: 0.38rem 0.62rem;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0.32rem 0.55rem;
   border-radius: 7px;
   color: var(--muted);
-  font-size: 0.83rem;
+  font-size: 0.8rem;
   text-decoration: none;
 }
 
@@ -4989,5 +4995,48 @@ code.slash-command::before {
 
   .fc-panel {
     padding: 0.9rem;
+  }
+}
+
+
+/* Tool-first UX: keep the working widget above long explainers on narrow screens */
+.tool-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.85rem 0 1rem;
+}
+.tool-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  background: rgba(255,255,255,0.03);
+}
+.tool-jump a.primary {
+  background: var(--accent, #1f8f5f);
+  border-color: transparent;
+  color: #04140c;
+  font-weight: 650;
+}
+.tool-anchor {
+  scroll-margin-top: 4.5rem;
+}
+@media (max-width: 640px) {
+  .article .page-visual {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .article .callout.danger {
+    font-size: 0.9rem;
+  }
+  .disclaimer-bar {
+    font-size: 0.72rem;
+    line-height: 1.35;
   }
 }

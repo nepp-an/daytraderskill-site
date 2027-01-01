@@ -121,6 +121,10 @@ export default function PaperTradingPage() {
         and there is no market feed.
       </div>
 
+      <div id="paper-simulator" className="tool-anchor">
+        <PaperSimulator />
+      </div>
+
       <div className="callout danger">
         <p>
           A paper profit is not evidence that a strategy will work live. The SEC’s{' '}
@@ -146,7 +150,7 @@ export default function PaperTradingPage() {
         </p>
       </div>
 
-      <PaperSimulator />
+      
 
       <div className="callout warn">
         <p>

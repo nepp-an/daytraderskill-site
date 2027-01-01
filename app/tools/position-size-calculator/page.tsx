@@ -108,15 +108,16 @@ export default function PositionSizeCalculatorPage() {
         recommendation.
       </div>
 
-      <div className="callout danger">
-        <p>
-          This tool does not recommend a stock, a position size, or a trade. It has no broker
-          connection, no market data feed, and no order path. The SEC’s{' '}
-          <a href="https://www.sec.gov/reportspubs/investor-publications/investorpubsdaytipshtm.html" rel="noopener noreferrer" target="_blank">
-            2005 day-trading bulletin
-          </a>{' '}
-          warns that many traders suffer severe losses in their first months.
-        </p>
+      <p className="muted" style={{ marginTop: '-0.25rem' }}>
+        Browser-only math — no broker, no market feed, no order path.{' '}
+        <a href="https://www.sec.gov/reportspubs/investor-publications/investorpubsdaytipshtm.html" rel="noopener noreferrer" target="_blank">
+          SEC day-trading risk bulletin
+        </a>
+        .
+      </p>
+
+      <div id="calculator" className="tool-anchor">
+        <PositionSizeCalculator />
       </div>
 
       <figure className="page-visual">
@@ -125,15 +126,13 @@ export default function PositionSizeCalculatorPage() {
           alt="Position size formula: account size times risk percent equals the risk budget, divided by stop distance to estimate shares."
           width={720}
           height={300}
-          loading="eager"
-              fetchPriority="high"
+          loading="lazy"
         />
         <figcaption>
           Risk-first arithmetic: the stop distance and the risk budget set the share count, not the
           buying power.
         </figcaption>
       </figure>
-
 
       <h2>How to use this stock position size calculator</h2>
       <ol className="steps">
@@ -159,8 +158,6 @@ export default function PositionSizeCalculatorPage() {
           a written paper plan. It is not a broker order and not a recommendation to trade.
         </li>
       </ol>
-
-      <PositionSizeCalculator />
 
       <h2>How the position size calculator works</h2>
       <p>

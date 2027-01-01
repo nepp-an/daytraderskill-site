@@ -79,12 +79,11 @@ export default function Page() {
         </p>
       </header>
       <div className="tldr">Free profit loss calculator: entry, exit, shares, side, and fees to estimate gross and net P&L. Browser-only arithmetic for paper plans.</div>
-      <div className="callout danger">
-        <p>
-          Educational tool only. No broker connection, no live quotes, and no order path. Paper
-          trading remains the default practice mode on this site.
-        </p>
+      <p className="muted">Educational arithmetic only — no broker, no live quotes, no order path.</p>
+      <div id="calculator" className="tool-anchor">
+        <ProfitLossCalculator />
       </div>
+
       <h2>What this profit loss calculator does</h2>
       <p>
         Enter the planned entry and exit, share count, long or short, and total fees. The tool
@@ -95,7 +94,7 @@ export default function Page() {
         premium, breakeven, and expiry P/L.
       </p>
 
-      <ProfitLossCalculator />
+      
 
       <h2>Long and short P&amp;L formulas</h2>
       <p>

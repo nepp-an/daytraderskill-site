@@ -91,25 +91,16 @@ export function PaperSimulator() {
       <p className="eyebrow">Synthetic scenario · browser-only · no market data</p>
       <h2 id="synthetic-simulator-title">Synthetic single-asset practice ledger</h2>
       <p>
-        A deliberately small order ticket for rehearsing the mechanics and the arithmetic. It uses
-        one fictional asset, one made-up mark price, and a fixed set of costs. You can buy, sell,
-        move the mark, and reset. Nothing is sent anywhere.
+        One fictional asset, one made-up mark, fixed costs. Buy, sell, move the mark, reset — nothing
+        leaves this browser tab.
       </p>
-
-      <div className="sim-banner" role="note">
-        <strong>SYNTHETIC scenario.</strong> Educational synthetic scenario. Not real-time market
-        data and not a prediction of live trading results. The mark price is a scenario variable
-        moved only by the buttons below; it is not a quote from any market, and this is not a
-        pretend live feed. No broker, API key, account, or real order is involved.
-      </div>
+      <p className="muted" role="note">
+        Not live market data and not a forecast. The mark only moves when you tap the buttons.
+      </p>
 
       <div className="sim-grid">
         <div className="sim-panel">
           <h3>Order ticket</h3>
-          <p className="sim-ticket-note" role="note">
-            Educational synthetic scenario. Not real-time market data and not a prediction of live
-            trading results.
-          </p>
 
           <dl className="sim-specs">
             <div>
