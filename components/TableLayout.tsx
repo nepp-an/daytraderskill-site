@@ -49,7 +49,11 @@ export function TableLayout() {
         if (parts.length < 2) return;
         const frag = document.createDocumentFragment();
         parts.forEach((part, i) => {
-          if (i > 0) frag.appendChild(document.createElement('wbr'));
+          if (i > 0) {
+            // Keep the slash that split() removed, then allow a wrap after it.
+            frag.appendChild(document.createTextNode('/'));
+            frag.appendChild(document.createElement('wbr'));
+          }
           frag.appendChild(document.createTextNode(part));
         });
         el.replaceChildren(frag);
