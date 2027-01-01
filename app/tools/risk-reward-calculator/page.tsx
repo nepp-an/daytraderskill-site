@@ -107,16 +107,19 @@ export default function RiskRewardCalculatorPage() {
         position. A ratio is arithmetic, not a probability, and a high ratio does not promise a win.
       </div>
 
-      <p className="muted" style={{ marginTop: '-0.25rem' }}>
-        Browser-only math — no broker, no market feed, no order path.{' '}
-        <a href="https://www.sec.gov/reportspubs/investor-publications/investorpubsdaytipshtm.html" rel="noopener noreferrer" target="_blank">
-          SEC day-trading risk bulletin
-        </a>
-        .
-      </p>
-
       <div id="calculator" className="tool-anchor">
         <RiskRewardCalculator />
+      </div>
+
+      <div className="callout danger">
+        <p>
+          This tool does not recommend a trade, a target, or a position size. It has no broker
+          connection, no market data feed, and no order path. The SEC’s{' '}
+          <a href="https://www.sec.gov/reportspubs/investor-publications/investorpubsdaytipshtm.html" rel="noopener noreferrer" target="_blank">
+            2005 day-trading bulletin
+          </a>{' '}
+          warns that many traders suffer severe losses in their first months.
+        </p>
       </div>
 
       <figure className="page-visual">
