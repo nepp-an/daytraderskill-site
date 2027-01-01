@@ -124,7 +124,7 @@ export default function RiskRewardCalculatorPage() {
 
       <figure className="page-visual">
         <img
-          src="/illustrations/risk-reward.svg"
+          src="/illustrations/risk-reward.svg?v=20270101"
           alt="Diagram comparing a one-risk-unit stop distance with a three-risk-unit target distance."
           width={720}
           height={300}
