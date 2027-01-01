@@ -3,6 +3,7 @@ import Script from 'next/script';
 import { DisclaimerBar } from '@/components/DisclaimerBar';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { TableLayout } from '@/components/TableLayout';
 import { BRAND, DISCLAIMER_SHORT, GA4_MEASUREMENT_ID, SITE_ORIGIN } from '@/lib/site';
 import './globals.css';
 
@@ -92,6 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        <TableLayout />
       </body>
     </html>
   );

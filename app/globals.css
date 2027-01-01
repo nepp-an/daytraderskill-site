@@ -5138,3 +5138,216 @@ code.slash-command::before {
     word-break: normal;
   }
 }
+
+/* Table layout repair (2027-01-02): main { overflow-wrap: anywhere } let columns
+   shrink below the longest word, so table text broke mid-word, sometimes into
+   vertical stacks. Tables keep words intact; long URLs/paths may wrap after a
+   slash (see components/TableLayout.tsx, which inserts <wbr> there). */
+table th,
+table td,
+table caption,
+table code,
+table a {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Phones and small tablets: content tables become one card per row, with the
+   column name above each value. Install paths and plugin errors already have
+   their own card layouts and are left alone. */
+@media (max-width: 900px) {
+  main table:not(.install-paths):not(.plugin-errors) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+    white-space: normal;
+    border: 0;
+  }
+
+  main table:not(.install-paths):not(.plugin-errors) > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  main table:not(.install-paths):not(.plugin-errors) > caption {
+    display: block;
+    caption-side: top;
+    text-align: left;
+    padding: 0 0 0.5rem;
+  }
+
+  main table:not(.install-paths):not(.plugin-errors) > tbody,
+  main table:not(.install-paths):not(.plugin-errors) > tfoot {
+    display: block;
+  }
+
+  main table:not(.install-paths):not(.plugin-errors) > tbody > tr,
+  main table:not(.install-paths):not(.plugin-errors) > tfoot > tr {
+    display: block;
+    margin: 0 0 0.75rem;
+    padding: 0.3rem 0.9rem 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-elev);
+  }
+
+  main table:not(.install-paths):not(.plugin-errors) > tbody > tr > *,
+  main table:not(.install-paths):not(.plugin-errors) > tfoot > tr > * {
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    border: 0;
+    padding: 0.45rem 0;
+    text-align: left;
+    white-space: normal;
+    background: transparent;
+    line-height: 1.55;
+  }
+
+  main table:not(.install-paths):not(.plugin-errors) > tbody > tr > * + *,
+  main table:not(.install-paths):not(.plugin-errors) > tfoot > tr > * + * {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  main table:not(.install-paths):not(.plugin-errors) > tbody > tr > [data-label]::before,
+  main table:not(.install-paths):not(.plugin-errors) > tfoot > tr > [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin: 0 0 0.1rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* First cell of a row reads as the card title when it names the row. */
+  main table:not(.install-paths):not(.plugin-errors) > tbody > tr > th:first-child {
+    font-weight: 700;
+    color: #e6eef6;
+  }
+
+  main table:not(.install-paths):not(.plugin-errors) input,
+  main table:not(.install-paths):not(.plugin-errors) textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  main .sim-table-wrap,
+  main .journal-scroll,
+  main .tj-table-wrap,
+  main .fc-table-wrap,
+  main .sa-lots-wrap,
+  main .table-wrap,
+  main .table-scroll {
+    overflow-x: visible;
+  }
+
+  main .sim-table,
+  main .journal-table,
+  main .tj-table,
+  main .fc-table,
+  main .sa-lots-table {
+    min-width: 0;
+  }
+}
+
+/* Comparison tables that kept a min-width for horizontal scrolling must not
+   stay wider than the screen once they are stacked as cards. */
+@media (max-width: 900px) {
+  main .table-scroll {
+    overflow-x: visible !important;
+  }
+  main .table-scroll table,
+  main .ai-trading-page .table-scroll table.ai-compare,
+  main .table-scroll table.bot-compare {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Calculator panels on desktop can be narrower than their tables
+   (R-multiple matrix, lot entry). Stack those rows as cards instead of
+   cutting the right-hand columns. */
+@media (min-width: 901px) {
+  main .fc-table-wrap,
+  main .sa-lots-wrap {
+    container-type: inline-size;
+  }
+}
+
+@container (max-width: 540px) {
+  main .fc-table-wrap > table,
+  main .sa-lots-wrap > table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+    white-space: normal;
+    border: 0;
+  }
+  main .fc-table-wrap > table > thead,
+  main .sa-lots-wrap > table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  main .fc-table-wrap > table > tbody,
+  main .sa-lots-wrap > table > tbody {
+    display: block;
+  }
+  main .fc-table-wrap > table > tbody > tr,
+  main .sa-lots-wrap > table > tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.9rem;
+    margin: 0 0 0.65rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-elev);
+  }
+  main .fc-table-wrap > table > tbody > tr > *,
+  main .sa-lots-wrap > table > tbody > tr > * {
+    display: block;
+    width: auto;
+    min-width: 0;
+    border: 0;
+    padding: 0.15rem 0;
+    text-align: left;
+    white-space: normal;
+    background: transparent;
+  }
+  main .fc-table-wrap > table > tbody > tr > [data-label]::before,
+  main .sa-lots-wrap > table > tbody > tr > [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin: 0 0 0.1rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  main .sa-lots-wrap > table input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
